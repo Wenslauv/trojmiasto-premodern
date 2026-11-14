@@ -45,7 +45,7 @@ export function sortEvents(events) {
   });
 }
 
-// Reads every event file with defaults applied (name = "<place> <type>", mode = "roundByRound")
+// Reads every event file with defaults applied (name = "<place> <type>")
 // and decks resolved through data/decks.json (registry name and colors).
 export async function loadEventFiles(root) {
   const dir = path.resolve(root, EVENTS_DIR);
@@ -95,9 +95,6 @@ export function toSourceEvent(event) {
   const source = structuredClone(event);
   if (source.place && source.type && source.name === `${source.place} ${source.type}`) {
     delete source.name;
-  }
-  if (source.mode === 'roundByRound') {
-    delete source.mode;
   }
   for (const standing of source.standings ?? []) {
     if (standing.deck) standing.deck = { name: standing.deck.name };

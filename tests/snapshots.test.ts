@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
@@ -74,7 +74,6 @@ test('site: player details', () => {
         deck: `${deck.deckName} (${deck.colors})`,
         record: formatRecord(deck.match),
         winrate: deck.matchWinPercent,
-        matchups: deck.matchups.map((m) => `${m.deckName} | ${formatRecord(m.match)} | ${m.matchWinPercent}%`),
       })),
     };
   }
@@ -98,7 +97,10 @@ test('generate-data: event pages use registry names and colors', () => {
   }
 });
 
-test('generate-data: events index and matchups', () => {
+test('generate-data: events index', () => {
   matchSnapshot('generated-events-index', eventsIndex);
-  matchSnapshot('generated-matchups', readGenerated('matchups.json'));
+});
+
+test('generate-data: no deck vs deck matrix', () => {
+  assert.equal(existsSync(path.join(workdir, 'public/data/matchups.json')), false);
 });

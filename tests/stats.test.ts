@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { formatDate, formatRecord } from '../src/lib/format.ts';
-import { buildPlayersList, effectiveMatchRecord, matchWinPercent } from '../src/lib/stats.ts';
-import type { EventItem, RecordStat, RoundResult, Standing } from '../src/types.ts';
+import { buildPlayerDetail, buildPlayersList, matchWinPercent } from '../src/lib/stats.ts';
+import type { EventItem, RecordStat, Standing } from '../src/types.ts';
 
 const rec = (wins: number, losses: number, draws = 0): RecordStat => ({ wins, losses, draws });
 
-function standing(playerId: string, playerName: string, match: RecordStat, rounds: RoundResult[] = []): Standing {
+function standing(playerId: string, playerName: string, match: RecordStat): Standing {
   return {
     rank: 1,
     playerId,
@@ -14,7 +14,6 @@ function standing(playerId: string, playerName: string, match: RecordStat, round
     points: 0,
     deck: { name: 'Test Deck', colors: 'U' },
     match,
-    rounds,
   };
 }
 
@@ -36,19 +35,24 @@ describe('matchWinPercent', () => {
   });
 });
 
-describe('effectiveMatchRecord', () => {
-  test('excludes byes when round data is available', () => {
-    const row = standing('p01', 'Jan Nowak', rec(2, 1), [
-      { round: 1, opponentPlayerId: 'p02', resultType: 'PLAYED', match: rec(1, 0) },
-      { round: 2, opponentPlayerId: null, resultType: 'BYE', match: rec(1, 0) },
-      { round: 3, opponentPlayerId: 'p03', resultType: 'PLAYED', match: rec(0, 1) },
-    ]);
-    assert.deepEqual(effectiveMatchRecord(row), rec(1, 1));
-  });
+describe('buildPlayerDetail', () => {
+  const withDeck = (row: Standing, name: string, colors: string): Standing => ({ ...row, deck: { name, colors } });
 
-  test('uses the raw record for standings-only rows without rounds', () => {
-    const row = standing('p01', 'Jan Nowak', rec(2, 1));
-    assert.deepEqual(effectiveMatchRecord(row), rec(2, 1));
+  test('sums the match record per deck from the standings', () => {
+    const events = [
+      event('e3', '2026-03-01', [withDeck(standing('jan-nowak', 'Jan Nowak', rec(1, 2, 1)), 'Goblins', 'R')]),
+      event('e2', '2026-02-01', [withDeck(standing('jan-nowak', 'Jan Nowak', rec(3, 0)), 'Replenish', 'UW')]),
+      event('e1', '2026-01-01', [withDeck(standing('jan-nowak', 'Jan Nowak', rec(2, 1)), 'Replenish', 'UW')]),
+    ];
+    const detail = buildPlayerDetail(events, 'jan-nowak')!;
+    assert.deepEqual(detail.match, rec(6, 3, 1));
+    assert.deepEqual(
+      detail.deckStats.map((deck) => [deck.deckName, deck.match, deck.matchWinPercent]),
+      [
+        ['Replenish', rec(5, 1), 83.33],
+        ['Goblins', rec(1, 2, 1), 37.5],
+      ],
+    );
   });
 });
 

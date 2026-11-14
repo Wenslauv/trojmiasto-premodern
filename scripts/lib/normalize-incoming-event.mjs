@@ -70,43 +70,36 @@ function isTemporaryPlayerId(value) {
   return typeof value === 'string' && (/^player-[a-z0-9-]+$/i.test(value) || value.toLowerCase() === 'auto');
 }
 
-function normalizeResultType(value) {
-  if (typeof value !== 'string') return 'PLAYED';
-  const up = value.toUpperCase();
-  if (up === 'BYE' || up === 'ID' || up === 'PLAYED') return up;
-  return 'PLAYED';
+const STANDINGS_ONLY_HINT = 'Only standings are tracked: rank, player, deck, points and match.';
+
+// Drafts in the old format may carry fields without data (mode "standingsOnly", empty rounds,
+// localId labels); they are dropped. Round results and game records are an error.
+function dropLegacyFields(event) {
+  if (event.mode !== undefined) {
+    if (event.mode !== 'standingsOnly') {
+      throw new Error(`Round-by-round events are not supported (mode "${event.mode}"). ${STANDINGS_ONLY_HINT}`);
+    }
+    delete event.mode;
+  }
+  if (event.rounds !== undefined) {
+    throw new Error(`Round results are not supported. ${STANDINGS_ONLY_HINT}`);
+  }
+  for (const [index, standing] of (event.standings ?? []).entries()) {
+    if (Array.isArray(standing.rounds) && standing.rounds.length === 0) delete standing.rounds;
+    if (standing.rounds !== undefined) {
+      throw new Error(`Round results are not supported (standings[${index}].rounds). ${STANDINGS_ONLY_HINT}`);
+    }
+    if (standing.game !== undefined) {
+      throw new Error(`Game records are not supported (standings[${index}].game). ${STANDINGS_ONLY_HINT}`);
+    }
+    delete standing.localId;
+  }
 }
 
-function normalizeMode(value) {
-  if (typeof value !== 'string') return 'roundByRound';
-  const mode = value.trim();
-  if (mode === 'standingsOnly' || mode === 'roundByRound') return mode;
-  return 'roundByRound';
-}
-
-function emptyRecord() {
-  return { wins: 0, losses: 0, draws: 0 };
-}
-
-function mergeRecord(a, b) {
-  return {
-    wins: a.wins + b.wins,
-    losses: a.losses + b.losses,
-    draws: a.draws + b.draws,
-  };
-}
-
-function matchFromGame(game) {
-  if (game.wins > game.losses) return { wins: 1, losses: 0, draws: 0 };
-  if (game.wins < game.losses) return { wins: 0, losses: 1, draws: 0 };
-  return { wins: 0, losses: 0, draws: 1 };
-}
-
-// Fills fields that event files may omit: name ("<place> <type>") and mode ("roundByRound").
+// Fills fields that event files may omit: name ("<place> <type>").
 export function applyEventDefaults(event) {
   const result = structuredClone(event);
   ensureEventMetadata(result);
-  result.mode = normalizeMode(result.mode);
   return result;
 }
 
@@ -118,11 +111,8 @@ export function normalizeIncomingEvent(incomingEvent, players, decks) {
   const newPlayers = [];
   const newDecks = [];
   ensureEventMetadata(normalized);
-  normalized.mode = normalizeMode(normalized.mode);
+  dropLegacyFields(normalized);
 
-  const localIdMap = new Map();
-  const localNameToId = new Map();
-  const eventLocalToPlayerId = new Map();
   const standings = normalized.standings ?? [];
 
   for (const [index, standing] of standings.entries()) {
@@ -150,10 +140,6 @@ export function normalizeIncomingEvent(incomingEvent, players, decks) {
     const normalizedPlayerName = normalizeText(standing.playerName);
     const ref = typeof standing.playerRef === 'string' ? standing.playerRef : null;
     const playerHint = `standings[${index}]`;
-
-    if (standing.localId === undefined || standing.localId === null) {
-      standing.localId = `s${index + 1}`;
-    }
 
     if (typeof originalId === 'string' && !isTemporaryPlayerId(originalId)) {
       if (!knownPlayers.idToName.has(originalId)) {
@@ -211,103 +197,6 @@ export function normalizeIncomingEvent(incomingEvent, players, decks) {
       for (const alias of aliasesFromName(standing.playerName)) {
         addAlias(knownPlayers.aliasToIds, alias, standing.playerId);
       }
-    }
-
-    if (typeof originalId === 'string' && typeof standing.playerId === 'string') {
-      localIdMap.set(originalId, standing.playerId);
-    }
-    if (typeof standing.playerName === 'string' && typeof standing.playerId === 'string') {
-      localNameToId.set(normalizeText(standing.playerName), standing.playerId);
-    }
-    if (standing.localId !== undefined && standing.localId !== null && typeof standing.playerId === 'string') {
-      eventLocalToPlayerId.set(String(standing.localId), standing.playerId);
-    }
-
-    if (!Array.isArray(standing.rounds)) {
-      standing.rounds = [];
-    }
-  }
-
-  for (const [standingIndex, standing] of standings.entries()) {
-    const playerHint = `standings[${standingIndex}]`;
-    let standingMatch = emptyRecord();
-    let standingGame = emptyRecord();
-
-    for (const round of standing.rounds ?? []) {
-      round.resultType = normalizeResultType(round.resultType);
-
-      if (round.opponentLocalId !== undefined && round.opponentLocalId !== null) {
-        const opponentLocalKey = String(round.opponentLocalId);
-        if (eventLocalToPlayerId.has(opponentLocalKey)) {
-          round.opponentPlayerId = eventLocalToPlayerId.get(opponentLocalKey);
-        }
-      }
-
-      const roundRef = typeof round.opponentPlayerRef === 'string' ? round.opponentPlayerRef : null;
-      const resolvedRoundRef = resolvePlayerReference(roundRef, knownPlayers, `${playerHint}.rounds[${round.round ?? '?'}].opponentPlayerRef`);
-      if (resolvedRoundRef) {
-        round.opponentPlayerId = resolvedRoundRef.playerId;
-      }
-
-      const fromRoundName = typeof round.opponentPlayerName === 'string' ? round.opponentPlayerName : null;
-      const normalizedRoundName = normalizeText(fromRoundName);
-
-      if (normalizedRoundName && localNameToId.has(normalizedRoundName)) {
-        round.opponentPlayerId = localNameToId.get(normalizedRoundName);
-        continue;
-      }
-
-      if (normalizedRoundName && knownPlayers.nameToId.has(normalizedRoundName)) {
-        round.opponentPlayerId = knownPlayers.nameToId.get(normalizedRoundName);
-        continue;
-      }
-
-      if (typeof round.opponentPlayerId === 'string') {
-        if (localIdMap.has(round.opponentPlayerId)) {
-          round.opponentPlayerId = localIdMap.get(round.opponentPlayerId);
-        } else if (knownPlayers.nameToId.has(normalizeText(round.opponentPlayerId))) {
-          // Allow opponentPlayerId to be accidentally passed as a name.
-          round.opponentPlayerId = knownPlayers.nameToId.get(normalizeText(round.opponentPlayerId));
-        } else if (localNameToId.has(normalizeText(round.opponentPlayerId))) {
-          // Allow opponentPlayerId to contain local player name.
-          round.opponentPlayerId = localNameToId.get(normalizeText(round.opponentPlayerId));
-        }
-      } else if (round.opponentPlayerId === undefined) {
-        round.opponentPlayerId = null;
-      }
-
-      if (round.resultType === 'BYE') {
-        round.match = { wins: 1, losses: 0, draws: 0 };
-        round.game = { wins: 0, losses: 0, draws: 0 };
-      } else if (round.resultType === 'ID') {
-        round.match = { wins: 0, losses: 0, draws: 0 };
-        round.game = { wins: 0, losses: 0, draws: 0 };
-      } else if (round.game) {
-        // For regular rounds, match outcome is derived from game result.
-        round.match = matchFromGame(round.game);
-      } else if (!round.match) {
-        // Backward-compatible fallback for sparse legacy rows.
-        round.match = { wins: 0, losses: 0, draws: 0 };
-      }
-
-      if (round.resultType !== 'PLAYED' && round.opponentPlayerId === undefined) {
-        round.opponentPlayerId = null;
-      }
-
-      if (normalized.mode !== 'standingsOnly') {
-        if (round.match) {
-          standingMatch = mergeRecord(standingMatch, round.match);
-        }
-        if (round.game) {
-          standingGame = mergeRecord(standingGame, round.game);
-        }
-      }
-    }
-
-    if (normalized.mode !== 'standingsOnly') {
-      // Source of truth is rounds in round-by-round mode, so totals are re-calculated.
-      standing.match = standingMatch;
-      standing.game = standingGame;
     }
   }
 

@@ -6,8 +6,8 @@ import { EVENTS_DIR, loadEventFiles, sortEvents, writeEventFile } from './lib/ev
 import { loadPlayers, savePlayers } from './lib/players.mjs';
 import { loadDecks, saveDecks } from './lib/decks.mjs';
 
-// Re-normalizes an edited event file in place: resolves players, recalculates
-// standings totals from rounds and validates the result.
+// Re-normalizes an edited event file in place: resolves players and decks against the
+// registries, drops leftover fields of the old round-by-round format and validates the result.
 
 const root = process.cwd();
 

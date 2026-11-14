@@ -2,10 +2,8 @@
   "id": "2026-08-10-sidequest-weekly",
   "date": "2026-08-10",
   "location": "Gdansk",
-  "mode": "roundByRound",
   "standings": [
     {
-      "localId": "Marcin",
       "rank": 1,
       "playerName": "Marcin Kowalski",
       "playerRef": "marcin-kowalski",
@@ -13,86 +11,14 @@
       "deck": {
         "name": "Devourer"
       },
-      "rounds": [
-        {
-          "round": 1,
-          "opponentLocalId": "Maciej",
-          "game": {
-            "wins": 2,
-            "losses": 0,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "maciej-lbik",
-          "match": {
-            "wins": 1,
-            "losses": 0,
-            "draws": 0
-          }
-        },
-        {
-          "round": 2,
-          "opponentLocalId": "Piotr",
-          "game": {
-            "wins": 2,
-            "losses": 0,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "piotr-orlowski",
-          "match": {
-            "wins": 1,
-            "losses": 0,
-            "draws": 0
-          }
-        },
-        {
-          "round": 3,
-          "opponentLocalId": "Jakub",
-          "game": {
-            "wins": 2,
-            "losses": 0,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "jakub-rabalski",
-          "match": {
-            "wins": 1,
-            "losses": 0,
-            "draws": 0
-          }
-        },
-        {
-          "round": 4,
-          "opponentLocalId": "Damian",
-          "game": {
-            "wins": 2,
-            "losses": 0,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "damian-krasny",
-          "match": {
-            "wins": 1,
-            "losses": 0,
-            "draws": 0
-          }
-        }
-      ],
       "match": {
         "wins": 4,
-        "losses": 0,
-        "draws": 0
-      },
-      "game": {
-        "wins": 8,
         "losses": 0,
         "draws": 0
       },
       "playerId": "marcin-kowalski"
     },
     {
-      "localId": "Maciej",
       "rank": 2,
       "playerName": "Maciej Łbik",
       "playerRef": "maciej-lbik",
@@ -100,85 +26,14 @@
       "deck": {
         "name": "Quiet Tribe"
       },
-      "rounds": [
-        {
-          "round": 1,
-          "opponentLocalId": "Marcin",
-          "game": {
-            "wins": 0,
-            "losses": 2,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "marcin-kowalski",
-          "match": {
-            "wins": 0,
-            "losses": 1,
-            "draws": 0
-          }
-        },
-        {
-          "round": 2,
-          "resultType": "BYE",
-          "opponentPlayerId": null,
-          "match": {
-            "wins": 1,
-            "losses": 0,
-            "draws": 0
-          },
-          "game": {
-            "wins": 0,
-            "losses": 0,
-            "draws": 0
-          }
-        },
-        {
-          "round": 3,
-          "opponentLocalId": "Piotr",
-          "game": {
-            "wins": 2,
-            "losses": 0,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "piotr-orlowski",
-          "match": {
-            "wins": 1,
-            "losses": 0,
-            "draws": 0
-          }
-        },
-        {
-          "round": 4,
-          "opponentLocalId": "Jakub",
-          "game": {
-            "wins": 1,
-            "losses": 1,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "jakub-rabalski",
-          "match": {
-            "wins": 0,
-            "losses": 0,
-            "draws": 1
-          }
-        }
-      ],
       "match": {
         "wins": 2,
         "losses": 1,
         "draws": 1
       },
-      "game": {
-        "wins": 3,
-        "losses": 3,
-        "draws": 0
-      },
       "playerId": "maciej-lbik"
     },
     {
-      "localId": "Piotr",
       "rank": 3,
       "playerName": "Piotr Orłowski",
       "playerRef": "new:piotr",
@@ -186,85 +41,14 @@
       "deck": {
         "name": "MonoRed Ponza"
       },
-      "rounds": [
-        {
-          "round": 1,
-          "opponentLocalId": "Damian",
-          "game": {
-            "wins": 2,
-            "losses": 0,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "damian-krasny",
-          "match": {
-            "wins": 1,
-            "losses": 0,
-            "draws": 0
-          }
-        },
-        {
-          "round": 2,
-          "opponentLocalId": "Marcin",
-          "game": {
-            "wins": 0,
-            "losses": 2,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "marcin-kowalski",
-          "match": {
-            "wins": 0,
-            "losses": 1,
-            "draws": 0
-          }
-        },
-        {
-          "round": 3,
-          "opponentLocalId": "Maciej",
-          "game": {
-            "wins": 0,
-            "losses": 2,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "maciej-lbik",
-          "match": {
-            "wins": 0,
-            "losses": 1,
-            "draws": 0
-          }
-        },
-        {
-          "round": 4,
-          "resultType": "BYE",
-          "opponentPlayerId": null,
-          "match": {
-            "wins": 1,
-            "losses": 0,
-            "draws": 0
-          },
-          "game": {
-            "wins": 0,
-            "losses": 0,
-            "draws": 0
-          }
-        }
-      ],
       "match": {
         "wins": 2,
         "losses": 2,
         "draws": 0
       },
-      "game": {
-        "wins": 2,
-        "losses": 4,
-        "draws": 0
-      },
       "playerId": "piotr-orlowski"
     },
     {
-      "localId": "Damian",
       "rank": 4,
       "playerName": "Damian Kraśny",
       "playerRef": "damian-krasny",
@@ -272,85 +56,14 @@
       "deck": {
         "name": "Reanimator"
       },
-      "rounds": [
-        {
-          "round": 1,
-          "opponentLocalId": "Piotr",
-          "game": {
-            "wins": 0,
-            "losses": 2,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "piotr-orlowski",
-          "match": {
-            "wins": 0,
-            "losses": 1,
-            "draws": 0
-          }
-        },
-        {
-          "round": 2,
-          "opponentLocalId": "Jakub",
-          "game": {
-            "wins": 2,
-            "losses": 1,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "jakub-rabalski",
-          "match": {
-            "wins": 1,
-            "losses": 0,
-            "draws": 0
-          }
-        },
-        {
-          "round": 3,
-          "resultType": "BYE",
-          "opponentPlayerId": null,
-          "match": {
-            "wins": 1,
-            "losses": 0,
-            "draws": 0
-          },
-          "game": {
-            "wins": 0,
-            "losses": 0,
-            "draws": 0
-          }
-        },
-        {
-          "round": 4,
-          "opponentLocalId": "Marcin",
-          "game": {
-            "wins": 0,
-            "losses": 2,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "marcin-kowalski",
-          "match": {
-            "wins": 0,
-            "losses": 1,
-            "draws": 0
-          }
-        }
-      ],
       "match": {
         "wins": 2,
         "losses": 2,
         "draws": 0
       },
-      "game": {
-        "wins": 2,
-        "losses": 5,
-        "draws": 0
-      },
       "playerId": "damian-krasny"
     },
     {
-      "localId": "Jakub",
       "rank": 5,
       "playerName": "Jakub Rąbalsky",
       "playerRef": "jakub-rabalski",
@@ -358,80 +71,10 @@
       "deck": {
         "name": "TerraOath"
       },
-      "rounds": [
-        {
-          "round": 1,
-          "resultType": "BYE",
-          "opponentPlayerId": null,
-          "match": {
-            "wins": 1,
-            "losses": 0,
-            "draws": 0
-          },
-          "game": {
-            "wins": 0,
-            "losses": 0,
-            "draws": 0
-          }
-        },
-        {
-          "round": 2,
-          "opponentLocalId": "Damian",
-          "game": {
-            "wins": 1,
-            "losses": 2,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "damian-krasny",
-          "match": {
-            "wins": 0,
-            "losses": 1,
-            "draws": 0
-          }
-        },
-        {
-          "round": 3,
-          "opponentLocalId": "Marcin",
-          "game": {
-            "wins": 0,
-            "losses": 2,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "marcin-kowalski",
-          "match": {
-            "wins": 0,
-            "losses": 1,
-            "draws": 0
-          }
-        },
-        {
-          "round": 4,
-          "opponentLocalId": "Maciej",
-          "game": {
-            "wins": 1,
-            "losses": 1,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "maciej-lbik",
-          "match": {
-            "wins": 0,
-            "losses": 0,
-            "draws": 1
-          }
-        }
-      ],
       "match": {
         "wins": 1,
         "losses": 2,
         "draws": 1
-      },
-      "game": {
-        "wins": 2,
-        "losses": 5,
-        "draws": 0
       },
       "playerId": "jakub-rabalski"
     }

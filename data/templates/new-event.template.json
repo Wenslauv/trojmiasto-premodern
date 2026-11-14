@@ -1,38 +1,22 @@
 {
-  "place": "Futurex",
-  "type": "monthly",
-  "date": "2026-07-15",
+  "place": "SideQuest",
+  "type": "weekly",
+  "date": "2026-07-20",
   "location": "Gdansk",
-  "mode": "roundByRound",
   "standings": [
     {
-      "localId": "A",
       "rank": 1,
       "playerRef": "p02",
-      "points": 4,
-      "deck": { "name": "Mono-Red Aggro", "colors": "R" },
-      "rounds": [
-        {
-          "round": 1,
-          "opponentLocalId": "B",
-          "game": { "wins": 2, "losses": 0, "draws": 0 }
-        }
-      ]
+      "points": 12,
+      "deck": { "name": "Replenish", "colors": "UW" },
+      "match": { "wins": 4, "losses": 0, "draws": 0 }
     },
     {
-      "localId": "B",
       "rank": 2,
       "playerName": "New Player",
-      "points": 3,
-      "deck": { "name": "UW Control", "colors": "WU" },
-      "rounds": [
-        {
-          "round": 1,
-          "opponentLocalId": "A",
-          "game": { "wins": 0, "losses": 2, "draws": 0 }
-        },
-        { "round": 2, "resultType": "BYE" }
-      ]
+      "points": 9,
+      "deck": { "name": "Monoblack", "colors": "B" },
+      "match": { "wins": 3, "losses": 1, "draws": 0 }
     }
   ]
 }

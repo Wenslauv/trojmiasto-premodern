@@ -3,7 +3,6 @@
   "type": "weekly",
   "date": "2026-10-19",
   "location": "Gdansk",
-  "mode": "standingsOnly",
   "standings": [
     {
       "rank": 1,
@@ -17,10 +16,8 @@
         "draws": 1
       },
       "playerRef": "maciej-lbik",
-      "localId": "s1",
       "playerId": "maciej-lbik",
-      "playerName": "Maciej Łbik",
-      "rounds": []
+      "playerName": "Maciej Łbik"
     },
     {
       "rank": 2,
@@ -34,10 +31,8 @@
         "draws": 0
       },
       "playerRef": "wiaczaslau-kukhtsiuk",
-      "localId": "s2",
       "playerId": "wiaczaslau-kukhtsiuk",
-      "playerName": "Wiaczasłau Kukhtsiuk",
-      "rounds": []
+      "playerName": "Wiaczasłau Kukhtsiuk"
     },
     {
       "rank": 3,
@@ -51,10 +46,8 @@
         "draws": 0
       },
       "playerRef": "andrzej-pracki",
-      "localId": "s3",
       "playerId": "andrzej-pracki",
-      "playerName": "Andrzej Pracki",
-      "rounds": []
+      "playerName": "Andrzej Pracki"
     },
     {
       "rank": 4,
@@ -68,10 +61,8 @@
         "draws": 2
       },
       "playerRef": "janusz-bulakowski",
-      "localId": "s4",
       "playerId": "janusz-bulakowski",
-      "playerName": "Janusz Bułakowski",
-      "rounds": []
+      "playerName": "Janusz Bułakowski"
     },
     {
       "rank": 5,
@@ -85,9 +76,7 @@
         "draws": 0
       },
       "playerName": "Robert Jablonski",
-      "localId": "s5",
-      "playerId": "robert-jablonski",
-      "rounds": []
+      "playerId": "robert-jablonski"
     },
     {
       "rank": 6,
@@ -102,10 +91,8 @@
         "draws": 0
       },
       "playerRef": "michal-sekiewicz",
-      "localId": "s6",
       "playerId": "michal-sekiewicz",
-      "playerName": "Michał Sękiewicz",
-      "rounds": []
+      "playerName": "Michał Sękiewicz"
     },
     {
       "rank": 7,
@@ -119,10 +106,8 @@
         "draws": 0
       },
       "playerRef": "piotr-orlowski",
-      "localId": "s7",
       "playerId": "piotr-orlowski",
-      "playerName": "Piotr Orłowski",
-      "rounds": []
+      "playerName": "Piotr Orłowski"
     },
     {
       "rank": 8,
@@ -136,10 +121,8 @@
         "draws": 0
       },
       "playerRef": "grzegorz-talewski",
-      "localId": "s8",
       "playerId": "grzegorz-talewski",
-      "playerName": "Grzegorz Talewski",
-      "rounds": []
+      "playerName": "Grzegorz Talewski"
     },
     {
       "rank": 9,
@@ -153,10 +136,8 @@
         "draws": 1
       },
       "playerRef": "jakub-rabalski",
-      "localId": "s9",
       "playerId": "jakub-rabalski",
-      "playerName": "Jakub Rąbalsky",
-      "rounds": []
+      "playerName": "Jakub Rąbalsky"
     },
     {
       "rank": 10,
@@ -170,10 +151,8 @@
         "draws": 1
       },
       "playerRef": "marcin-gornowicz",
-      "localId": "s10",
       "playerId": "marcin-gornowicz",
-      "playerName": "Marcin Gornowicz",
-      "rounds": []
+      "playerName": "Marcin Gornowicz"
     },
     {
       "rank": 11,
@@ -187,10 +166,8 @@
         "draws": 0
       },
       "playerRef": "piotr-zielinski",
-      "localId": "s11",
       "playerId": "piotr-zielinski",
-      "playerName": "Piotr Zieliński",
-      "rounds": []
+      "playerName": "Piotr Zieliński"
     },
     {
       "rank": 12,
@@ -204,10 +181,8 @@
         "draws": 0
       },
       "playerRef": "marcin-kowalski",
-      "localId": "s12",
       "playerId": "marcin-kowalski",
-      "playerName": "Marcin Kowalski",
-      "rounds": []
+      "playerName": "Marcin Kowalski"
     },
     {
       "rank": 13,
@@ -221,10 +196,8 @@
         "draws": 0
       },
       "playerRef": "jeremi-ziolkowski-lbik",
-      "localId": "s13",
       "playerId": "jeremi-ziolkowski-lbik",
-      "playerName": "Jeremi Ziółkowski-Łbik",
-      "rounds": []
+      "playerName": "Jeremi Ziółkowski-Łbik"
     },
     {
       "rank": 14,
@@ -238,10 +211,8 @@
         "draws": 1
       },
       "playerRef": "damian-krasny",
-      "localId": "s14",
       "playerId": "damian-krasny",
-      "playerName": "Damian Kraśny",
-      "rounds": []
+      "playerName": "Damian Kraśny"
     }
   ],
   "id": "2026-10-19-sidequest-weekly"

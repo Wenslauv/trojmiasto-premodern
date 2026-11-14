@@ -3,7 +3,6 @@
   "type": "monthly",
   "date": "2026-10-16",
   "location": "Gdynia",
-  "mode": "standingsOnly",
   "standings": [
     {
       "rank": 1,
@@ -17,10 +16,8 @@
         "losses": 1,
         "draws": 0
       },
-      "localId": "s1",
       "playerId": "marcin-kowalski",
-      "playerName": "Marcin Kowalski",
-      "rounds": []
+      "playerName": "Marcin Kowalski"
     },
     {
       "rank": 2,
@@ -34,10 +31,8 @@
         "losses": 1,
         "draws": 0
       },
-      "localId": "s2",
       "playerId": "michael-barge",
-      "playerName": "Michael Barge",
-      "rounds": []
+      "playerName": "Michael Barge"
     },
     {
       "rank": 3,
@@ -51,10 +46,8 @@
         "losses": 1,
         "draws": 0
       },
-      "localId": "s3",
       "playerId": "adam-modrzejewski",
-      "playerName": "Adam Modrzejewski",
-      "rounds": []
+      "playerName": "Adam Modrzejewski"
     },
     {
       "rank": 4,
@@ -68,9 +61,7 @@
         "losses": 3,
         "draws": 0
       },
-      "localId": "s4",
-      "playerId": "pawel-kawa",
-      "rounds": []
+      "playerId": "pawel-kawa"
     }
   ],
   "id": "2026-10-16-futurex-monthly"

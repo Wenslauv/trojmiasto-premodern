@@ -4,354 +4,76 @@
   "location": "Gdansk",
   "standings": [
     {
-      "localId": "ML",
       "rank": 1,
       "playerName": "Maciej Łbik",
       "points": 9,
       "deck": {
         "name": "Quiet Tribe"
       },
-      "rounds": [
-        {
-          "round": 1,
-          "resultType": "BYE",
-          "opponentPlayerId": null,
-          "match": {
-            "wins": 1,
-            "losses": 0,
-            "draws": 0
-          },
-          "game": {
-            "wins": 0,
-            "losses": 0,
-            "draws": 0
-          }
-        },
-        {
-          "round": 2,
-          "opponentLocalId": "WK",
-          "game": {
-            "wins": 2,
-            "losses": 1,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "wiaczaslau-kukhtsiuk",
-          "match": {
-            "wins": 1,
-            "losses": 0,
-            "draws": 0
-          }
-        },
-        {
-          "round": 3,
-          "opponentLocalId": "WC",
-          "game": {
-            "wins": 2,
-            "losses": 0,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "wojciech-cwiklinski",
-          "match": {
-            "wins": 1,
-            "losses": 0,
-            "draws": 0
-          }
-        }
-      ],
       "playerId": "maciej-lbik",
       "match": {
         "wins": 3,
         "losses": 0,
         "draws": 0
-      },
-      "game": {
-        "wins": 4,
-        "losses": 1,
-        "draws": 0
       }
     },
     {
-      "localId": "WK",
       "rank": 2,
       "playerName": "Wiaczasłau Kukhtsiuk",
       "points": 6,
       "deck": {
         "name": "Replenish"
       },
-      "rounds": [
-        {
-          "round": 1,
-          "opponentLocalId": "JR",
-          "game": {
-            "wins": 2,
-            "losses": 1,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "jakub-rabalski",
-          "match": {
-            "wins": 1,
-            "losses": 0,
-            "draws": 0
-          }
-        },
-        {
-          "round": 2,
-          "opponentLocalId": "ML",
-          "game": {
-            "wins": 1,
-            "losses": 2,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "maciej-lbik",
-          "match": {
-            "wins": 0,
-            "losses": 1,
-            "draws": 0
-          }
-        },
-        {
-          "round": 3,
-          "opponentLocalId": "DK",
-          "game": {
-            "wins": 2,
-            "losses": 0,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "damian-krasny",
-          "match": {
-            "wins": 1,
-            "losses": 0,
-            "draws": 0
-          }
-        }
-      ],
       "playerId": "wiaczaslau-kukhtsiuk",
       "match": {
         "wins": 2,
         "losses": 1,
         "draws": 0
-      },
-      "game": {
-        "wins": 5,
-        "losses": 3,
-        "draws": 0
       }
     },
     {
-      "localId": "WC",
       "rank": 3,
       "playerName": "Wojciech Ćwikliński",
       "points": 6,
       "deck": {
         "name": "Stasis"
       },
-      "rounds": [
-        {
-          "round": 1,
-          "opponentLocalId": "DK",
-          "game": {
-            "wins": 2,
-            "losses": 0,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "damian-krasny",
-          "match": {
-            "wins": 1,
-            "losses": 0,
-            "draws": 0
-          }
-        },
-        {
-          "round": 2,
-          "opponentLocalId": "JR",
-          "game": {
-            "wins": 2,
-            "losses": 1,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "jakub-rabalski",
-          "match": {
-            "wins": 1,
-            "losses": 0,
-            "draws": 0
-          }
-        },
-        {
-          "round": 3,
-          "opponentLocalId": "ML",
-          "game": {
-            "wins": 0,
-            "losses": 2,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "maciej-lbik",
-          "match": {
-            "wins": 0,
-            "losses": 1,
-            "draws": 0
-          }
-        }
-      ],
       "playerId": "wojciech-cwiklinski",
       "match": {
         "wins": 2,
         "losses": 1,
         "draws": 0
-      },
-      "game": {
-        "wins": 4,
-        "losses": 3,
-        "draws": 0
       }
     },
     {
-      "localId": "JR",
       "rank": 4,
       "playerName": "Jakub Rąbalsky",
       "points": 3,
       "deck": {
         "name": "Moneyball"
       },
-      "rounds": [
-        {
-          "round": 1,
-          "opponentLocalId": "WK",
-          "game": {
-            "wins": 1,
-            "losses": 2,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "wiaczaslau-kukhtsiuk",
-          "match": {
-            "wins": 0,
-            "losses": 1,
-            "draws": 0
-          }
-        },
-        {
-          "round": 2,
-          "opponentLocalId": "WC",
-          "game": {
-            "wins": 1,
-            "losses": 2,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "wojciech-cwiklinski",
-          "match": {
-            "wins": 0,
-            "losses": 1,
-            "draws": 0
-          }
-        },
-        {
-          "round": 3,
-          "resultType": "BYE",
-          "opponentPlayerId": null,
-          "match": {
-            "wins": 1,
-            "losses": 0,
-            "draws": 0
-          },
-          "game": {
-            "wins": 0,
-            "losses": 0,
-            "draws": 0
-          }
-        }
-      ],
       "playerId": "jakub-rabalski",
       "match": {
         "wins": 1,
         "losses": 2,
         "draws": 0
-      },
-      "game": {
-        "wins": 2,
-        "losses": 4,
-        "draws": 0
       }
     },
     {
-      "localId": "DK",
       "rank": 5,
       "playerName": "Damian Kraśny",
       "points": 3,
       "deck": {
         "name": "Sneak and Show"
       },
-      "rounds": [
-        {
-          "round": 1,
-          "opponentLocalId": "WC",
-          "game": {
-            "wins": 0,
-            "losses": 2,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "wojciech-cwiklinski",
-          "match": {
-            "wins": 0,
-            "losses": 1,
-            "draws": 0
-          }
-        },
-        {
-          "round": 2,
-          "resultType": "BYE",
-          "opponentPlayerId": null,
-          "match": {
-            "wins": 1,
-            "losses": 0,
-            "draws": 0
-          },
-          "game": {
-            "wins": 0,
-            "losses": 0,
-            "draws": 0
-          }
-        },
-        {
-          "round": 3,
-          "opponentLocalId": "WK",
-          "game": {
-            "wins": 0,
-            "losses": 2,
-            "draws": 0
-          },
-          "resultType": "PLAYED",
-          "opponentPlayerId": "wiaczaslau-kukhtsiuk",
-          "match": {
-            "wins": 0,
-            "losses": 1,
-            "draws": 0
-          }
-        }
-      ],
       "playerId": "damian-krasny",
       "match": {
         "wins": 1,
         "losses": 2,
         "draws": 0
-      },
-      "game": {
-        "wins": 0,
-        "losses": 4,
-        "draws": 0
       }
     }
   ],
-  "mode": "roundByRound",
   "type": "weekly",
   "place": "SideQuest"
 }

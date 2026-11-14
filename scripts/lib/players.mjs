@@ -162,11 +162,6 @@ export function assertKnownPlayerIds(events, players) {
       if (!ids.has(standing.playerId)) {
         throw new Error(`Unknown player "${standing.playerId}" in event ${event.id}. Add it to ${PLAYERS_PATH}.`);
       }
-      for (const round of standing.rounds ?? []) {
-        if (round.opponentPlayerId !== null && round.opponentPlayerId !== undefined && !ids.has(round.opponentPlayerId)) {
-          throw new Error(`Unknown opponent "${round.opponentPlayerId}" in event ${event.id}, round ${round.round}.`);
-        }
-      }
     }
   }
 }

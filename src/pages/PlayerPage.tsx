@@ -53,7 +53,6 @@ function PlayerPage() {
               <th>Deck Colors</th>
               <th>Deck Name</th>
               <th>Match</th>
-              <th>Game</th>
             </tr>
           </thead>
           <tbody>
@@ -76,7 +75,6 @@ function PlayerPage() {
                   </Link>
                 </td>
                 <td>{formatRecord(row.match)}</td>
-                <td>{formatRecord(row.game ?? row.match)}</td>
               </tr>
             ))}
           </tbody>
@@ -86,41 +84,15 @@ function PlayerPage() {
       <h3>Deck Performance</h3>
       <div className="deck-stats">
         {player.deckStats.map((deck) => (
-          <details className="deck-stat-block" key={deck.deckName}>
-            <summary>
-              <span className="deck-stat-name">{deck.deckName}</span>
-              <span className={`deck-stat-winrate ${getWinrateTone(deck.matchWinPercent)}`}>
-                {deck.matchWinPercent.toFixed(2)}%
-              </span>
-              <span className="deck-stat-record">
-                {formatRecord(deck.match)} ({formatRecordTotal(deck.match)})
-              </span>
-            </summary>
-            {deck.matchups.length > 0 && (
-              <table className="deck-matchup-table">
-                <thead>
-                  <tr>
-                    <th>Deck</th>
-                    <th>Winrate</th>
-                    <th>Record</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {deck.matchups.map((matchup) => (
-                    <tr key={matchup.deckName}>
-                      <td>{matchup.deckName}</td>
-                      <td className={getWinrateTone(matchup.matchWinPercent)}>
-                        {matchup.matchWinPercent.toFixed(2)}%
-                      </td>
-                      <td>
-                        {formatRecord(matchup.match)} ({formatRecordTotal(matchup.match)})
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-          </details>
+          <div className="deck-stat-block" key={deck.deckName}>
+            <span className="deck-stat-name">{deck.deckName}</span>
+            <span className={`deck-stat-winrate ${getWinrateTone(deck.matchWinPercent)}`}>
+              {deck.matchWinPercent.toFixed(2)}%
+            </span>
+            <span className="deck-stat-record">
+              {formatRecord(deck.match)} ({formatRecordTotal(deck.match)})
+            </span>
+          </div>
         ))}
       </div>
     </section>

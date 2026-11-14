@@ -1,7 +1,6 @@
 {
   "date": "2026-08-14",
   "location": "Gdynia",
-  "mode": "standingsOnly",
   "standings": [
     {
       "rank": 1,
@@ -16,9 +15,7 @@
         "losses": 0,
         "draws": 1
       },
-      "localId": "s1",
-      "playerId": "wiktor-witkowski",
-      "rounds": []
+      "playerId": "wiktor-witkowski"
     },
     {
       "rank": 2,
@@ -33,9 +30,7 @@
         "losses": 1,
         "draws": 0
       },
-      "localId": "s2",
-      "playerId": "wojciech-cwiklinski",
-      "rounds": []
+      "playerId": "wojciech-cwiklinski"
     },
     {
       "rank": 3,
@@ -50,9 +45,7 @@
         "losses": 1,
         "draws": 0
       },
-      "localId": "s3",
-      "playerId": "marcin-kowalski",
-      "rounds": []
+      "playerId": "marcin-kowalski"
     },
     {
       "rank": 4,
@@ -67,9 +60,7 @@
         "losses": 1,
         "draws": 0
       },
-      "localId": "s4",
-      "playerId": "jakub-domoslawski",
-      "rounds": []
+      "playerId": "jakub-domoslawski"
     },
     {
       "rank": 5,
@@ -84,9 +75,7 @@
         "losses": 1,
         "draws": 1
       },
-      "localId": "s5",
-      "playerId": "piotr-zielinski",
-      "rounds": []
+      "playerId": "piotr-zielinski"
     },
     {
       "rank": 6,
@@ -101,9 +90,7 @@
         "losses": 2,
         "draws": 0
       },
-      "localId": "s6",
-      "playerId": "jakub-rabalski",
-      "rounds": []
+      "playerId": "jakub-rabalski"
     },
     {
       "rank": 7,
@@ -118,9 +105,7 @@
         "losses": 2,
         "draws": 0
       },
-      "localId": "s7",
-      "playerId": "antek-matusiak",
-      "rounds": []
+      "playerId": "antek-matusiak"
     },
     {
       "rank": 8,
@@ -135,9 +120,7 @@
         "losses": 2,
         "draws": 0
       },
-      "localId": "s8",
-      "playerId": "maciek-maciek",
-      "rounds": []
+      "playerId": "maciek-maciek"
     },
     {
       "rank": 9,
@@ -152,9 +135,7 @@
         "losses": 2,
         "draws": 0
       },
-      "localId": "s9",
-      "playerId": "michael-barge",
-      "rounds": []
+      "playerId": "michael-barge"
     },
     {
       "rank": 10,
@@ -169,9 +150,7 @@
         "losses": 2,
         "draws": 0
       },
-      "localId": "s10",
-      "playerId": "marek-bien",
-      "rounds": []
+      "playerId": "marek-bien"
     },
     {
       "rank": 11,
@@ -186,9 +165,7 @@
         "losses": 3,
         "draws": 0
       },
-      "localId": "s11",
-      "playerId": "bartlomiej-bry",
-      "rounds": []
+      "playerId": "bartlomiej-bry"
     },
     {
       "rank": 12,
@@ -203,9 +180,7 @@
         "losses": 3,
         "draws": 0
       },
-      "localId": "s12",
-      "playerId": "arkadiusz-haber",
-      "rounds": []
+      "playerId": "arkadiusz-haber"
     },
     {
       "rank": 13,
@@ -220,9 +195,7 @@
         "losses": 3,
         "draws": 0
       },
-      "localId": "s13",
-      "playerId": "damian-krasny",
-      "rounds": []
+      "playerId": "damian-krasny"
     },
     {
       "rank": 14,
@@ -237,9 +210,7 @@
         "losses": 4,
         "draws": 0
       },
-      "localId": "s14",
-      "playerId": "adam-modrzejewski",
-      "rounds": []
+      "playerId": "adam-modrzejewski"
     }
   ],
   "id": "2026-08-14-futurex-monthly",

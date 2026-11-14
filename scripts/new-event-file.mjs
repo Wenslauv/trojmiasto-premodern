@@ -18,30 +18,11 @@ function todayEventDate() {
   return `${day}.${month}.${year}`;
 }
 
-function resolveTemplate(mode) {
-  if (mode === 'standings') {
-    return path.resolve(root, TEMPLATES_DIR, 'new-event.standings-only.template.json');
-  }
-  return path.resolve(root, TEMPLATES_DIR, 'new-event.template.json');
-}
-
-function resolveOutput(mode, outArg) {
-  if (outArg) return path.resolve(root, outArg);
-  const suffix = mode === 'standings' ? '-standings' : '';
-  return path.resolve(root, INCOMING_DIR, `incoming_${todayEventDate()}${suffix}.json`);
-}
-
+// Copies the event template (standings only) into data/incoming as a draft to fill in.
 async function main() {
-  const modeRaw = parseArg('--mode') ?? 'round';
-  const mode = modeRaw.toLowerCase();
   const outArg = parseArg('--out');
-
-  if (!['round', 'standings'].includes(mode)) {
-    throw new Error('Usage: node scripts/new-event-file.mjs [--mode round|standings] [--out <path>]');
-  }
-
-  const templatePath = resolveTemplate(mode);
-  const outputPath = resolveOutput(mode, outArg);
+  const templatePath = path.resolve(root, TEMPLATES_DIR, 'new-event.template.json');
+  const outputPath = outArg ? path.resolve(root, outArg) : path.resolve(root, INCOMING_DIR, `incoming_${todayEventDate()}.json`);
 
   await mkdir(path.dirname(outputPath), { recursive: true });
   await copyFile(templatePath, outputPath);

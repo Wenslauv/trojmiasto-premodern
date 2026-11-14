@@ -1,4 +1,4 @@
-import type { DeckMatchupMatrix, EventItem, EventsIndexItem, PlayerDetail, PlayerListItem } from '../types';
+import type { EventItem, EventsIndexItem, PlayerDetail, PlayerListItem } from '../types';
 
 // The site only loads files prepared by scripts/generate-data.mjs; nothing is computed here.
 
@@ -40,8 +40,4 @@ export function getPlayersList(): Promise<PlayerListItem[]> {
 
 export function getPlayerById(id: string): Promise<PlayerDetail | undefined> {
   return fetchJson<PlayerDetail>(`data/player/${encodeURIComponent(id)}.json`);
-}
-
-export function getMatchups(): Promise<DeckMatchupMatrix> {
-  return fetchRequired<DeckMatchupMatrix>('data/matchups.json');
 }

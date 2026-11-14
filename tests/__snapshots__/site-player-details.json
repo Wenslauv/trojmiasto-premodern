@@ -20,62 +20,29 @@
       {
         "deck": "Devourer (UR)",
         "record": "11-1-0",
-        "winrate": 91.67,
-        "matchups": [
-          "Stiflenought | 2-0-0 | 100%",
-          "Landstill | 1-0-0 | 100%",
-          "Replenish | 1-0-0 | 100%",
-          "Pit Rack | 1-0-0 | 100%",
-          "TerraGeddon | 1-0-0 | 100%",
-          "Mono Black Control | 1-0-0 | 100%",
-          "Quiet Tribe | 1-0-0 | 100%",
-          "MonoRed Ponza | 1-0-0 | 100%",
-          "TerraOath | 1-0-0 | 100%",
-          "Reanimator | 1-0-0 | 100%",
-          "Stasis | 0-1-0 | 0%"
-        ]
+        "winrate": 91.67
       },
       {
         "deck": "BG Rock (BG)",
         "record": "4-1-1",
-        "winrate": 75,
-        "matchups": [
-          "Devourer | 1-0-0 | 100%",
-          "Contamination | 1-0-0 | 100%",
-          "MonoBlack Ponza | 1-0-0 | 100%",
-          "Sligh | 1-0-0 | 100%",
-          "BG Rock | 0-0-1 | 50%",
-          "hFEB | 0-1-0 | 0%"
-        ]
+        "winrate": 75
       },
       {
         "deck": "Pattern Rector (WUB)",
         "record": "2-1-0",
-        "winrate": 66.67,
-        "matchups": []
+        "winrate": 66.67
       },
       {
         "deck": "Death & Taxes (W)",
         "record": "5-5-0",
-        "winrate": 50,
-        "matchups": [
-          "Quiet Tribe | 1-0-0 | 100%",
-          "Moneyball | 1-0-0 | 100%",
-          "RG Aggro | 1-0-0 | 100%",
-          "BG Rock | 1-0-0 | 100%",
-          "Replenish | 1-1-0 | 50%",
-          "Gro-a-tog | 0-1-0 | 0%",
-          "BW Control | 0-1-0 | 0%",
-          "Darigaaz Midrange | 0-1-0 | 0%",
-          "Monoblack | 0-1-0 | 0%"
-        ]
+        "winrate": 50
       }
     ]
   },
   "jakub-rabalsky": {
     "name": "Jakub Rąbalsky",
-    "record": "9-14-2",
-    "winrate": "40.00",
+    "record": "11-14-2",
+    "winrate": "44.44",
     "favoriteDeck": "Darigaaz Midrange (BRG)",
     "events": [
       "2026-09-21 | SideQuest weekly | 7/8 | Darigaaz Midrange | 1-2-0",
@@ -89,55 +56,31 @@
     ],
     "decks": [
       {
-        "deck": "Darigaaz Midrange (BRG)",
-        "record": "5-5-0",
-        "winrate": 50,
-        "matchups": [
-          "Devourer | 1-0-0 | 100%",
-          "Death & Taxes | 1-0-0 | 100%",
-          "Monoblack | 1-0-0 | 100%",
-          "BG Rock | 1-0-0 | 100%",
-          "Moneyball | 1-1-0 | 50%",
-          "Replenish | 0-2-0 | 0%",
-          "Contamination | 0-1-0 | 0%",
-          "RG Aggro | 0-1-0 | 0%"
-        ]
+        "deck": "TerraOath (GWr)",
+        "record": "3-2-2",
+        "winrate": 57.14
       },
       {
-        "deck": "TerraOath (GWr)",
-        "record": "2-2-2",
-        "winrate": 50,
-        "matchups": [
-          "Quiet Tribe | 0-0-1 | 50%",
-          "Reanimator | 0-1-0 | 0%",
-          "Devourer | 0-1-0 | 0%"
-        ]
+        "deck": "Darigaaz Midrange (BRG)",
+        "record": "5-5-0",
+        "winrate": 50
+      },
+      {
+        "deck": "Moneyball (B)",
+        "record": "1-2-0",
+        "winrate": 33.33
       },
       {
         "deck": "Oath Ponza (GW)",
         "record": "0-3-0",
-        "winrate": 0,
-        "matchups": [
-          "Moneyball | 0-1-0 | 0%",
-          "Devourer | 0-1-0 | 0%",
-          "MonoBlack Ponza | 0-1-0 | 0%"
-        ]
-      },
-      {
-        "deck": "Moneyball (B)",
-        "record": "0-2-0",
-        "winrate": 0,
-        "matchups": [
-          "Replenish | 0-1-0 | 0%",
-          "Stasis | 0-1-0 | 0%"
-        ]
+        "winrate": 0
       }
     ]
   },
   "damian-krasny": {
     "name": "Damian Kraśny",
-    "record": "6-18-1",
-    "winrate": "26.00",
+    "record": "9-18-1",
+    "winrate": "33.93",
     "favoriteDeck": "Darigaaz Midrange (BRG)",
     "events": [
       "2026-09-21 | SideQuest weekly | 6/8 | Finkula | 1-2-0",
@@ -153,62 +96,32 @@
       {
         "deck": "Pit Rack (B)",
         "record": "2-2-0",
-        "winrate": 50,
-        "matchups": [
-          "Moneyball | 1-0-0 | 100%",
-          "Quiet Tribe | 1-0-0 | 100%",
-          "Replenish | 0-1-0 | 0%",
-          "Devourer | 0-1-0 | 0%"
-        ]
+        "winrate": 50
+      },
+      {
+        "deck": "Reanimator (UBR)",
+        "record": "2-2-0",
+        "winrate": 50
+      },
+      {
+        "deck": "Darigaaz Midrange (BRG)",
+        "record": "2-4-1",
+        "winrate": 35.71
       },
       {
         "deck": "Finkula (UWB)",
         "record": "1-2-0",
-        "winrate": 33.33,
-        "matchups": [
-          "Devourer | 1-0-0 | 100%",
-          "BG Rock | 0-1-0 | 0%",
-          "Moneyball | 0-1-0 | 0%"
-        ]
+        "winrate": 33.33
       },
       {
-        "deck": "Reanimator (UBR)",
+        "deck": "Sneak and Show (UR)",
         "record": "1-2-0",
-        "winrate": 33.33,
-        "matchups": [
-          "TerraOath | 1-0-0 | 100%",
-          "MonoRed Ponza | 0-1-0 | 0%",
-          "Devourer | 0-1-0 | 0%"
-        ]
-      },
-      {
-        "deck": "Darigaaz Midrange (BRG)",
-        "record": "1-4-1",
-        "winrate": 25,
-        "matchups": [
-          "Stasis | 0-1-0 | 0%",
-          "Stiflenought | 0-1-0 | 0%",
-          "TerraGeddon | 0-1-0 | 0%"
-        ]
+        "winrate": 33.33
       },
       {
         "deck": "Moneyball (B)",
         "record": "0-3-0",
-        "winrate": 0,
-        "matchups": [
-          "Death & Taxes | 0-1-0 | 0%",
-          "Darigaaz Midrange | 0-1-0 | 0%",
-          "Replenish | 0-1-0 | 0%"
-        ]
-      },
-      {
-        "deck": "Sneak and Show (UR)",
-        "record": "0-2-0",
-        "winrate": 0,
-        "matchups": [
-          "Stasis | 0-1-0 | 0%",
-          "Replenish | 0-1-0 | 0%"
-        ]
+        "winrate": 0
       }
     ]
   },
@@ -230,41 +143,17 @@
       {
         "deck": "BW Control (WB)",
         "record": "3-0-0",
-        "winrate": 100,
-        "matchups": [
-          "Gro-a-tog | 1-0-0 | 100%",
-          "Survival Infestation | 1-0-0 | 100%",
-          "Death & Taxes | 1-0-0 | 100%"
-        ]
+        "winrate": 100
       },
       {
         "deck": "Replenish (UW)",
         "record": "14-3-0",
-        "winrate": 82.35,
-        "matchups": [
-          "Moneyball | 3-0-0 | 100%",
-          "BG Rock | 2-0-0 | 100%",
-          "Darigaaz Midrange | 2-0-0 | 100%",
-          "Contamination | 1-0-0 | 100%",
-          "Finkula | 1-0-0 | 100%",
-          "Pit Rack | 1-0-0 | 100%",
-          "Landstill | 1-0-0 | 100%",
-          "Monoblack | 1-0-0 | 100%",
-          "Sneak and Show | 1-0-0 | 100%",
-          "Death & Taxes | 1-1-0 | 50%",
-          "Devourer | 0-1-0 | 0%",
-          "Quiet Tribe | 0-1-0 | 0%"
-        ]
+        "winrate": 82.35
       },
       {
         "deck": "UWR Solution (UWR)",
         "record": "2-1-0",
-        "winrate": 66.67,
-        "matchups": [
-          "MonoBlack Ponza | 1-0-0 | 100%",
-          "Devourer | 1-0-0 | 100%",
-          "Moneyball | 0-1-0 | 0%"
-        ]
+        "winrate": 66.67
       }
     ]
   },
@@ -286,55 +175,29 @@
       {
         "deck": "Contamination (B)",
         "record": "1-2-0",
-        "winrate": 33.33,
-        "matchups": [
-          "Darigaaz Midrange | 1-0-0 | 100%",
-          "Replenish | 0-1-0 | 0%",
-          "BG Rock | 0-1-0 | 0%"
-        ]
+        "winrate": 33.33
       },
       {
         "deck": "MonoBlack Ponza (B)",
         "record": "1-2-0",
-        "winrate": 33.33,
-        "matchups": [
-          "Oath Ponza | 1-0-0 | 100%",
-          "UWR Solution | 0-1-0 | 0%",
-          "BG Rock | 0-1-0 | 0%"
-        ]
+        "winrate": 33.33
       },
       {
         "deck": "Mono Black Control (B)",
         "record": "2-5-0",
-        "winrate": 28.57,
-        "matchups": [
-          "Quiet Tribe | 1-0-0 | 100%",
-          "Oath Stasis | 1-0-0 | 100%",
-          "Enchantress | 0-1-0 | 0%",
-          "Devourer | 0-1-0 | 0%"
-        ]
+        "winrate": 28.57
       },
       {
         "deck": "Monoblack (B)",
         "record": "2-6-0",
-        "winrate": 25,
-        "matchups": [
-          "Stiflenought | 1-0-0 | 100%",
-          "Death & Taxes | 1-0-0 | 100%",
-          "Landstill | 0-1-0 | 0%",
-          "Moneyball | 0-1-0 | 0%",
-          "Quiet Tribe | 0-1-0 | 0%",
-          "Darigaaz Midrange | 0-1-0 | 0%",
-          "Replenish | 0-1-0 | 0%",
-          "RG Aggro | 0-1-0 | 0%"
-        ]
+        "winrate": 25
       }
     ]
   },
   "piotr-orlowski": {
     "name": "Piotr Orłowski",
-    "record": "8-9-3",
-    "winrate": "47.50",
+    "record": "9-9-3",
+    "winrate": "50.00",
     "favoriteDeck": "BG Rock (BG)",
     "events": [
       "2026-09-21 | SideQuest weekly | 4/8 | BG Rock | 1-1-1",
@@ -348,61 +211,34 @@
       {
         "deck": "hFEB (BGuw)",
         "record": "3-0-0",
-        "winrate": 100,
-        "matchups": [
-          "BG Rock | 1-0-0 | 100%",
-          "Sligh | 1-0-0 | 100%",
-          "Moneyball | 1-0-0 | 100%"
-        ]
+        "winrate": 100
       },
       {
         "deck": "Enchantress (GW)",
         "record": "2-2-0",
-        "winrate": 50,
-        "matchups": [
-          "Mono Black Control | 1-0-0 | 100%",
-          "Quiet Tribe | 1-0-0 | 100%",
-          "TerraOath Speculation | 0-1-0 | 0%",
-          "Devourer | 0-1-0 | 0%"
-        ]
+        "winrate": 50
+      },
+      {
+        "deck": "MonoRed Ponza (R)",
+        "record": "2-2-0",
+        "winrate": 50
       },
       {
         "deck": "BG Rock (BG)",
         "record": "1-2-3",
-        "winrate": 41.67,
-        "matchups": [
-          "Finkula | 1-0-0 | 100%",
-          "BG Rock | 0-0-1 | 50%",
-          "Replenish | 0-1-0 | 0%"
-        ]
-      },
-      {
-        "deck": "MonoRed Ponza (R)",
-        "record": "1-2-0",
-        "winrate": 33.33,
-        "matchups": [
-          "Reanimator | 1-0-0 | 100%",
-          "Devourer | 0-1-0 | 0%",
-          "Quiet Tribe | 0-1-0 | 0%"
-        ]
+        "winrate": 41.67
       },
       {
         "deck": "Finkula (UWB)",
         "record": "1-3-0",
-        "winrate": 25,
-        "matchups": [
-          "Stiflenought | 1-0-0 | 100%",
-          "Replenish | 0-1-0 | 0%",
-          "Quiet Tribe | 0-1-0 | 0%",
-          "Oath Control | 0-1-0 | 0%"
-        ]
+        "winrate": 25
       }
     ]
   },
   "maciej-lbik": {
     "name": "Maciej Łbik",
-    "record": "6-6-2",
-    "winrate": "50.00",
+    "record": "10-6-2",
+    "winrate": "61.11",
     "favoriteDeck": "Quiet Tribe (GWUR)",
     "events": [
       "2026-08-30 | SideQuest weekly | 4/10 | Quiet Tribe | 2-1-1",
@@ -414,30 +250,15 @@
     "decks": [
       {
         "deck": "Quiet Tribe (GWUR)",
-        "record": "6-6-2",
-        "winrate": 50,
-        "matchups": [
-          "Finkula | 1-0-0 | 100%",
-          "Monoblack | 1-0-0 | 100%",
-          "MonoRed Ponza | 1-0-0 | 100%",
-          "Survival Infestation | 1-0-0 | 100%",
-          "Replenish | 1-0-0 | 100%",
-          "Stasis | 1-0-0 | 100%",
-          "Oath Control | 0-0-1 | 50%",
-          "TerraOath | 0-0-1 | 50%",
-          "Devourer | 0-2-0 | 0%",
-          "Pit Rack | 0-1-0 | 0%",
-          "Mono Black Control | 0-1-0 | 0%",
-          "Enchantress | 0-1-0 | 0%",
-          "Death & Taxes | 0-1-0 | 0%"
-        ]
+        "record": "10-6-2",
+        "winrate": 61.11
       }
     ]
   },
   "janusz-bulakowski": {
     "name": "Janusz Bułakowski",
-    "record": "6-5-2",
-    "winrate": "53.85",
+    "record": "7-5-2",
+    "winrate": "57.14",
     "favoriteDeck": "Moneyball (B)",
     "events": [
       "2026-09-21 | SideQuest weekly | 3/8 | Moneyball | 2-1-0",
@@ -449,42 +270,51 @@
       {
         "deck": "Stasis (U)",
         "record": "2-0-2",
-        "winrate": 75,
-        "matchups": [
-          "Darigaaz Midrange | 1-0-0 | 100%",
-          "Devourer | 1-0-1 | 75%",
-          "TerraOath Speculation | 0-0-1 | 50%"
-        ]
+        "winrate": 75
       },
       {
         "deck": "Moneyball (B)",
         "record": "2-1-0",
-        "winrate": 66.67,
-        "matchups": [
-          "Darigaaz Midrange | 1-0-0 | 100%",
-          "Finkula | 1-0-0 | 100%",
-          "Replenish | 0-1-0 | 0%"
-        ]
+        "winrate": 66.67
       },
       {
         "deck": "Landstill (UW)",
         "record": "2-2-0",
-        "winrate": 50,
-        "matchups": [
-          "Monoblack | 1-0-0 | 100%",
-          "Oath Control | 1-0-0 | 100%",
-          "Devourer | 0-1-0 | 0%",
-          "Replenish | 0-1-0 | 0%"
-        ]
+        "winrate": 50
       },
       {
         "deck": "Survival Infestation (BG)",
-        "record": "0-2-0",
-        "winrate": 0,
-        "matchups": [
-          "BW Control | 0-1-0 | 0%",
-          "Quiet Tribe | 0-1-0 | 0%"
-        ]
+        "record": "1-2-0",
+        "winrate": 33.33
+      }
+    ]
+  },
+  "wojciech-cwiklinski": {
+    "name": "Wojciech Ćwikliński",
+    "record": "8-6-0",
+    "winrate": "57.14",
+    "favoriteDeck": "Oath Stasis (UG)",
+    "events": [
+      "2026-08-24 | SideQuest weekly | 11/11 | Oath Stasis | 1-3-0",
+      "2026-08-14 | Futurex monthly | 2/14 | Unknown Deck | 3-1-0",
+      "2026-08-03 | SideQuest weekly | 2/5 | Gro-a-tog | 2-1-0",
+      "2026-07-06 | SideQuest weekly | 3/5 | Stasis | 2-1-0"
+    ],
+    "decks": [
+      {
+        "deck": "Gro-a-tog (WUBG)",
+        "record": "2-1-0",
+        "winrate": 66.67
+      },
+      {
+        "deck": "Stasis (U)",
+        "record": "2-1-0",
+        "winrate": 66.67
+      },
+      {
+        "deck": "Oath Stasis (UG)",
+        "record": "1-3-0",
+        "winrate": 25
       }
     ]
   },
@@ -503,68 +333,12 @@
       {
         "deck": "Cradle Control (Gr)",
         "record": "1-0-2",
-        "winrate": 66.67,
-        "matchups": []
+        "winrate": 66.67
       },
       {
         "deck": "Devourer (UR)",
         "record": "4-5-1",
-        "winrate": 45,
-        "matchups": [
-          "Oath Ponza | 1-0-0 | 100%",
-          "Quiet Tribe | 1-0-0 | 100%",
-          "Stiflenought | 1-0-0 | 100%",
-          "Enchantress | 1-0-0 | 100%",
-          "Stasis | 0-0-1 | 50%",
-          "BG Rock | 0-1-0 | 0%",
-          "Finkula | 0-1-0 | 0%",
-          "Darigaaz Midrange | 0-1-0 | 0%",
-          "Sligh | 0-1-0 | 0%",
-          "UWR Solution | 0-1-0 | 0%"
-        ]
-      }
-    ]
-  },
-  "wojciech-cwiklinski": {
-    "name": "Wojciech Ćwikliński",
-    "record": "6-6-0",
-    "winrate": "50.00",
-    "favoriteDeck": "Oath Stasis (UG)",
-    "events": [
-      "2026-08-24 | SideQuest weekly | 11/11 | Oath Stasis | 1-3-0",
-      "2026-08-14 | Futurex monthly | 2/14 | Unknown Deck | 3-1-0",
-      "2026-08-03 | SideQuest weekly | 2/5 | Gro-a-tog | 2-1-0",
-      "2026-07-06 | SideQuest weekly | 3/5 | Stasis | 2-1-0"
-    ],
-    "decks": [
-      {
-        "deck": "Stasis (U)",
-        "record": "2-1-0",
-        "winrate": 66.67,
-        "matchups": [
-          "Sneak and Show | 1-0-0 | 100%",
-          "Moneyball | 1-0-0 | 100%",
-          "Quiet Tribe | 0-1-0 | 0%"
-        ]
-      },
-      {
-        "deck": "Gro-a-tog (WUBG)",
-        "record": "1-1-0",
-        "winrate": 50,
-        "matchups": [
-          "Death & Taxes | 1-0-0 | 100%",
-          "BW Control | 0-1-0 | 0%"
-        ]
-      },
-      {
-        "deck": "Oath Stasis (UG)",
-        "record": "0-3-0",
-        "winrate": 0,
-        "matchups": [
-          "Stiflenought | 0-1-0 | 0%",
-          "TerraGeddon | 0-1-0 | 0%",
-          "Mono Black Control | 0-1-0 | 0%"
-        ]
+        "winrate": 45
       }
     ]
   },
@@ -582,15 +356,7 @@
       {
         "deck": "Stiflenought (U)",
         "record": "3-8-0",
-        "winrate": 27.27,
-        "matchups": [
-          "Oath Stasis | 1-0-0 | 100%",
-          "Darigaaz Midrange | 1-0-0 | 100%",
-          "Devourer | 0-3-0 | 0%",
-          "Monoblack | 0-1-0 | 0%",
-          "Finkula | 0-1-0 | 0%",
-          "Moneyball | 0-1-0 | 0%"
-        ]
+        "winrate": 27.27
       }
     ]
   },
@@ -607,16 +373,7 @@
       {
         "deck": "Moneyball (B)",
         "record": "4-3-0",
-        "winrate": 57.14,
-        "matchups": [
-          "Oath Ponza | 1-0-0 | 100%",
-          "UWR Solution | 1-0-0 | 100%",
-          "Monoblack | 1-0-0 | 100%",
-          "Stiflenought | 1-0-0 | 100%",
-          "hFEB | 0-1-0 | 0%",
-          "Pit Rack | 0-1-0 | 0%",
-          "Oath Control | 0-1-0 | 0%"
-        ]
+        "winrate": 57.14
       }
     ]
   },
@@ -633,13 +390,7 @@
       {
         "deck": "BG Rock (BG)",
         "record": "1-3-0",
-        "winrate": 25,
-        "matchups": [
-          "RG Aggro | 1-0-0 | 100%",
-          "Replenish | 0-1-0 | 0%",
-          "Death & Taxes | 0-1-0 | 0%",
-          "Darigaaz Midrange | 0-1-0 | 0%"
-        ]
+        "winrate": 25
       }
     ]
   },
@@ -656,13 +407,23 @@
       {
         "deck": "RG Aggro (RG)",
         "record": "2-2-0",
-        "winrate": 50,
-        "matchups": [
-          "Darigaaz Midrange | 1-0-0 | 100%",
-          "Monoblack | 1-0-0 | 100%",
-          "Death & Taxes | 0-1-0 | 0%",
-          "BG Rock | 0-1-0 | 0%"
-        ]
+        "winrate": 50
+      }
+    ]
+  },
+  "andrzej-pracki": {
+    "name": "Andrzej Pracki",
+    "record": "3-0-1",
+    "winrate": "87.50",
+    "favoriteDeck": "TerraOath Speculation (GWru)",
+    "events": [
+      "2026-08-24 | SideQuest weekly | 1/11 | TerraOath Speculation | 3-0-1"
+    ],
+    "decks": [
+      {
+        "deck": "TerraOath Speculation (GWru)",
+        "record": "3-0-1",
+        "winrate": 87.5
       }
     ]
   },
@@ -675,27 +436,6 @@
       "2026-08-14 | Futurex monthly | 1/14 | Unknown Deck | 3-0-1"
     ],
     "decks": []
-  },
-  "andrzej-pracki": {
-    "name": "Andrzej Pracki",
-    "record": "2-0-1",
-    "winrate": "83.33",
-    "favoriteDeck": "TerraOath Speculation (GWru)",
-    "events": [
-      "2026-08-24 | SideQuest weekly | 1/11 | TerraOath Speculation | 3-0-1"
-    ],
-    "decks": [
-      {
-        "deck": "TerraOath Speculation (GWru)",
-        "record": "2-0-1",
-        "winrate": 83.33,
-        "matchups": [
-          "Enchantress | 1-0-0 | 100%",
-          "TerraGeddon | 1-0-0 | 100%",
-          "Stasis | 0-0-1 | 50%"
-        ]
-      }
-    ]
   },
   "jakub-domasla": {
     "name": "Jakub Domasła...",
@@ -719,8 +459,7 @@
       {
         "deck": "Landstill (UW)",
         "record": "2-1-0",
-        "winrate": 66.67,
-        "matchups": []
+        "winrate": 66.67
       }
     ]
   },
@@ -736,13 +475,7 @@
       {
         "deck": "Oath Control (UWG)",
         "record": "2-1-1",
-        "winrate": 62.5,
-        "matchups": [
-          "Moneyball | 1-0-0 | 100%",
-          "Finkula | 1-0-0 | 100%",
-          "Quiet Tribe | 0-0-1 | 50%",
-          "Landstill | 0-1-0 | 0%"
-        ]
+        "winrate": 62.5
       }
     ]
   },
@@ -788,13 +521,7 @@
       {
         "deck": "TerraGeddon (GW)",
         "record": "2-2-0",
-        "winrate": 50,
-        "matchups": [
-          "Oath Stasis | 1-0-0 | 100%",
-          "Darigaaz Midrange | 1-0-0 | 100%",
-          "Devourer | 0-1-0 | 0%",
-          "TerraOath Speculation | 0-1-0 | 0%"
-        ]
+        "winrate": 50
       }
     ]
   },
@@ -810,12 +537,7 @@
       {
         "deck": "Sligh (R)",
         "record": "1-2-0",
-        "winrate": 33.33,
-        "matchups": [
-          "Devourer | 1-0-0 | 100%",
-          "hFEB | 0-1-0 | 0%",
-          "BG Rock | 0-1-0 | 0%"
-        ]
+        "winrate": 33.33
       }
     ]
   },

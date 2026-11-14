@@ -3,7 +3,6 @@
   "type": "weekly",
   "date": "2026-11-09",
   "location": "Gdansk",
-  "mode": "standingsOnly",
   "standings": [
     {
       "rank": 1,
@@ -17,10 +16,8 @@
         "draws": 0
       },
       "playerRef": "marcin-kowalski",
-      "localId": "s1",
       "playerId": "marcin-kowalski",
-      "playerName": "Marcin Kowalski",
-      "rounds": []
+      "playerName": "Marcin Kowalski"
     },
     {
       "rank": 2,
@@ -34,10 +31,8 @@
         "draws": 0
       },
       "playerRef": "janusz-bulakowski",
-      "localId": "s2",
       "playerId": "janusz-bulakowski",
-      "playerName": "Janusz Bułakowski",
-      "rounds": []
+      "playerName": "Janusz Bułakowski"
     },
     {
       "rank": 3,
@@ -51,10 +46,8 @@
         "draws": 0
       },
       "playerRef": "jakub-domoslawski",
-      "localId": "s3",
       "playerId": "jakub-domoslawski",
-      "playerName": "Jakub Domasła...",
-      "rounds": []
+      "playerName": "Jakub Domasła..."
     },
     {
       "rank": 4,
@@ -68,10 +61,8 @@
         "draws": 0
       },
       "playerRef": "jakub-rabalski",
-      "localId": "s4",
       "playerId": "jakub-rabalski",
-      "playerName": "Jakub Rąbalsky",
-      "rounds": []
+      "playerName": "Jakub Rąbalsky"
     },
     {
       "rank": 5,
@@ -85,9 +76,7 @@
         "draws": 0
       },
       "playerName": "Adam Brze...",
-      "localId": "s5",
-      "playerId": "adam-brzezicki",
-      "rounds": []
+      "playerId": "adam-brzezicki"
     },
     {
       "rank": 6,
@@ -101,10 +90,8 @@
         "draws": 0
       },
       "playerRef": "maciej-lbik",
-      "localId": "s6",
       "playerId": "maciej-lbik",
-      "playerName": "Maciej Łbik",
-      "rounds": []
+      "playerName": "Maciej Łbik"
     },
     {
       "rank": 7,
@@ -118,10 +105,8 @@
         "draws": 0
       },
       "playerRef": "michal-sekiewicz",
-      "localId": "s7",
       "playerId": "michal-sekiewicz",
-      "playerName": "Michał Sękiewicz",
-      "rounds": []
+      "playerName": "Michał Sękiewicz"
     },
     {
       "rank": 8,
@@ -135,10 +120,8 @@
         "draws": 0
       },
       "playerRef": "damian-krasny",
-      "localId": "s8",
       "playerId": "damian-krasny",
-      "playerName": "Damian Kraśny",
-      "rounds": []
+      "playerName": "Damian Kraśny"
     }
   ],
   "id": "2026-11-09-sidequest-weekly"

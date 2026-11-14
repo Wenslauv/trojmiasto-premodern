@@ -8,7 +8,7 @@ import { PLAYERS_PATH, assertKnownPlayerIds, isValidPlayerId, loadPlayers, saveP
 // Old links to the player's page stop working; that is accepted.
 
 const root = process.cwd();
-const ID_KEYS = ['playerId', 'playerRef', 'opponentPlayerId', 'opponentPlayerRef'];
+const ID_KEYS = ['playerId', 'playerRef'];
 
 function parseArgs(argv) {
   const positional = [];
