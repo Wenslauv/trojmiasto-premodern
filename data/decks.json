@@ -17,7 +17,10 @@
   {
     "id": "ashen-ichorid",
     "name": "Ashen Ichorid",
-    "colors": "UB"
+    "colors": "uB",
+    "aliases": [
+      "uB Ichorid"
+    ]
   },
   {
     "id": "beef-breakfast",
@@ -44,7 +47,10 @@
   {
     "id": "bw-control",
     "name": "BW Control",
-    "colors": "WB"
+    "colors": "WB",
+    "aliases": [
+      "WB Control"
+    ]
   },
   {
     "id": "contamination",
@@ -140,7 +146,8 @@
     "name": "Mono Black Clerics",
     "colors": "B",
     "aliases": [
-      "Mono B Clerics"
+      "Mono B Clerics",
+      "MonoB Clerics"
     ]
   },
   {
