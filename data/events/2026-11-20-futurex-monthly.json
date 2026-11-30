@@ -1,0 +1,178 @@
+{
+  "place": "Futurex",
+  "type": "monthly",
+  "date": "2026-11-20",
+  "location": "Gdynia",
+  "mode": "standingsOnly",
+  "standings": [
+    {
+      "rank": 1,
+      "playerRef": "wojciech-cwiklinski",
+      "points": 12,
+      "deck": {
+        "name": "GW Madness"
+      },
+      "match": {
+        "wins": 4,
+        "losses": 0,
+        "draws": 0
+      },
+      "localId": "s1",
+      "playerId": "wojciech-cwiklinski",
+      "playerName": "Wojciech Ćwikliński",
+      "rounds": []
+    },
+    {
+      "rank": 2,
+      "playerRef": "maciek-maciek",
+      "points": 10,
+      "deck": {
+        "name": "BG Rock"
+      },
+      "match": {
+        "wins": 3,
+        "losses": 0,
+        "draws": 1
+      },
+      "localId": "s2",
+      "playerId": "maciek-maciek",
+      "playerName": "Maciek Maciek",
+      "rounds": []
+    },
+    {
+      "rank": 3,
+      "playerRef": "damian-krasny",
+      "points": 7,
+      "deck": {
+        "name": "Pit Rack"
+      },
+      "match": {
+        "wins": 2,
+        "losses": 1,
+        "draws": 1
+      },
+      "localId": "s3",
+      "playerId": "damian-krasny",
+      "playerName": "Damian Kraśny",
+      "rounds": []
+    },
+    {
+      "rank": 4,
+      "playerRef": "michael-barge",
+      "points": 6,
+      "deck": {
+        "name": "Stiflenought"
+      },
+      "match": {
+        "wins": 2,
+        "losses": 2,
+        "draws": 0
+      },
+      "localId": "s4",
+      "playerId": "michael-barge",
+      "playerName": "Michael Barge",
+      "rounds": []
+    },
+    {
+      "rank": 5,
+      "playerRef": "wiktor-witkowski",
+      "points": 6,
+      "deck": {
+        "name": "5c Cataclysm"
+      },
+      "match": {
+        "wins": 2,
+        "losses": 2,
+        "draws": 0
+      },
+      "localId": "s5",
+      "playerId": "wiktor-witkowski",
+      "playerName": "Wiktor Witkowski",
+      "rounds": []
+    },
+    {
+      "rank": 6,
+      "playerRef": "jakub-rabalsky",
+      "points": 6,
+      "deck": {
+        "name": "TerraOath"
+      },
+      "match": {
+        "wins": 2,
+        "losses": 2,
+        "draws": 0
+      },
+      "localId": "s6",
+      "playerId": "jakub-rabalsky",
+      "playerName": "Jakub Rąbalsky",
+      "rounds": []
+    },
+    {
+      "rank": 7,
+      "playerRef": "marcin-kowalski",
+      "points": 6,
+      "deck": {
+        "name": "Humans"
+      },
+      "match": {
+        "wins": 2,
+        "losses": 2,
+        "draws": 0
+      },
+      "localId": "s7",
+      "playerId": "marcin-kowalski",
+      "playerName": "Marcin Kowalski",
+      "rounds": []
+    },
+    {
+      "rank": 8,
+      "playerName": "Michał Boj...",
+      "points": 3,
+      "deck": {
+        "name": "BG Rock"
+      },
+      "match": {
+        "wins": 1,
+        "losses": 3,
+        "draws": 0
+      },
+      "localId": "s8",
+      "playerId": "michal-boj",
+      "rounds": []
+    },
+    {
+      "rank": 9,
+      "playerRef": "marcin-gornowicz",
+      "points": 3,
+      "deck": {
+        "name": "Moneyball"
+      },
+      "match": {
+        "wins": 1,
+        "losses": 3,
+        "draws": 0
+      },
+      "localId": "s9",
+      "playerId": "marcin-gornowicz",
+      "playerName": "Marcin Gornowicz",
+      "rounds": []
+    },
+    {
+      "rank": 10,
+      "playerName": "Rafał Miller",
+      "points": 0,
+      "deck": {
+        "name": "BG Rock"
+      },
+      "match": {
+        "wins": 0,
+        "losses": 3,
+        "draws": 0
+      },
+      "localId": "s10",
+      "playerId": "rafal-miller",
+      "rounds": []
+    }
+  ],
+  "id": "2026-11-20-futurex-monthly"
+}

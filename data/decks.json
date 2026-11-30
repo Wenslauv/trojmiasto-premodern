@@ -5,6 +5,11 @@
     "colors": "Uwrg"
   },
   {
+    "id": "5c-cataclysm",
+    "name": "5c Cataclysm",
+    "colors": "WUBRG"
+  },
+  {
     "id": "5c-terravore",
     "name": "5c Terravore",
     "colors": "WUBRG"
@@ -93,6 +98,11 @@
     "colors": "WUBG"
   },
   {
+    "id": "gw-madness",
+    "name": "GW Madness",
+    "colors": "GW"
+  },
+  {
     "id": "gw-threshold",
     "name": "GW Threshold",
     "colors": "GW"
@@ -101,6 +111,11 @@
     "id": "hfeb",
     "name": "hFEB",
     "colors": "BGuw"
+  },
+  {
+    "id": "humans",
+    "name": "Humans",
+    "colors": "Wu"
   },
   {
     "id": "landstill",
