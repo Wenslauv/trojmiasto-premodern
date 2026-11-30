@@ -1,0 +1,95 @@
+{
+  "place": "SideQuest",
+  "type": "weekly",
+  "date": "2026-11-30",
+  "location": "Gdansk",
+  "mode": "standingsOnly",
+  "standings": [
+    {
+      "rank": 1,
+      "playerRef": "marcin-gornowicz",
+      "points": 9,
+      "deck": {
+        "name": "Sligh"
+      },
+      "match": {
+        "wins": 3,
+        "losses": 1,
+        "draws": 0
+      },
+      "localId": "s1",
+      "playerId": "marcin-gornowicz",
+      "playerName": "Marcin Gornowicz",
+      "rounds": []
+    },
+    {
+      "rank": 2,
+      "playerRef": "jakub-domoslawski",
+      "points": 9,
+      "deck": {
+        "name": "Sligh"
+      },
+      "match": {
+        "wins": 3,
+        "losses": 1,
+        "draws": 0
+      },
+      "localId": "s2",
+      "playerId": "jakub-domoslawski",
+      "playerName": "Jakub Domosławski",
+      "rounds": []
+    },
+    {
+      "rank": 3,
+      "playerRef": "marcin-kowalski",
+      "points": 6,
+      "deck": {
+        "name": "BG Rock"
+      },
+      "match": {
+        "wins": 2,
+        "losses": 2,
+        "draws": 0
+      },
+      "localId": "s3",
+      "playerId": "marcin-kowalski",
+      "playerName": "Marcin Kowalski",
+      "rounds": []
+    },
+    {
+      "rank": 4,
+      "playerRef": "damian-krasny",
+      "points": 6,
+      "deck": {
+        "name": "Pit Rack"
+      },
+      "match": {
+        "wins": 2,
+        "losses": 2,
+        "draws": 0
+      },
+      "localId": "s4",
+      "playerId": "damian-krasny",
+      "playerName": "Damian Kraśny",
+      "rounds": []
+    },
+    {
+      "rank": 5,
+      "playerRef": "wiktor-witkowski",
+      "points": 6,
+      "deck": {
+        "name": "5c Cataclysm"
+      },
+      "match": {
+        "wins": 2,
+        "losses": 2,
+        "draws": 0
+      },
+      "localId": "s5",
+      "playerId": "wiktor-witkowski",
+      "playerName": "Wiktor Witkowski",
+      "rounds": []
+    }
+  ],
+  "id": "2026-11-30-sidequest-weekly"
+}
