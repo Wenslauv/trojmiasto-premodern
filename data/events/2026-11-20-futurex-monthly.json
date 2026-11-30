@@ -92,7 +92,7 @@
     },
     {
       "rank": 6,
-      "playerRef": "jakub-rabalsky",
+      "playerRef": "jakub-rabalski",
       "points": 6,
       "deck": {
         "name": "TerraOath"
@@ -103,7 +103,7 @@
         "draws": 0
       },
       "localId": "s6",
-      "playerId": "jakub-rabalsky",
+      "playerId": "jakub-rabalski",
       "playerName": "Jakub Rąbalsky",
       "rounds": []
     },

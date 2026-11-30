@@ -90,7 +90,7 @@
             "draws": 0
           },
           "resultType": "PLAYED",
-          "opponentPlayerId": "jakub-rabalsky",
+          "opponentPlayerId": "jakub-rabalski",
           "match": {
             "wins": 1,
             "losses": 0,
@@ -176,7 +176,7 @@
             "draws": 0
           },
           "resultType": "PLAYED",
-          "opponentPlayerId": "jakub-rabalsky",
+          "opponentPlayerId": "jakub-rabalski",
           "match": {
             "wins": 1,
             "losses": 0,
@@ -269,7 +269,7 @@
           }
         }
       ],
-      "playerId": "jakub-rabalsky",
+      "playerId": "jakub-rabalski",
       "match": {
         "wins": 1,
         "losses": 2,

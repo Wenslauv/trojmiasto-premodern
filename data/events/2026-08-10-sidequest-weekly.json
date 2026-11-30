@@ -55,7 +55,7 @@
             "draws": 0
           },
           "resultType": "PLAYED",
-          "opponentPlayerId": "jakub-rabalsky",
+          "opponentPlayerId": "jakub-rabalski",
           "match": {
             "wins": 1,
             "losses": 0,
@@ -157,7 +157,7 @@
             "draws": 0
           },
           "resultType": "PLAYED",
-          "opponentPlayerId": "jakub-rabalsky",
+          "opponentPlayerId": "jakub-rabalski",
           "match": {
             "wins": 0,
             "losses": 0,
@@ -298,7 +298,7 @@
             "draws": 0
           },
           "resultType": "PLAYED",
-          "opponentPlayerId": "jakub-rabalsky",
+          "opponentPlayerId": "jakub-rabalski",
           "match": {
             "wins": 1,
             "losses": 0,
@@ -353,7 +353,7 @@
       "localId": "Jakub",
       "rank": 5,
       "playerName": "Jakub Rąbalsky",
-      "playerRef": "jakub-rabalsky",
+      "playerRef": "jakub-rabalski",
       "points": 4,
       "deck": {
         "name": "TerraOath"
@@ -433,7 +433,7 @@
         "losses": 5,
         "draws": 0
       },
-      "playerId": "jakub-rabalsky"
+      "playerId": "jakub-rabalski"
     }
   ],
   "type": "weekly",

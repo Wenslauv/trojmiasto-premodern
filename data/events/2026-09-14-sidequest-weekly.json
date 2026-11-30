@@ -95,7 +95,7 @@
             "draws": 0
           },
           "resultType": "PLAYED",
-          "opponentPlayerId": "jakub-rabalsky",
+          "opponentPlayerId": "jakub-rabalski",
           "match": {
             "wins": 1,
             "losses": 0,
@@ -410,7 +410,7 @@
             "draws": 0
           },
           "resultType": "PLAYED",
-          "opponentPlayerId": "jakub-rabalsky",
+          "opponentPlayerId": "jakub-rabalski",
           "match": {
             "wins": 1,
             "losses": 0,
@@ -465,7 +465,7 @@
             "draws": 0
           },
           "resultType": "PLAYED",
-          "opponentPlayerId": "jakub-rabalsky",
+          "opponentPlayerId": "jakub-rabalski",
           "match": {
             "wins": 1,
             "losses": 0,
@@ -505,7 +505,7 @@
     {
       "localId": "JR",
       "rank": 8,
-      "playerRef": "jakub-rabalsky",
+      "playerRef": "jakub-rabalski",
       "points": 0,
       "deck": {
         "name": "Oath Ponza"
@@ -560,7 +560,7 @@
           }
         }
       ],
-      "playerId": "jakub-rabalsky",
+      "playerId": "jakub-rabalski",
       "playerName": "Jakub Rąbalsky",
       "match": {
         "wins": 0,

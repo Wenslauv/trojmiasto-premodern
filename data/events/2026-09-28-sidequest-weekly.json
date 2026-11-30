@@ -56,7 +56,7 @@
             "draws": 0
           },
           "resultType": "PLAYED",
-          "opponentPlayerId": "jakub-rabalsky",
+          "opponentPlayerId": "jakub-rabalski",
           "match": {
             "wins": 1,
             "losses": 0,
@@ -159,7 +159,7 @@
             "draws": 0
           },
           "resultType": "PLAYED",
-          "opponentPlayerId": "jakub-rabalsky",
+          "opponentPlayerId": "jakub-rabalski",
           "match": {
             "wins": 1,
             "losses": 0,
@@ -214,7 +214,7 @@
             "draws": 0
           },
           "resultType": "PLAYED",
-          "opponentPlayerId": "jakub-rabalsky",
+          "opponentPlayerId": "jakub-rabalski",
           "match": {
             "wins": 0,
             "losses": 1,
@@ -357,7 +357,7 @@
       "localId": "JR",
       "rank": 5,
       "playerName": "Jakub Rąbalsky",
-      "playerRef": "jakub-rabalsky",
+      "playerRef": "jakub-rabalski",
       "points": 6,
       "deck": {
         "name": "Finkula"
@@ -438,7 +438,7 @@
         "losses": 4,
         "draws": 0
       },
-      "playerId": "jakub-rabalsky"
+      "playerId": "jakub-rabalski"
     },
     {
       "localId": "MG",
@@ -893,7 +893,7 @@
             "draws": 0
           },
           "resultType": "PLAYED",
-          "opponentPlayerId": "jakub-rabalsky",
+          "opponentPlayerId": "jakub-rabalski",
           "match": {
             "wins": 0,
             "losses": 1,

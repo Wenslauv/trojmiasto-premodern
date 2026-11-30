@@ -167,7 +167,7 @@
             "draws": 0
           },
           "resultType": "PLAYED",
-          "opponentPlayerId": "jakub-rabalsky",
+          "opponentPlayerId": "jakub-rabalski",
           "match": {
             "wins": 1,
             "losses": 0,
@@ -325,7 +325,7 @@
             "draws": 0
           },
           "resultType": "PLAYED",
-          "opponentPlayerId": "jakub-rabalsky",
+          "opponentPlayerId": "jakub-rabalski",
           "match": {
             "wins": 1,
             "losses": 0,
@@ -435,7 +435,7 @@
     {
       "localId": "JR",
       "rank": 7,
-      "playerRef": "jakub-rabalsky",
+      "playerRef": "jakub-rabalski",
       "playerName": "Jakub Rąbalsky",
       "points": 3,
       "deck": {
@@ -491,7 +491,7 @@
           }
         }
       ],
-      "playerId": "jakub-rabalsky",
+      "playerId": "jakub-rabalski",
       "match": {
         "wins": 1,
         "losses": 2,
@@ -554,7 +554,7 @@
             "draws": 0
           },
           "resultType": "PLAYED",
-          "opponentPlayerId": "jakub-rabalsky",
+          "opponentPlayerId": "jakub-rabalski",
           "match": {
             "wins": 0,
             "losses": 1,

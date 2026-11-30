@@ -7,7 +7,7 @@
   "standings": [
     {
       "rank": 1,
-      "playerRef": "jakub-rabalsky",
+      "playerRef": "jakub-rabalski",
       "points": 6,
       "deck": {
         "name": "Oath Ponza"
@@ -18,7 +18,7 @@
         "draws": 0
       },
       "localId": "s1",
-      "playerId": "jakub-rabalsky",
+      "playerId": "jakub-rabalski",
       "playerName": "Jakub Rąbalsky",
       "rounds": []
     },
