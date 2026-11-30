@@ -23,6 +23,11 @@
     ]
   },
   {
+    "id": "bg-oath",
+    "name": "BG Oath",
+    "colors": "BG"
+  },
+  {
     "id": "bg-rock",
     "name": "BG Rock",
     "colors": "BG",
@@ -118,7 +123,10 @@
   {
     "id": "mono-black-clerics",
     "name": "Mono Black Clerics",
-    "colors": "B"
+    "colors": "B",
+    "aliases": [
+      "Mono B Clerics"
+    ]
   },
   {
     "id": "mono-black-control",
@@ -169,6 +177,19 @@
     "id": "pit-rack",
     "name": "Pit Rack",
     "colors": "B"
+  },
+  {
+    "id": "pox",
+    "name": "Pox",
+    "colors": "Br"
+  },
+  {
+    "id": "psychatog",
+    "name": "Psychatog",
+    "colors": "UB",
+    "aliases": [
+      "UB Psychatog"
+    ]
   },
   {
     "id": "quiet-tribe",
@@ -254,6 +275,11 @@
     "id": "unknown-deck",
     "name": "Unknown Deck",
     "colors": "?"
+  },
+  {
+    "id": "urw-tempo",
+    "name": "URw Tempo",
+    "colors": "URw"
   },
   {
     "id": "uw-control",
