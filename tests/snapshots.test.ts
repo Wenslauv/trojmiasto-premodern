@@ -5,7 +5,6 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
 import { formatRecord } from '../src/lib/format.ts';
-import { matchWinPercent } from '../src/lib/stats.ts';
 import type { DeckDetail, DeckListItem, EventItem, EventsIndexItem, PlayerDetail, PlayerListItem } from '../src/types.ts';
 import { matchSnapshot } from './helpers/snapshot.ts';
 
@@ -65,15 +64,18 @@ test('site: player details', () => {
     details[id] = {
       name: player.name,
       record: formatRecord(player.match),
-      winrate: matchWinPercent(player.match).toFixed(2),
-      favoriteDeck: player.favoriteDeck ? `${player.favoriteDeck.name} (${player.favoriteDeck.colors})` : null,
+      winrate: player.matchWinPercent.toFixed(2),
+      places: `1st ${player.golds}, 2nd ${player.silvers}`,
+      favoriteDeck: player.favoriteDeck ? `${player.favoriteDeck.name} (${player.favoriteDeck.colors}) x${player.favoriteDeck.played}` : null,
       events: player.events.map(
         (row) => `${row.date} | ${row.eventName} | ${row.rankDisplay} | ${row.deck.name} | ${formatRecord(row.match)}`,
       ),
-      decks: player.deckStats.map((deck) => ({
-        deck: `${deck.deckName} (${deck.colors})`,
-        record: formatRecord(deck.match),
-        winrate: deck.matchWinPercent,
+      decks: player.deckStats.map(({ deck, played, bestRank, match, matchWinPercent }) => ({
+        deck: `${deck.name} (${deck.colors})`,
+        played,
+        bestRank,
+        record: formatRecord(match),
+        winrate: matchWinPercent,
       })),
     };
   }

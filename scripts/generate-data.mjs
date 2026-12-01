@@ -85,6 +85,9 @@ async function main() {
   for (const deck of [...decksList, ...deckDetails]) {
     deck.card = cardsByDeck.get(deck.name) ?? null;
   }
+  for (const player of playerDetails) {
+    player.card = cardsByDeck.get(player.favoriteDeck?.name) ?? null;
+  }
 
   // Deck icons are listed in the registry; each listed file must exist.
   for (const deck of decks) {

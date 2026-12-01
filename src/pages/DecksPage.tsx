@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { cardArt } from '../lib/cardArt';
 import { getDecksList } from '../lib/data';
 import { ErrorMessage, Loading } from '../components/Status';
-import Trophy from '../components/Trophy';
+import Trophies from '../components/Trophies';
 import { useData } from '../lib/useData';
 
 function DecksPage() {
@@ -22,7 +22,7 @@ function DecksPage() {
               <span className="deck-tile-name">{name}</span>
               <span className="deck-tile-info">
                 <span>played {played}</span>
-                {golds > 0 && <Trophy place={1} count={golds} />}
+                <Trophies golds={golds} />
               </span>
             </Link>
           </li>

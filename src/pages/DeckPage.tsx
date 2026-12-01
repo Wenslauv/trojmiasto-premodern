@@ -1,24 +1,14 @@
-import type { ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { cardArt } from '../lib/cardArt';
 import { formatDate, formatRecord, getDeckById } from '../lib/data';
 import { trophyRow } from '../lib/trophyRow';
 import EventName from '../components/EventName';
+import FactCard from '../components/FactCard';
 import ManaPips from '../components/ManaPips';
+import PageHead from '../components/PageHead';
 import { ErrorMessage, Loading } from '../components/Status';
-import Trophy from '../components/Trophy';
+import Trophies from '../components/Trophies';
 import WinrateBadge from '../components/WinrateBadge';
 import { useData } from '../lib/useData';
-
-function Fact({ label, note, children }: { label: string; note?: string; children: ReactNode }) {
-  return (
-    <div className="deck-fact">
-      <span className="deck-fact-label">{label}</span>
-      <span className="deck-fact-value">{children}</span>
-      {note && <span className="deck-fact-note">{note}</span>}
-    </div>
-  );
-}
 
 function PlayerLink({ player }: { player: { playerId: string; playerName: string } }) {
   return (
@@ -37,49 +27,38 @@ function DeckPage() {
   const deck = state.data;
   if (!deck) return <ErrorMessage message="Deck not found" />;
 
-  const { card, pilots, results } = deck;
+  const { pilots, results } = deck;
 
   return (
     <section>
-      <div className={card ? 'deck-head deck-head-with-art' : 'deck-head'}>
-        {card && (
-          <figure className="deck-head-figure">
-            <div className="deck-head-art">
-              <img src={cardArt(card.id)} alt={card.name} />
-            </div>
-            <figcaption>
-              {card.name}, art by {card.artist}
-            </figcaption>
-          </figure>
-        )}
-        <div>
-          <h2 className="deck-head-name">
+      <PageHead
+        card={deck.card}
+        title={
+          <>
             {deck.name} <ManaPips colors={deck.colors} />
-          </h2>
-          <div className="deck-facts">
-            <Fact label="Played" note={`${deck.playedPercent.toFixed(1)}% of all decks`}>
-              {deck.played}
-            </Fact>
-            <Fact label="Matches" note={`${deck.matchWinPercent.toFixed(2)}% winrate`}>
-              {formatRecord(deck.match)}
-            </Fact>
-            {pilots.length > 1 ? (
-              <Fact label="Pilots">{pilots.length}</Fact>
-            ) : (
-              <Fact label="Pilot">
-                <PlayerLink player={pilots[0]} />
-              </Fact>
-            )}
-            {deck.golds + deck.silvers > 0 && (
-              <Fact label="Trophies">
-                {deck.golds > 0 && <Trophy place={1} count={deck.golds} />}
-                {deck.silvers > 0 && <Trophy place={2} count={deck.silvers} />}
-              </Fact>
-            )}
-            <Fact label="Last played">{formatDate(results[0].date)}</Fact>
-          </div>
-        </div>
-      </div>
+          </>
+        }
+      >
+        <FactCard label="Played" note={`${deck.playedPercent.toFixed(1)}% of all decks`}>
+          {deck.played}
+        </FactCard>
+        <FactCard label="Matches" note={`${deck.matchWinPercent.toFixed(2)}% winrate`}>
+          {formatRecord(deck.match)}
+        </FactCard>
+        {pilots.length > 1 ? (
+          <FactCard label="Pilots">{pilots.length}</FactCard>
+        ) : (
+          <FactCard label="Pilot">
+            <PlayerLink player={pilots[0]} />
+          </FactCard>
+        )}
+        {deck.golds + deck.silvers > 0 && (
+          <FactCard label="Trophies">
+            <Trophies golds={deck.golds} silvers={deck.silvers} />
+          </FactCard>
+        )}
+        <FactCard label="Last played">{formatDate(results[0].date)}</FactCard>
+      </PageHead>
 
       {pilots.length > 1 && (
         <>
@@ -116,7 +95,7 @@ function DeckPage() {
       )}
 
       <h3>Results</h3>
-      <div className="table-wrap trophy-table deck-results">
+      <div className="table-wrap trophy-table">
         <table>
           <thead>
             <tr>

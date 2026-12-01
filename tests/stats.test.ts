@@ -47,12 +47,56 @@ describe('buildPlayerDetail', () => {
     const detail = buildPlayerDetail(events, 'jan-nowak')!;
     assert.deepEqual(detail.match, rec(6, 3, 1));
     assert.deepEqual(
-      detail.deckStats.map((deck) => [deck.deckName, deck.match, deck.matchWinPercent]),
+      detail.deckStats.map((stat) => [stat.deck.name, stat.played, stat.match, stat.matchWinPercent]),
       [
-        ['Replenish', rec(5, 1), 83.33],
-        ['Goblins', rec(1, 2, 1), 37.5],
+        ['Replenish', 2, rec(5, 1), 83.33],
+        ['Goblins', 1, rec(1, 2, 1), 37.5],
       ],
     );
+  });
+
+  test('puts the most played deck first, even with a lower winrate', () => {
+    const events = [
+      event('e3', '2026-03-01', [withDeck(standing('jan-nowak', 'Jan Nowak', rec(3, 0)), 'Goblins', 'R')]),
+      event('e2', '2026-02-01', [withDeck({ ...standing('jan-nowak', 'Jan Nowak', rec(0, 3)), rank: 6 }, 'Replenish', 'UW')]),
+      event('e1', '2026-01-01', [withDeck({ ...standing('jan-nowak', 'Jan Nowak', rec(1, 2)), rank: 4 }, 'Replenish', 'UW')]),
+    ];
+    const detail = buildPlayerDetail(events, 'jan-nowak')!;
+    assert.deepEqual(
+      detail.deckStats.map((stat) => [stat.deck.name, stat.played, stat.bestRank]),
+      [
+        ['Replenish', 2, 4],
+        ['Goblins', 1, 1],
+      ],
+    );
+    assert.deepEqual(detail.favoriteDeck, { name: 'Replenish', colors: 'UW', played: 2 });
+  });
+
+  test('of equally played decks the favorite is the one played last', () => {
+    const decks = ['Stasis', 'Goblins', 'Stasis', 'Goblins'];
+    const events = decks.map((name, index) =>
+      event(`e${index}`, `2026-01-0${9 - index}`, [
+        withDeck(standing('jan-nowak', 'Jan Nowak', name === 'Goblins' ? rec(3, 0) : rec(1, 2)), name, 'U'),
+      ]),
+    );
+    assert.deepEqual(buildPlayerDetail(events, 'jan-nowak')!.favoriteDeck, { name: 'Stasis', colors: 'U', played: 2 });
+  });
+
+  test('counts first and second places', () => {
+    const events = [1, 2, 2, 3].map((rank, index) =>
+      event(`e${index}`, `2026-01-0${index + 1}`, [{ ...standing('jan-nowak', 'Jan Nowak', rec(1, 1)), rank }]),
+    );
+    const detail = buildPlayerDetail(events, 'jan-nowak')!;
+    assert.deepEqual([detail.golds, detail.silvers], [1, 2]);
+  });
+
+  test('has no favorite deck when several decks were played once each, but has one when it is the only deck', () => {
+    const goblins = event('e1', '2026-01-01', [withDeck(standing('jan-nowak', 'Jan Nowak', rec(2, 1)), 'Goblins', 'R')]);
+    const stasis = event('e2', '2026-02-01', [withDeck(standing('jan-nowak', 'Jan Nowak', rec(2, 1)), 'Stasis', 'U')]);
+    const unknown = event('e3', '2026-03-01', [withDeck(standing('jan-nowak', 'Jan Nowak', rec(2, 1)), 'Unknown Deck', '?')]);
+    assert.equal(buildPlayerDetail([stasis, goblins], 'jan-nowak')!.favoriteDeck, null);
+    assert.equal(buildPlayerDetail([unknown], 'jan-nowak')!.favoriteDeck, null);
+    assert.deepEqual(buildPlayerDetail([unknown, goblins], 'jan-nowak')!.favoriteDeck, { name: 'Goblins', colors: 'R', played: 1 });
   });
 });
 

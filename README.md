@@ -15,5 +15,5 @@ Keep the results of local tournaments in one place, so that players can look up 
 - **Events** — all tournaments with the date, number of players, winner and winning deck
 - **Event page** — final standings with points, match records and decks
 - **Players** — sortable table with favorite decks, colors, win rates and number of events
-- **Player page** — overall win rate, favorite deck, event history and results with each deck
+- **Player page** — overall win rate, trophies, favorite deck, event history and results with each deck
 - **Home page** — links to the local venues

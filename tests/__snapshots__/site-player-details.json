@@ -3,7 +3,8 @@
     "name": "Marcin Kowalski",
     "record": "25-9-1",
     "winrate": "72.86",
-    "favoriteDeck": "Devourer (UR)",
+    "places": "1st 2, 2nd 2",
+    "favoriteDeck": "Devourer (UR) x3",
     "events": [
       "2026-09-21 | SideQuest weekly | 2/8 | BG Rock | 2-0-1",
       "2026-09-14 | SideQuest weekly | 3/8 | BG Rock | 2-1-0",
@@ -19,23 +20,31 @@
     "decks": [
       {
         "deck": "Devourer (UR)",
+        "played": 3,
+        "bestRank": 1,
         "record": "11-1-0",
         "winrate": 91.67
       },
       {
+        "deck": "Death & Taxes (W)",
+        "played": 3,
+        "bestRank": 2,
+        "record": "5-5-0",
+        "winrate": 50
+      },
+      {
         "deck": "BG Rock (BG)",
+        "played": 2,
+        "bestRank": 2,
         "record": "4-1-1",
         "winrate": 75
       },
       {
         "deck": "Pattern Rector (WUB)",
+        "played": 1,
+        "bestRank": 3,
         "record": "2-1-0",
         "winrate": 66.67
-      },
-      {
-        "deck": "Death & Taxes (W)",
-        "record": "5-5-0",
-        "winrate": 50
       }
     ]
   },
@@ -43,7 +52,8 @@
     "name": "Jakub Rąbalsky",
     "record": "11-14-2",
     "winrate": "44.44",
-    "favoriteDeck": "Darigaaz Midrange (BRG)",
+    "places": "1st 2, 2nd 0",
+    "favoriteDeck": "Darigaaz Midrange (BRG) x3",
     "events": [
       "2026-09-21 | SideQuest weekly | 7/8 | Darigaaz Midrange | 1-2-0",
       "2026-09-14 | SideQuest weekly | 8/8 | Oath Ponza | 0-3-0",
@@ -56,22 +66,30 @@
     ],
     "decks": [
       {
-        "deck": "TerraOath (GWr)",
-        "record": "3-2-2",
-        "winrate": 57.14
-      },
-      {
         "deck": "Darigaaz Midrange (BRG)",
+        "played": 3,
+        "bestRank": 1,
         "record": "5-5-0",
         "winrate": 50
       },
       {
+        "deck": "TerraOath (GWr)",
+        "played": 2,
+        "bestRank": 1,
+        "record": "3-2-2",
+        "winrate": 57.14
+      },
+      {
         "deck": "Moneyball (B)",
+        "played": 1,
+        "bestRank": 4,
         "record": "1-2-0",
         "winrate": 33.33
       },
       {
         "deck": "Oath Ponza (GW)",
+        "played": 1,
+        "bestRank": 8,
         "record": "0-3-0",
         "winrate": 0
       }
@@ -81,7 +99,8 @@
     "name": "Damian Kraśny",
     "record": "9-18-1",
     "winrate": "33.93",
-    "favoriteDeck": "Darigaaz Midrange (BRG)",
+    "places": "1st 0, 2nd 0",
+    "favoriteDeck": "Darigaaz Midrange (BRG) x2",
     "events": [
       "2026-09-21 | SideQuest weekly | 6/8 | Finkula | 1-2-0",
       "2026-08-30 | SideQuest weekly | 5/10 | Pit Rack | 2-2-0",
@@ -94,32 +113,44 @@
     ],
     "decks": [
       {
+        "deck": "Darigaaz Midrange (BRG)",
+        "played": 2,
+        "bestRank": 5,
+        "record": "2-4-1",
+        "winrate": 35.71
+      },
+      {
         "deck": "Pit Rack (B)",
+        "played": 1,
+        "bestRank": 5,
         "record": "2-2-0",
         "winrate": 50
       },
       {
         "deck": "Reanimator (UBR)",
+        "played": 1,
+        "bestRank": 4,
         "record": "2-2-0",
         "winrate": 50
       },
       {
-        "deck": "Darigaaz Midrange (BRG)",
-        "record": "2-4-1",
-        "winrate": 35.71
-      },
-      {
         "deck": "Finkula (UWB)",
+        "played": 1,
+        "bestRank": 6,
         "record": "1-2-0",
         "winrate": 33.33
       },
       {
         "deck": "Sneak and Show (UR)",
+        "played": 1,
+        "bestRank": 5,
         "record": "1-2-0",
         "winrate": 33.33
       },
       {
         "deck": "Moneyball (B)",
+        "played": 1,
+        "bestRank": 4,
         "record": "0-3-0",
         "winrate": 0
       }
@@ -129,7 +160,8 @@
     "name": "Wiaczasłau Kukhtsiuk",
     "record": "19-4-0",
     "winrate": "82.61",
-    "favoriteDeck": "Replenish (UW)",
+    "places": "1st 3, 2nd 3",
+    "favoriteDeck": "Replenish (UW) x5",
     "events": [
       "2026-09-21 | SideQuest weekly | 1/8 | Replenish | 3-0-0",
       "2026-09-14 | SideQuest weekly | 4/8 | UWR Solution | 2-1-0",
@@ -141,17 +173,23 @@
     ],
     "decks": [
       {
-        "deck": "BW Control (WB)",
-        "record": "3-0-0",
-        "winrate": 100
-      },
-      {
         "deck": "Replenish (UW)",
+        "played": 5,
+        "bestRank": 1,
         "record": "14-3-0",
         "winrate": 82.35
       },
       {
+        "deck": "BW Control (WB)",
+        "played": 1,
+        "bestRank": 1,
+        "record": "3-0-0",
+        "winrate": 100
+      },
+      {
         "deck": "UWR Solution (UWR)",
+        "played": 1,
+        "bestRank": 4,
         "record": "2-1-0",
         "winrate": 66.67
       }
@@ -161,7 +199,8 @@
     "name": "Piotr Zieliński",
     "record": "8-16-1",
     "winrate": "34.00",
-    "favoriteDeck": "Monoblack (B)",
+    "places": "1st 0, 2nd 0",
+    "favoriteDeck": "Monoblack (B) x2",
     "events": [
       "2026-09-21 | SideQuest weekly | 5/8 | Contamination | 1-2-0",
       "2026-09-14 | SideQuest weekly | 6/8 | MonoBlack Ponza | 1-2-0",
@@ -173,24 +212,32 @@
     ],
     "decks": [
       {
-        "deck": "Contamination (B)",
-        "record": "1-2-0",
-        "winrate": 33.33
-      },
-      {
-        "deck": "MonoBlack Ponza (B)",
-        "record": "1-2-0",
-        "winrate": 33.33
-      },
-      {
         "deck": "Mono Black Control (B)",
+        "played": 2,
+        "bestRank": 8,
         "record": "2-5-0",
         "winrate": 28.57
       },
       {
         "deck": "Monoblack (B)",
+        "played": 2,
+        "bestRank": 6,
         "record": "2-6-0",
         "winrate": 25
+      },
+      {
+        "deck": "Contamination (B)",
+        "played": 1,
+        "bestRank": 5,
+        "record": "1-2-0",
+        "winrate": 33.33
+      },
+      {
+        "deck": "MonoBlack Ponza (B)",
+        "played": 1,
+        "bestRank": 6,
+        "record": "1-2-0",
+        "winrate": 33.33
       }
     ]
   },
@@ -198,7 +245,8 @@
     "name": "Piotr Orłowski",
     "record": "9-9-3",
     "winrate": "50.00",
-    "favoriteDeck": "BG Rock (BG)",
+    "places": "1st 1, 2nd 0",
+    "favoriteDeck": "BG Rock (BG) x2",
     "events": [
       "2026-09-21 | SideQuest weekly | 4/8 | BG Rock | 1-1-1",
       "2026-09-14 | SideQuest weekly | 1/8 | hFEB | 3-0-0",
@@ -209,27 +257,37 @@
     ],
     "decks": [
       {
+        "deck": "BG Rock (BG)",
+        "played": 2,
+        "bestRank": 4,
+        "record": "1-2-3",
+        "winrate": 41.67
+      },
+      {
         "deck": "hFEB (BGuw)",
+        "played": 1,
+        "bestRank": 1,
         "record": "3-0-0",
         "winrate": 100
       },
       {
         "deck": "Enchantress (GW)",
+        "played": 1,
+        "bestRank": 5,
         "record": "2-2-0",
         "winrate": 50
       },
       {
         "deck": "MonoRed Ponza (R)",
+        "played": 1,
+        "bestRank": 3,
         "record": "2-2-0",
         "winrate": 50
       },
       {
-        "deck": "BG Rock (BG)",
-        "record": "1-2-3",
-        "winrate": 41.67
-      },
-      {
         "deck": "Finkula (UWB)",
+        "played": 1,
+        "bestRank": 8,
         "record": "1-3-0",
         "winrate": 25
       }
@@ -239,7 +297,8 @@
     "name": "Maciej Łbik",
     "record": "10-6-2",
     "winrate": "61.11",
-    "favoriteDeck": "Quiet Tribe (GWUR)",
+    "places": "1st 1, 2nd 1",
+    "favoriteDeck": "Quiet Tribe (GWUR) x5",
     "events": [
       "2026-08-30 | SideQuest weekly | 4/10 | Quiet Tribe | 2-1-1",
       "2026-08-24 | SideQuest weekly | 9/11 | Quiet Tribe | 1-3-0",
@@ -250,6 +309,8 @@
     "decks": [
       {
         "deck": "Quiet Tribe (GWUR)",
+        "played": 5,
+        "bestRank": 1,
         "record": "10-6-2",
         "winrate": 61.11
       }
@@ -259,7 +320,8 @@
     "name": "Janusz Bułakowski",
     "record": "7-5-2",
     "winrate": "57.14",
-    "favoriteDeck": "Moneyball (B)",
+    "places": "1st 0, 2nd 0",
+    "favoriteDeck": null,
     "events": [
       "2026-09-21 | SideQuest weekly | 3/8 | Moneyball | 2-1-0",
       "2026-08-30 | SideQuest weekly | 6/10 | Landstill | 2-2-0",
@@ -269,21 +331,29 @@
     "decks": [
       {
         "deck": "Stasis (U)",
+        "played": 1,
+        "bestRank": 4,
         "record": "2-0-2",
         "winrate": 75
       },
       {
         "deck": "Moneyball (B)",
+        "played": 1,
+        "bestRank": 3,
         "record": "2-1-0",
         "winrate": 66.67
       },
       {
         "deck": "Landstill (UW)",
+        "played": 1,
+        "bestRank": 6,
         "record": "2-2-0",
         "winrate": 50
       },
       {
         "deck": "Survival Infestation (BG)",
+        "played": 1,
+        "bestRank": 4,
         "record": "1-2-0",
         "winrate": 33.33
       }
@@ -293,7 +363,8 @@
     "name": "Wojciech Ćwikliński",
     "record": "8-6-0",
     "winrate": "57.14",
-    "favoriteDeck": "Oath Stasis (UG)",
+    "places": "1st 0, 2nd 2",
+    "favoriteDeck": null,
     "events": [
       "2026-08-24 | SideQuest weekly | 11/11 | Oath Stasis | 1-3-0",
       "2026-08-14 | Futurex monthly | 2/14 | Unknown Deck | 3-1-0",
@@ -303,16 +374,22 @@
     "decks": [
       {
         "deck": "Gro-a-tog (WUBG)",
+        "played": 1,
+        "bestRank": 2,
         "record": "2-1-0",
         "winrate": 66.67
       },
       {
         "deck": "Stasis (U)",
+        "played": 1,
+        "bestRank": 3,
         "record": "2-1-0",
         "winrate": 66.67
       },
       {
         "deck": "Oath Stasis (UG)",
+        "played": 1,
+        "bestRank": 11,
         "record": "1-3-0",
         "winrate": 25
       }
@@ -322,7 +399,8 @@
     "name": "Michał Sękiewicz",
     "record": "5-5-3",
     "winrate": "50.00",
-    "favoriteDeck": "Devourer (UR)",
+    "places": "1st 0, 2nd 1",
+    "favoriteDeck": "Devourer (UR) x3",
     "events": [
       "2026-09-21 | SideQuest weekly | 8/8 | Devourer | 0-3-0",
       "2026-09-14 | SideQuest weekly | 7/8 | Devourer | 1-2-0",
@@ -331,14 +409,18 @@
     ],
     "decks": [
       {
-        "deck": "Cradle Control (Gr)",
-        "record": "1-0-2",
-        "winrate": 66.67
-      },
-      {
         "deck": "Devourer (UR)",
+        "played": 3,
+        "bestRank": 2,
         "record": "4-5-1",
         "winrate": 45
+      },
+      {
+        "deck": "Cradle Control (Gr)",
+        "played": 1,
+        "bestRank": 4,
+        "record": "1-0-2",
+        "winrate": 66.67
       }
     ]
   },
@@ -346,7 +428,8 @@
     "name": "Grzegorz Talewski",
     "record": "3-8-0",
     "winrate": "27.27",
-    "favoriteDeck": "Stiflenought (U)",
+    "places": "1st 0, 2nd 0",
+    "favoriteDeck": "Stiflenought (U) x3",
     "events": [
       "2026-08-30 | SideQuest weekly | 10/10 | Stiflenought | 0-4-0",
       "2026-08-24 | SideQuest weekly | 7/11 | Stiflenought | 2-2-0",
@@ -355,6 +438,8 @@
     "decks": [
       {
         "deck": "Stiflenought (U)",
+        "played": 3,
+        "bestRank": 6,
         "record": "3-8-0",
         "winrate": 27.27
       }
@@ -364,7 +449,8 @@
     "name": "Marcin Gornowicz",
     "record": "4-3-0",
     "winrate": "57.14",
-    "favoriteDeck": "Moneyball (B)",
+    "places": "1st 0, 2nd 1",
+    "favoriteDeck": "Moneyball (B) x2",
     "events": [
       "2026-09-14 | SideQuest weekly | 2/8 | Moneyball | 2-1-0",
       "2026-08-30 | SideQuest weekly | 7/10 | Moneyball | 2-2-0"
@@ -372,6 +458,8 @@
     "decks": [
       {
         "deck": "Moneyball (B)",
+        "played": 2,
+        "bestRank": 2,
         "record": "4-3-0",
         "winrate": 57.14
       }
@@ -381,7 +469,8 @@
     "name": "Maciek Maciek",
     "record": "3-5-0",
     "winrate": "37.50",
-    "favoriteDeck": "BG Rock (BG)",
+    "places": "1st 0, 2nd 0",
+    "favoriteDeck": "BG Rock (BG) x1",
     "events": [
       "2026-08-14 | Futurex monthly | 8/14 | Unknown Deck | 2-2-0",
       "2026-07-18 | Futurex monthly | 5/6 | BG Rock | 1-3-0"
@@ -389,6 +478,8 @@
     "decks": [
       {
         "deck": "BG Rock (BG)",
+        "played": 1,
+        "bestRank": 5,
         "record": "1-3-0",
         "winrate": 25
       }
@@ -398,7 +489,8 @@
     "name": "Adam Modrzejewski",
     "record": "2-6-0",
     "winrate": "25.00",
-    "favoriteDeck": "RG Aggro (RG)",
+    "places": "1st 0, 2nd 0",
+    "favoriteDeck": "RG Aggro (RG) x1",
     "events": [
       "2026-08-14 | Futurex monthly | 14/14 | Unknown Deck | 0-4-0",
       "2026-07-18 | Futurex monthly | 4/6 | RG Aggro | 2-2-0"
@@ -406,6 +498,8 @@
     "decks": [
       {
         "deck": "RG Aggro (RG)",
+        "played": 1,
+        "bestRank": 4,
         "record": "2-2-0",
         "winrate": 50
       }
@@ -415,13 +509,16 @@
     "name": "Andrzej Pracki",
     "record": "3-0-1",
     "winrate": "87.50",
-    "favoriteDeck": "TerraOath Speculation (GWru)",
+    "places": "1st 1, 2nd 0",
+    "favoriteDeck": "TerraOath Speculation (GWru) x1",
     "events": [
       "2026-08-24 | SideQuest weekly | 1/11 | TerraOath Speculation | 3-0-1"
     ],
     "decks": [
       {
         "deck": "TerraOath Speculation (GWru)",
+        "played": 1,
+        "bestRank": 1,
         "record": "3-0-1",
         "winrate": 87.5
       }
@@ -431,7 +528,8 @@
     "name": "Wiktor Witkowski",
     "record": "3-0-1",
     "winrate": "87.50",
-    "favoriteDeck": "Unknown Deck (?)",
+    "places": "1st 1, 2nd 0",
+    "favoriteDeck": null,
     "events": [
       "2026-08-14 | Futurex monthly | 1/14 | Unknown Deck | 3-0-1"
     ],
@@ -441,7 +539,8 @@
     "name": "Jakub Domasła...",
     "record": "3-1-0",
     "winrate": "75.00",
-    "favoriteDeck": "Unknown Deck (?)",
+    "places": "1st 0, 2nd 0",
+    "favoriteDeck": null,
     "events": [
       "2026-08-14 | Futurex monthly | 4/14 | Unknown Deck | 3-1-0"
     ],
@@ -451,13 +550,16 @@
     "name": "Marek Pałub...",
     "record": "2-1-0",
     "winrate": "66.67",
-    "favoriteDeck": "Landstill (UW)",
+    "places": "1st 0, 2nd 1",
+    "favoriteDeck": "Landstill (UW) x1",
     "events": [
       "2026-08-17 | SideQuest weekly | 2/8 | Landstill | 2-1-0"
     ],
     "decks": [
       {
         "deck": "Landstill (UW)",
+        "played": 1,
+        "bestRank": 2,
         "record": "2-1-0",
         "winrate": 66.67
       }
@@ -467,13 +569,16 @@
     "name": "Jakub Szewczyk",
     "record": "2-1-1",
     "winrate": "62.50",
-    "favoriteDeck": "Oath Control (UWG)",
+    "places": "1st 0, 2nd 0",
+    "favoriteDeck": "Oath Control (UWG) x1",
     "events": [
       "2026-08-30 | SideQuest weekly | 3/10 | Oath Control | 2-1-1"
     ],
     "decks": [
       {
         "deck": "Oath Control (UWG)",
+        "played": 1,
+        "bestRank": 3,
         "record": "2-1-1",
         "winrate": 62.5
       }
@@ -483,7 +588,8 @@
     "name": "Antek Matusiak",
     "record": "2-2-0",
     "winrate": "50.00",
-    "favoriteDeck": "Unknown Deck (?)",
+    "places": "1st 0, 2nd 0",
+    "favoriteDeck": null,
     "events": [
       "2026-08-14 | Futurex monthly | 7/14 | Unknown Deck | 2-2-0"
     ],
@@ -493,7 +599,8 @@
     "name": "Marek Bień",
     "record": "2-2-0",
     "winrate": "50.00",
-    "favoriteDeck": "Unknown Deck (?)",
+    "places": "1st 0, 2nd 0",
+    "favoriteDeck": null,
     "events": [
       "2026-08-14 | Futurex monthly | 10/14 | Unknown Deck | 2-2-0"
     ],
@@ -503,7 +610,8 @@
     "name": "Michael Barge",
     "record": "2-2-0",
     "winrate": "50.00",
-    "favoriteDeck": "Unknown Deck (?)",
+    "places": "1st 0, 2nd 0",
+    "favoriteDeck": null,
     "events": [
       "2026-08-14 | Futurex monthly | 9/14 | Unknown Deck | 2-2-0"
     ],
@@ -513,13 +621,16 @@
     "name": "Paweł Pidsudko",
     "record": "2-2-0",
     "winrate": "50.00",
-    "favoriteDeck": "TerraGeddon (GW)",
+    "places": "1st 0, 2nd 0",
+    "favoriteDeck": "TerraGeddon (GW) x1",
     "events": [
       "2026-08-24 | SideQuest weekly | 6/11 | TerraGeddon | 2-2-0"
     ],
     "decks": [
       {
         "deck": "TerraGeddon (GW)",
+        "played": 1,
+        "bestRank": 6,
         "record": "2-2-0",
         "winrate": 50
       }
@@ -529,13 +640,16 @@
     "name": "Amadeusz Sztangierski",
     "record": "1-2-0",
     "winrate": "33.33",
-    "favoriteDeck": "Sligh (R)",
+    "places": "1st 0, 2nd 0",
+    "favoriteDeck": "Sligh (R) x1",
     "events": [
       "2026-09-14 | SideQuest weekly | 5/8 | Sligh | 1-2-0"
     ],
     "decks": [
       {
         "deck": "Sligh (R)",
+        "played": 1,
+        "bestRank": 5,
         "record": "1-2-0",
         "winrate": 33.33
       }
@@ -545,7 +659,8 @@
     "name": "Arkadiusz Haber",
     "record": "1-3-0",
     "winrate": "25.00",
-    "favoriteDeck": "Unknown Deck (?)",
+    "places": "1st 0, 2nd 0",
+    "favoriteDeck": null,
     "events": [
       "2026-08-14 | Futurex monthly | 12/14 | Unknown Deck | 1-3-0"
     ],
@@ -555,7 +670,8 @@
     "name": "Bartłomiej Bry...",
     "record": "1-3-0",
     "winrate": "25.00",
-    "favoriteDeck": "Unknown Deck (?)",
+    "places": "1st 0, 2nd 0",
+    "favoriteDeck": null,
     "events": [
       "2026-08-14 | Futurex monthly | 11/14 | Unknown Deck | 1-3-0"
     ],

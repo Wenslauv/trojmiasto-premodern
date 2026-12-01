@@ -272,21 +272,13 @@ tbody tr:last-child td {
 /* First and second places: a band with a gap above and below it, from the right edge of the row to the middle
    between Points and Place, where it fades out. It hangs on the last cell and lies under the whole row
    (Safari cannot position anything relative to a table row), so its width is a share of the table's width:
-   --band is the part of the columns to the right of that middle. */
+   the part of the columns to the right of that middle. */
 .trophy-table {
   container-type: inline-size;
 }
 
 .trophy-table table {
   isolation: isolate;
-}
-
-.trophy-table.deck-results {
-  --band: 0.24;
-}
-
-.trophy-table.player-events {
-  --band: 0.5;
 }
 
 .trophy-row-1 {
@@ -311,7 +303,7 @@ tbody tr.trophy-row:hover {
   position: absolute;
   z-index: -1;
   inset: 4px 0 4px auto;
-  width: calc(max(100cqw, 920px) * var(--band));
+  width: calc(max(100cqw, 920px) * 0.24);
   background: linear-gradient(
     to left,
     rgba(var(--band-color), 0.75) 45%,
@@ -320,11 +312,6 @@ tbody tr.trophy-row:hover {
     rgba(var(--band-color), 0.14) 89%,
     rgba(var(--band-color), 0)
   );
-}
-
-/* Links stay readable on the band. */
-.trophy-row td:nth-last-child(-n + 2) .link-btn {
-  color: var(--accent-strong);
 }
 
 /* Up to six tiles in a row; they get wider with the screen, and there are fewer of them on a narrow one. */
@@ -396,6 +383,11 @@ tbody tr.trophy-row:hover {
   color: var(--text-secondary);
 }
 
+.trophies {
+  display: inline-flex;
+  gap: 14px;
+}
+
 .trophy {
   display: inline-flex;
   align-items: center;
@@ -423,31 +415,31 @@ tbody tr.trophy-row:hover {
   color: var(--text);
 }
 
-.deck-head-with-art {
+.page-head-with-art {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
   gap: 32px;
   align-items: start;
 }
 
-.deck-head-figure {
+.page-head-figure {
   margin: 0;
 }
 
-.deck-head-figure figcaption {
+.page-head-figure figcaption {
   margin-top: 8px;
   font-size: 12px;
   color: var(--text-muted);
 }
 
-.deck-head-art {
+.page-head-art {
   aspect-ratio: 5 / 4;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 14px;
 }
 
-.deck-head-art img {
+.page-head-art img {
   display: block;
   width: 100%;
   height: 100%;
@@ -456,7 +448,7 @@ tbody tr.trophy-row:hover {
   transform: scale(1.04);
 }
 
-.deck-head-name {
+.page-head-title {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -464,23 +456,23 @@ tbody tr.trophy-row:hover {
   font-size: 40px;
 }
 
-.deck-head-name .mana-pip {
+.page-head-title .mana-pip {
   width: 26px;
   height: 26px;
 }
 
-.deck-head-name .mana-pip-splash {
+.page-head-title .mana-pip-splash {
   width: 18px;
   height: 18px;
 }
 
-.deck-facts {
+.fact-cards {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }
 
-.deck-fact {
+.fact-card {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -491,60 +483,35 @@ tbody tr.trophy-row:hover {
   background: var(--surface);
 }
 
-.deck-fact-label {
+.fact-card-label {
   font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
-.deck-fact-value {
+.fact-card-value {
   display: flex;
-  gap: 14px;
+  align-items: center;
+  gap: 10px;
   font-family: 'Fraunces', Georgia, serif;
   font-weight: 700;
   font-size: 22px;
   line-height: 1.3;
 }
 
-.deck-fact-value .trophy-mark {
+.fact-card-value .trophy-mark {
   font-size: 0.7em;
 }
 
-.deck-fact-note {
+.fact-card-note {
   font-size: 13px;
   color: var(--text-secondary);
 }
 
-.deck-head ~ h3 {
+.page-head ~ h3 {
   margin: 32px 0 12px;
   font-size: 22px;
-}
-
-.deck-stats {
-  display: grid;
-  gap: 12px;
-}
-
-.deck-stat-block {
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--surface);
-  padding: 14px;
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-
-.deck-stat-name {
-  font-size: 1.15rem;
-  font-weight: 700;
-  font-family: 'Fraunces', Georgia, serif;
-}
-
-.deck-stat-record {
-  color: var(--text-secondary);
 }
 
 .winrate-badge {
@@ -621,12 +588,12 @@ tbody tr.trophy-row:hover {
     padding: 0 12px 8px;
   }
 
-  .deck-head-with-art {
+  .page-head-with-art {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
 
-  .deck-fact {
+  .fact-card {
     flex: 1 1 130px;
     min-width: 0;
   }

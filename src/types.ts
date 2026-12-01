@@ -8,6 +8,11 @@ export type Standing = z.infer<typeof standingSchema>;
 export type EventItem = z.infer<typeof eventSchema>;
 
 // Types of the files generated for the site (src/lib/stats.ts).
+export type DeckCard = { id: string; name: string; artist: string };
+
+// Most played known deck; a player with several decks played once each has none.
+export type FavoriteDeck = DeckRef & { played: number };
+
 export type EventsIndexItem = {
   id: string;
   name: string;
@@ -45,8 +50,9 @@ export type PlayerEventRow = {
 };
 
 export type PlayerDeckStat = {
-  deckName: string;
-  colors: string;
+  deck: DeckRef;
+  played: number;
+  bestRank: number;
   match: RecordStat;
   matchWinPercent: number;
 };
@@ -55,7 +61,13 @@ export type PlayerDetail = {
   id: string;
   name: string;
   match: RecordStat;
-  favoriteDeck: DeckRef | null;
+  matchWinPercent: number;
+  // First and second places.
+  golds: number;
+  silvers: number;
+  favoriteDeck: FavoriteDeck | null;
+  // Signature card of the favorite deck; added by scripts/generate-data.mjs.
+  card: DeckCard | null;
   events: PlayerEventRow[];
   deckStats: PlayerDeckStat[];
 };
@@ -67,7 +79,7 @@ export type DeckListItem = {
   played: number;
   golds: number;
   // Signature card, whose art is the deck's tile; added by scripts/generate-data.mjs.
-  card: { id: string; name: string; artist: string } | null;
+  card: DeckCard | null;
 };
 
 export type DeckPilot = {
@@ -96,7 +108,7 @@ export type DeckDetail = {
   id: string;
   name: string;
   colors: string;
-  card: DeckListItem['card'];
+  card: DeckCard | null;
   played: number;
   // Share of all known decks played over all events.
   playedPercent: number;

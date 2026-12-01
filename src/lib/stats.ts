@@ -6,8 +6,10 @@ import type {
   DeckPilot,
   EventItem,
   EventsIndexItem,
+  FavoriteDeck,
   PlayerDeckStat,
   PlayerDetail,
+  PlayerEventRow,
   PlayerListItem,
   RecordStat,
 } from '../types';
@@ -90,18 +92,17 @@ export function sortEventsNewestFirst(events: EventItem[]): EventItem[] {
 }
 
 // The player's favorite deck (see buildPlayerDetail) with its colors and the player's winrate
-// on it; empty when only "Unknown Deck" was recorded.
+// on it; empty when the player has none.
 function favoriteDeckSummary(
   events: EventItem[],
   playerId: string,
 ): Pick<PlayerListItem, 'preferredColors' | 'favoriteDeck' | 'favoriteDeckWinPercent'> {
   const detail = buildPlayerDetail(events, playerId);
   const favorite = detail?.favoriteDeck;
-  if (!detail || !favorite || isUnknownDeckName(favorite.name)) {
+  if (!detail || !favorite) {
     return { preferredColors: '', favoriteDeck: null, favoriteDeckWinPercent: null };
   }
-  const key = normalizePlayerKey(favorite.name);
-  const stat = detail.deckStats.find((deck) => normalizePlayerKey(deck.deckName) === key);
+  const stat = detail.deckStats.find(({ deck }) => deck.name === favorite.name);
   return {
     preferredColors: favorite.colors,
     favoriteDeck: favorite.name,
@@ -160,41 +161,17 @@ export function buildPlayerDetail(events: EventItem[], id: string): PlayerDetail
 
   if (rows.length === 0) return undefined;
 
-  let totalMatch: RecordStat = { wins: 0, losses: 0, draws: 0 };
-  const deckCounter = new Map<string, { count: number; colors: string }>();
-
-  for (const event of events) {
-    for (const standing of event.standings) {
-      if (!allIds.has(standing.playerId)) continue;
-      totalMatch = mergeRecord(totalMatch, standing.match);
-    }
-  }
-
-  for (const row of rows) {
-    const deckValue = deckCounter.get(row.deck.name) ?? { count: 0, colors: row.deck.colors };
-    deckValue.count += 1;
-    deckCounter.set(row.deck.name, deckValue);
-  }
-
-  // Favorite = most played deck; "Unknown Deck" only when the player has no known deck.
-  const deckEntries = [...deckCounter.entries()];
-  const knownDeckEntries = deckEntries.filter(([name]) => !isUnknownDeckName(name));
-  const favoriteDeckEntry = (knownDeckEntries.length > 0 ? knownDeckEntries : deckEntries).sort(
-    (a, b) => b[1].count - a[1].count,
-  )[0];
-
-  const deckStats = buildPlayerDeckStats(events, allIds);
+  const deckStats = buildPlayerDeckStats(rows);
 
   return {
     id: bucket.id,
     name: bucket.name,
-    match: totalMatch,
-    favoriteDeck: favoriteDeckEntry
-      ? {
-          name: favoriteDeckEntry[0],
-          colors: favoriteDeckEntry[1].colors,
-        }
-      : null,
+    match: bucket.match,
+    matchWinPercent: Number(matchWinPercent(bucket.match).toFixed(2)),
+    golds: rows.filter((row) => row.rank === 1).length,
+    silvers: rows.filter((row) => row.rank === 2).length,
+    favoriteDeck: findFavoriteDeck(rows, deckStats),
+    card: null,
     events: rows,
     deckStats,
   };
@@ -216,34 +193,34 @@ function compareByWinPercentThenTotal(
   return recordTotal(b.match) - recordTotal(a.match);
 }
 
-// The player's match record on each known deck (a bye counts as a win, as in the standings).
-function buildPlayerDeckStats(events: EventItem[], playerIds: Set<string>): PlayerDeckStat[] {
-  const deckAgg = new Map<string, { name: string; colors: string; match: RecordStat }>();
+// The player's results on each known deck, most played first (a bye counts as a win, as in the standings).
+function buildPlayerDeckStats(rows: PlayerEventRow[]): PlayerDeckStat[] {
+  const stats = new Map<string, Omit<PlayerDeckStat, 'matchWinPercent'>>();
 
-  for (const event of events) {
-    for (const standing of event.standings) {
-      if (!playerIds.has(standing.playerId)) continue;
-      if (isUnknownDeckName(standing.deck.name)) continue;
-
-      const deckKey = normalizePlayerKey(standing.deck.name) || standing.deck.name;
-      const current = deckAgg.get(deckKey) ?? {
-        name: standing.deck.name,
-        colors: standing.deck.colors,
-        match: { wins: 0, losses: 0, draws: 0 },
-      };
-      current.match = mergeRecord(current.match, standing.match);
-      deckAgg.set(deckKey, current);
-    }
+  for (const row of rows) {
+    if (isUnknownDeckName(row.deck.name)) continue;
+    const current = stats.get(row.deck.name);
+    stats.set(row.deck.name, {
+      deck: row.deck,
+      played: (current?.played ?? 0) + 1,
+      bestRank: Math.min(current?.bestRank ?? row.rank, row.rank),
+      match: current ? mergeRecord(current.match, row.match) : row.match,
+    });
   }
 
-  return [...deckAgg.values()]
-    .map((agg) => ({
-      deckName: agg.name,
-      colors: agg.colors,
-      match: agg.match,
-      matchWinPercent: Number(matchWinPercent(agg.match).toFixed(2)),
-    }))
-    .sort(compareByWinPercentThenTotal);
+  return [...stats.values()]
+    .map((stat) => ({ ...stat, matchWinPercent: Number(matchWinPercent(stat.match).toFixed(2)) }))
+    .sort((a, b) => b.played - a.played || compareByWinPercentThenTotal(a, b));
+}
+
+// Of several equally played decks the one played last; rows go newest first.
+function findFavoriteDeck(rows: PlayerEventRow[], deckStats: PlayerDeckStat[]): FavoriteDeck | null {
+  if (deckStats.length === 0) return null;
+  const { played } = deckStats[0];
+  if (played === 1 && deckStats.length > 1) return null;
+  const most = new Set(deckStats.filter((stat) => stat.played === played).map((stat) => stat.deck.name));
+  const row = rows.find(({ deck }) => most.has(deck.name));
+  return row ? { ...row.deck, played } : null;
 }
 
 export function buildEventsIndex(events: EventItem[]): EventsIndexItem[] {

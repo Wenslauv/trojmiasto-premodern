@@ -6,7 +6,7 @@ Detailed project operations and data workflow notes.
 
 - Events list page with click behavior from the specification.
 - Players list page.
-- Player detail page with overall winrate and favorite deck.
+- Player detail page with the overall winrate, trophies, favorite deck, decks and results.
 - Event detail page with the standings.
 - Decks page with tiles, most played decks first.
 - Deck detail page with the overall winrate, pilots and results.
