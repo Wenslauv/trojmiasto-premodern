@@ -1,5 +1,6 @@
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { formatDate, formatRecord, getPlayerById, matchWinPercent } from '../lib/data';
+import DeckCell from '../components/DeckCell';
 import EventName from '../components/EventName';
 import ManaPips from '../components/ManaPips';
 import { ErrorMessage, Loading } from '../components/Status';
@@ -68,11 +69,7 @@ function PlayerPage() {
                 <td>
                   <ManaPips colors={row.deck.colors} />
                 </td>
-                <td>
-                  <Link className="link-btn" to="/decks">
-                    {row.deck.name}
-                  </Link>
-                </td>
+                <DeckCell deck={row.deck} />
                 <td>{formatRecord(row.match)}</td>
               </tr>
             ))}

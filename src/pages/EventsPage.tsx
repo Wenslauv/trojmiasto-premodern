@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { formatDate, getEventsIndex } from '../lib/data';
+import DeckCell from '../components/DeckCell';
 import EventName from '../components/EventName';
 import ManaPips from '../components/ManaPips';
 import { rowClick } from '../lib/rowClick';
@@ -47,11 +48,7 @@ function EventsPage() {
                   <td>
                     <ManaPips colors={winner.deck.colors} />
                   </td>
-                  <td>
-                    <Link className="link-btn" to="/decks">
-                      {winner.deck.name}
-                    </Link>
-                  </td>
+                  <DeckCell deck={winner.deck} />
                 </tr>
               );
             })}
