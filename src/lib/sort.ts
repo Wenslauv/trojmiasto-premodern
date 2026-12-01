@@ -22,9 +22,9 @@ export function sortRows<T>(rows: readonly T[], value: (row: T) => SortValue, di
   });
 }
 
-const COLOR_ORDER = 'WUBRG';
+const COLOR_ORDER = 'WUBRGC';
 
-// Sort key for a color string such as "UR" or "GWru": fewer colors first, then WUBRG order
+// Sort key for a color string such as "UR" or "GWru": fewer colors first, then WUBRGC order
 // (W, U, B, R, G, WU, WB, ...). Splash (lowercase) counts as a color; null when there are no colors.
 export function colorSortKey(colors: string): string | null {
   const indexes = [...new Set(colors.toUpperCase().split(''))]

@@ -162,7 +162,9 @@ function HomePage() {
 
       <footer className="home-footer">
         <div className="home-footer-inner">
-          <span>Unofficial fan site · Magic: The Gathering is a trademark of Wizards of the Coast</span>
+          <span>
+            Unofficial fan site · Magic: The Gathering, mana symbols and all related properties are © Wizards of the Coast LLC.
+          </span>
           <a href="https://github.com/Wenslauv/trojmiasto-premodern" target="_blank" rel="noopener noreferrer">
             GitHub
           </a>

@@ -37,14 +37,14 @@ describe('sortRows', () => {
 });
 
 describe('colorSortKey', () => {
-  test('orders by number of colors, then WUBRG', () => {
-    const colors = ['UR', 'G', 'W', 'GWUR', 'BRG', 'UW', 'B'];
+  test('orders by number of colors, then WUBRGC', () => {
+    const colors = ['UR', 'C', 'G', 'W', 'GWUR', 'BRG', 'UW', 'B'];
     const sorted = sortRows(
       colors.map((c) => ({ id: c, value: colorSortKey(c) })),
       byValue,
       'asc',
     );
-    assert.deepEqual(ids(sorted), ['W', 'B', 'G', 'UW', 'UR', 'BRG', 'GWUR']);
+    assert.deepEqual(ids(sorted), ['W', 'B', 'G', 'C', 'UW', 'UR', 'BRG', 'GWUR']);
   });
 
   test('treats a splash as a color and ignores letter order', () => {

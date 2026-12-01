@@ -238,42 +238,24 @@ tbody tr:last-child td {
 
 .mana-pips {
   display: inline-flex;
-  align-items: center;
-  gap: 5px;
+  align-items: flex-end;
+  gap: 4px;
+  vertical-align: middle;
 }
 
+/* Negative margins keep the row as high as a plain text row; the ring outlines pale symbols on white. */
 .mana-pip {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-block: -3px;
   border-radius: 50%;
-  border: 1px solid rgba(30, 27, 22, 0.18);
-  box-sizing: border-box;
-}
-
-.mana-pip.mana-w {
-  background: var(--mana-w);
-}
-
-.mana-pip.mana-u {
-  background: var(--mana-u);
-}
-
-.mana-pip.mana-b {
-  background: var(--mana-b);
-}
-
-.mana-pip.mana-r {
-  background: var(--mana-r);
-}
-
-.mana-pip.mana-g {
-  background: var(--mana-g);
+  box-shadow: 0 0 0 1px rgba(30, 27, 22, 0.18);
 }
 
 .mana-pip-splash {
-  opacity: 0.5;
-  transform: scale(0.82);
+  width: 12px;
+  height: 12px;
 }
 
 .mana-unknown {

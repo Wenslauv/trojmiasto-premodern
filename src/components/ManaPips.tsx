@@ -1,4 +1,5 @@
-const MANA_LETTERS = new Set(['W', 'U', 'B', 'R', 'G']);
+// C is colorless (the diamond symbol).
+const MANA_LETTERS = new Set(['W', 'U', 'B', 'R', 'G', 'C']);
 
 function ManaPips({ colors }: { colors: string }) {
   if (!colors) return null;
@@ -13,9 +14,11 @@ function ManaPips({ colors }: { colors: string }) {
         const upper = char.toUpperCase();
         const isSplash = char !== upper;
         return (
-          <span
+          <img
             key={`${upper}-${index}`}
-            className={`mana-pip mana-${upper.toLowerCase()}${isSplash ? ' mana-pip-splash' : ''}`}
+            className={isSplash ? 'mana-pip mana-pip-splash' : 'mana-pip'}
+            src={`${import.meta.env.BASE_URL}resources/mana/${upper.toLowerCase()}.svg`}
+            alt={upper}
             title={isSplash ? `${upper} (splash)` : upper}
           />
         );
