@@ -1,6 +1,7 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { applyEventDefaults } from './normalize-incoming-event.mjs';
+import { loadCards } from './cards.mjs';
 import { applyDeckRegistry, loadDecks } from './decks.mjs';
 
 // Event files in data/events are the single source of truth.
@@ -46,7 +47,7 @@ export function sortEvents(events) {
 }
 
 // Reads every event file with defaults applied (name = "<place> <type>")
-// and decks resolved through data/decks.json (registry name and colors).
+// and decks resolved through data/decks.json and data/cards.json (name, colors, signature card).
 export async function loadEventFiles(root) {
   const dir = path.resolve(root, EVENTS_DIR);
   const files = (await readdir(dir)).filter((name) => name.endsWith('.json')).sort();
@@ -64,6 +65,7 @@ export async function loadEventFiles(root) {
   applyDeckRegistry(
     entries.map((entry) => entry.event),
     await loadDecks(root),
+    await loadCards(root),
   );
   return entries;
 }

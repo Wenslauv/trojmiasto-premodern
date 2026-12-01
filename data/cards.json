@@ -1,0 +1,410 @@
+[
+  {
+    "id": "academy-rector",
+    "name": "Academy Rector",
+    "artist": "Heather Hudson",
+    "set": "uds",
+    "scryfallId": "4367bc78-0912-4abd-8edd-bc792558d01a",
+    "focus": 19
+  },
+  {
+    "id": "argothian-enchantress",
+    "name": "Argothian Enchantress",
+    "artist": "Daren Bader",
+    "set": "usg",
+    "scryfallId": "9ababc1a-515e-4e20-8819-19d84d9b0af5",
+    "focus": 13
+  },
+  {
+    "id": "armageddon",
+    "name": "Armageddon",
+    "artist": "Jesper Myrfors",
+    "set": "lea",
+    "scryfallId": "5b6ddce7-b9c5-431d-a0b0-46d4aa93cbcb",
+    "focus": 60
+  },
+  {
+    "id": "bottomless-pit",
+    "name": "Bottomless Pit",
+    "artist": "Kev Walker",
+    "set": "sth",
+    "scryfallId": "91f05fc3-da6e-45d4-8566-f4e7bdce1fe5",
+    "focus": 20
+  },
+  {
+    "id": "cabal-coffers",
+    "name": "Cabal Coffers",
+    "artist": "Don Hazeltine",
+    "set": "tor",
+    "scryfallId": "2b934c78-258e-4b1e-9783-ec9f734e8776",
+    "focus": 32
+  },
+  {
+    "id": "carnophage",
+    "name": "Carnophage",
+    "artist": "Pete Venters",
+    "set": "exo",
+    "scryfallId": "d17c057f-cb1b-4895-831a-fb35c75d3845",
+    "focus": 32
+  },
+  {
+    "id": "cataclysm",
+    "name": "Cataclysm",
+    "artist": "Jim Nelson",
+    "set": "exo",
+    "scryfallId": "024ae668-a1ae-4020-89c8-acbd8bd0a691",
+    "focus": 38
+  },
+  {
+    "id": "contamination",
+    "name": "Contamination",
+    "artist": "Stephen Daniele",
+    "set": "usg",
+    "scryfallId": "86067dfe-65c3-4c96-bccd-b3915d6663f9",
+    "focus": 50
+  },
+  {
+    "id": "darigaaz-the-igniter",
+    "name": "Darigaaz, the Igniter",
+    "artist": "Mark Zug",
+    "set": "inv",
+    "scryfallId": "54dcf5e3-4303-41a3-b54c-24a9d462ce07",
+    "focus": 40
+  },
+  {
+    "id": "dark-ritual",
+    "name": "Dark Ritual",
+    "artist": "Sandra Everingham",
+    "set": "lea",
+    "scryfallId": "ebb6664d-23ca-456e-9916-afcd6f26aa7f",
+    "focus": 65
+  },
+  {
+    "id": "draco",
+    "name": "Draco",
+    "artist": "Sam Wood",
+    "set": "pls",
+    "scryfallId": "212e3edb-62f1-4680-884f-70323547f8ad",
+    "focus": 50
+  },
+  {
+    "id": "fact-or-fiction",
+    "name": "Fact or Fiction",
+    "artist": "Terese Nielsen",
+    "set": "inv",
+    "scryfallId": "7fd4d018-dcf3-4439-8445-02d66e44f7d3",
+    "focus": 30
+  },
+  {
+    "id": "fire-ice",
+    "name": "Fire // Ice",
+    "artist": "David Martin & Franz Vohwinkel",
+    "set": "apc",
+    "scryfallId": "f98f4538-5b5b-475d-b98f-49d01dae6f04",
+    "focus": 50
+  },
+  {
+    "id": "fireblast",
+    "name": "Fireblast",
+    "artist": "Michael Danza",
+    "set": "vis",
+    "scryfallId": "b1eb5b2c-1f02-48a6-a287-88eb189d6780",
+    "focus": 20
+  },
+  {
+    "id": "gaeas-cradle",
+    "name": "Gaea's Cradle",
+    "artist": "Mark Zug",
+    "set": "usg",
+    "scryfallId": "25b0b816-0583-44aa-9dc5-f3ff48993a51",
+    "focus": 45
+  },
+  {
+    "id": "goblin-lackey",
+    "name": "Goblin Lackey",
+    "artist": "Jerry Tiritilli",
+    "set": "usg",
+    "scryfallId": "9b848caa-aad8-4060-8f86-304a8556de2d",
+    "focus": 38
+  },
+  {
+    "id": "goblin-piledriver",
+    "name": "Goblin Piledriver",
+    "artist": "Matt Cavotta",
+    "set": "ons",
+    "scryfallId": "f6c4df1f-f148-42ec-8e22-e7114216927d",
+    "focus": 58
+  },
+  {
+    "id": "hermit-druid",
+    "name": "Hermit Druid",
+    "artist": "Heather Hudson",
+    "set": "sth",
+    "scryfallId": "3efc0622-ac2c-4722-ba05-961cc98c5940",
+    "focus": 25
+  },
+  {
+    "id": "ichorid",
+    "name": "Ichorid",
+    "artist": "rk post",
+    "set": "tor",
+    "scryfallId": "97431dca-54ca-47ef-ab00-943140e8e758",
+    "focus": 22
+  },
+  {
+    "id": "jackal-pup",
+    "name": "Jackal Pup",
+    "artist": "Susan Van Camp",
+    "set": "tmp",
+    "scryfallId": "3707ab74-9aec-4d30-86e0-ffa5f72d5b4f",
+    "focus": 46
+  },
+  {
+    "id": "knight-of-stromgald",
+    "name": "Knight of Stromgald",
+    "artist": "Mark Poole",
+    "set": "ice",
+    "scryfallId": "2b87069b-ebaf-4705-b5da-446932af9b73",
+    "focus": 7
+  },
+  {
+    "id": "meddling-mage",
+    "name": "Meddling Mage",
+    "artist": "Christopher Moeller",
+    "set": "pls",
+    "scryfallId": "176f84c6-aa5e-449c-bd2b-cc91a898f0c7",
+    "focus": 58
+  },
+  {
+    "id": "metalworker",
+    "name": "Metalworker",
+    "artist": "Don Hazeltine",
+    "set": "uds",
+    "scryfallId": "2050d414-71c7-4c42-a1ff-4c04068ba7f2",
+    "focus": 38
+  },
+  {
+    "id": "mother-of-runes",
+    "name": "Mother of Runes",
+    "artist": "Scott M. Fischer",
+    "set": "ulg",
+    "scryfallId": "0b1a46ab-95cb-4c24-924f-fc2afd4fcac7",
+    "focus": 30
+  },
+  {
+    "id": "mystic-enforcer",
+    "name": "Mystic Enforcer",
+    "artist": "Gary Ruddell",
+    "set": "ody",
+    "scryfallId": "eb68983d-fd8c-4844-8ceb-afd3cae7e4df",
+    "focus": 10
+  },
+  {
+    "id": "oath-of-druids",
+    "name": "Oath of Druids",
+    "artist": "Daren Bader",
+    "set": "exo",
+    "scryfallId": "cf14de50-d123-400c-862e-2c95fd2aa23f",
+    "focus": 77
+  },
+  {
+    "id": "pernicious-deed",
+    "name": "Pernicious Deed",
+    "artist": "Christopher Moeller",
+    "set": "apc",
+    "scryfallId": "ae4cbb33-4947-49f0-b612-a92141fbfaa6",
+    "focus": 10
+  },
+  {
+    "id": "phyrexian-devourer",
+    "name": "Phyrexian Devourer",
+    "artist": "Mark Tedin",
+    "set": "all",
+    "scryfallId": "319430fa-11e4-426e-8297-67df8474c3cc",
+    "focus": 50
+  },
+  {
+    "id": "phyrexian-dreadnought",
+    "name": "Phyrexian Dreadnought",
+    "artist": "Pete Venters",
+    "set": "mir",
+    "scryfallId": "7b8197b9-0cd1-4fa1-9668-d1b5f1759151",
+    "focus": 45
+  },
+  {
+    "id": "pox",
+    "name": "Pox",
+    "artist": "Cornelius Brudi",
+    "set": "ice",
+    "scryfallId": "a914138c-a593-414c-bbcb-83d3c1bc4f6f",
+    "focus": 30
+  },
+  {
+    "id": "psychatog",
+    "name": "Psychatog",
+    "artist": "Edward P. Beard, Jr.",
+    "set": "ody",
+    "scryfallId": "6757bf0e-489f-4be2-9e41-463b59f00dd1",
+    "focus": 50
+  },
+  {
+    "id": "quiet-speculation",
+    "name": "Quiet Speculation",
+    "artist": "John Avon",
+    "set": "jud",
+    "scryfallId": "71a314fa-293b-486f-95d8-267d340e4d8e",
+    "focus": 38
+  },
+  {
+    "id": "quirion-dryad",
+    "name": "Quirion Dryad",
+    "artist": "Don Hazeltine",
+    "set": "pls",
+    "scryfallId": "f6841ae6-b15f-488e-9cae-2cc5ec668278",
+    "focus": 62
+  },
+  {
+    "id": "rain-of-tears",
+    "name": "Rain of Tears",
+    "artist": "Eric Peterson",
+    "set": "por",
+    "scryfallId": "803ba4ef-24ed-4f45-aed8-f9442322e31e",
+    "focus": 55
+  },
+  {
+    "id": "reanimate",
+    "name": "Reanimate",
+    "artist": "Robert Bliss",
+    "set": "tmp",
+    "scryfallId": "ae1ef31c-8ca5-444c-8f39-e1d1827318f5",
+    "focus": 20
+  },
+  {
+    "id": "replenish",
+    "name": "Replenish",
+    "artist": "Jim Nelson",
+    "set": "uds",
+    "scryfallId": "7fd2fe13-bbc0-42b7-bc42-3b51910ce118",
+    "focus": 40
+  },
+  {
+    "id": "rotlung-reanimator",
+    "name": "Rotlung Reanimator",
+    "artist": "Thomas M. Baxa",
+    "set": "ons",
+    "scryfallId": "87b29d1e-9c06-4ad1-8178-b3eaa212f6f1",
+    "focus": 50
+  },
+  {
+    "id": "shadowmage-infiltrator",
+    "name": "Shadowmage Infiltrator",
+    "artist": "Rick Farrell",
+    "set": "ody",
+    "scryfallId": "932ce702-565f-4d8c-b9fc-2d7c939ef7d7",
+    "focus": 25
+  },
+  {
+    "id": "sneak-attack",
+    "name": "Sneak Attack",
+    "artist": "Jerry Tiritilli",
+    "set": "usg",
+    "scryfallId": "d07dc95d-82a8-4a58-8ea2-d4513bd7316d",
+    "focus": 50
+  },
+  {
+    "id": "standstill",
+    "name": "Standstill",
+    "artist": "Heather Hudson",
+    "set": "ody",
+    "scryfallId": "3ede3f6f-e642-4fe4-aa37-0f01cdf4d149",
+    "focus": 8
+  },
+  {
+    "id": "stasis",
+    "name": "Stasis",
+    "artist": "Fay Jones",
+    "set": "lea",
+    "scryfallId": "b6cef408-5b4b-49f6-9531-be544815b93f",
+    "focus": 45
+  },
+  {
+    "id": "stone-rain",
+    "name": "Stone Rain",
+    "artist": "Daniel Gelon",
+    "set": "lea",
+    "scryfallId": "57ff74cb-a2ed-4123-ac42-f72f9820049e",
+    "focus": 25
+  },
+  {
+    "id": "tempting-wurm",
+    "name": "Tempting Wurm",
+    "artist": "Bob Petillo",
+    "set": "ons",
+    "scryfallId": "857c2b6c-cfdf-4c88-a334-2937cb7db603",
+    "focus": 45
+  },
+  {
+    "id": "terravore",
+    "name": "Terravore",
+    "artist": "Jim Nelson",
+    "set": "ody",
+    "scryfallId": "c39c412b-2f21-483a-b744-5d55bc007c0d",
+    "focus": 33
+  },
+  {
+    "id": "tireless-tribe",
+    "name": "Tireless Tribe",
+    "artist": "Carl Critchlow",
+    "set": "ody",
+    "scryfallId": "1d23e47a-21d5-4d7e-8aa0-3b3064da5967",
+    "focus": 40
+  },
+  {
+    "id": "undead-warchief",
+    "name": "Undead Warchief",
+    "artist": "Greg Hildebrandt",
+    "set": "scg",
+    "scryfallId": "e6b3bcfe-be82-458b-ba59-ecb84436d747",
+    "focus": 14
+  },
+  {
+    "id": "vindicate",
+    "name": "Vindicate",
+    "artist": "Brian Snõddy",
+    "set": "apc",
+    "scryfallId": "2a1bfefd-dae8-49e9-9d56-cc852e3dc93b",
+    "focus": 30
+  },
+  {
+    "id": "volraths-shapeshifter",
+    "name": "Volrath's Shapeshifter",
+    "artist": "Ron Spencer",
+    "set": "sth",
+    "scryfallId": "ec89ee13-34ef-41c8-8fe4-0a6b21df2032",
+    "focus": 14
+  },
+  {
+    "id": "wild-mongrel",
+    "name": "Wild Mongrel",
+    "artist": "Anthony S. Waters",
+    "set": "ody",
+    "scryfallId": "5bb8dd5c-a79a-4afc-80b2-64645bb17a34",
+    "focus": 27
+  },
+  {
+    "id": "wrath-of-god",
+    "name": "Wrath of God",
+    "artist": "Quinton Hoover",
+    "set": "lea",
+    "scryfallId": "a2788d69-6a3a-42f0-8736-cc6b57755ecd",
+    "focus": 40
+  },
+  {
+    "id": "zombie-infestation",
+    "name": "Zombie Infestation",
+    "artist": "Thomas M. Baxa",
+    "set": "ody",
+    "scryfallId": "ccd5f98a-7ab5-44b3-850c-b50963dace66",
+    "focus": 25
+  }
+]

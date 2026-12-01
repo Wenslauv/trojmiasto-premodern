@@ -11,9 +11,19 @@ export const recordSchema = z.strictObject({
   draws: z.number(),
 });
 
+// Signature card of a deck; its art is the background of the deck name.
+export const deckCardSchema = z.strictObject({
+  id: nonEmptyString,
+  name: nonEmptyString,
+  artist: nonEmptyString,
+  // Vertical part of the art to show, percent; the stylesheet has a default.
+  focus: z.number().min(0).max(100).optional(),
+});
+
 export const deckRefSchema = z.strictObject({
   name: nonEmptyString,
   colors: nonEmptyString,
+  card: deckCardSchema.optional(),
 });
 
 // Only standings are tracked: place, player, deck, points and the match record.

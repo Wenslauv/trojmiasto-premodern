@@ -3,6 +3,7 @@ import path from 'node:path';
 import { validateEventsArray } from '../src/lib/schema.ts';
 import { loadEvents } from './lib/event-store.mjs';
 import { assertKnownPlayerIds, loadPlayers } from './lib/players.mjs';
+import { cardId, cardImagePaths, loadCards } from './lib/cards.mjs';
 import { DECK_ICONS_DIR, loadDecks } from './lib/decks.mjs';
 import { buildEventsIndex, buildPlayerDetail, buildPlayersList } from '../src/lib/stats.ts';
 
@@ -45,8 +46,25 @@ async function main() {
     return detail;
   });
 
+  const decks = await loadDecks(root);
+
+  // Signature cards are listed in the deck registry; each must be downloaded with its images.
+  const cards = new Map((await loadCards(root)).map((card) => [card.id, card]));
+  for (const deck of decks) {
+    if (!deck.card) continue;
+    const id = cardId(deck.card);
+    try {
+      if (!cards.has(id)) throw new Error('not in the registry');
+      const files = cardImagePaths(root, id);
+      await access(files.original);
+      await access(files.sepia);
+    } catch {
+      throw new Error(`Card "${deck.card}" of deck "${deck.name}" is not downloaded. Run npm run fetch-cards.`);
+    }
+  }
+
   // Deck icons are listed in the registry; each listed file must exist.
-  for (const deck of await loadDecks(root)) {
+  for (const deck of decks) {
     if (!deck.icon) continue;
     try {
       await access(path.resolve(root, DECK_ICONS_DIR, deck.icon));

@@ -1,8 +1,10 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { cardId } from './cards.mjs';
 import { normalizeText, uniqueSlug } from './players.mjs';
 
-// data/decks.json is the registry of decks: [{ id, name, colors, aliases? }].
+// data/decks.json is the registry of decks: [{ id, name, colors, card?, aliases? }].
+// card is the name of the deck's signature card; its art is the background of the deck name on the site.
 // Event files reference a deck by name (any letter case, or an alias);
 // the displayed name and the colors always come from the registry.
 export const DECKS_PATH = 'data/decks.json';
@@ -36,6 +38,9 @@ export function validateDecks(decks) {
     if (typeof deck.colors !== 'string' || deck.colors.trim() === '') throw new Error(`Deck "${deck.id}" must have colors.`);
     if (deck.aliases !== undefined && !(Array.isArray(deck.aliases) && deck.aliases.every((a) => typeof a === 'string'))) {
       throw new Error(`Deck "${deck.id}": aliases must be an array of strings.`);
+    }
+    if (deck.card !== undefined && !(typeof deck.card === 'string' && deck.card.trim() !== '')) {
+      throw new Error(`Deck "${deck.id}": card must be a card name, e.g. "Oath of Druids".`);
     }
     if (deck.icon !== undefined && !(typeof deck.icon === 'string' && ICON_PATTERN.test(deck.icon))) {
       throw new Error(`Deck "${deck.id}": icon must be a file name in ${DECK_ICONS_DIR}, e.g. "${deck.id}.png".`);
@@ -71,9 +76,10 @@ export function newDeck(name, colors, decks) {
   return { id: uniqueSlug(name, decks.map((deck) => deck.id)), name: name.trim(), colors: colors.trim() };
 }
 
-// Replaces every standing deck with the registry's name and colors; unknown decks are an error.
-export function applyDeckRegistry(events, decks) {
+// Replaces every standing deck with the registry's name, colors and signature card; unknown decks are an error.
+export function applyDeckRegistry(events, decks, cards = []) {
   const knownDecks = buildKnownDecks(decks);
+  const cardsById = new Map(cards.map((card) => [card.id, card]));
   for (const event of events) {
     for (const [index, standing] of (event.standings ?? []).entries()) {
       const deck = resolveDeck(standing.deck?.name, knownDecks);
@@ -83,6 +89,8 @@ export function applyDeckRegistry(events, decks) {
         );
       }
       standing.deck = { name: deck.name, colors: deck.colors };
+      const card = deck.card && cardsById.get(cardId(deck.card));
+      if (card) standing.deck.card = { id: card.id, name: card.name, artist: card.artist, focus: card.focus };
     }
   }
   return events;

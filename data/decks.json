@@ -2,22 +2,26 @@
   {
     "id": "4c-control",
     "name": "4c Control",
-    "colors": "Uwrg"
+    "colors": "Uwrg",
+    "card": "Fact or Fiction"
   },
   {
     "id": "5c-cataclysm",
     "name": "5c Cataclysm",
-    "colors": "WUBRG"
+    "colors": "WUBRG",
+    "card": "Cataclysm"
   },
   {
     "id": "5c-terravore",
     "name": "5c Terravore",
-    "colors": "WUBRG"
+    "colors": "WUBRG",
+    "card": "Terravore"
   },
   {
     "id": "ashen-ichorid",
     "name": "Ashen Ichorid",
     "colors": "uB",
+    "card": "Ichorid",
     "aliases": [
       "uB Ichorid"
     ]
@@ -26,6 +30,7 @@
     "id": "beef-breakfast",
     "name": "Beef Breakfast",
     "colors": "GWru",
+    "card": "Volrath's Shapeshifter",
     "aliases": [
       "Survival FEB"
     ]
@@ -33,12 +38,14 @@
   {
     "id": "bg-oath",
     "name": "BG Oath",
-    "colors": "BG"
+    "colors": "BG",
+    "card": "Oath of Druids"
   },
   {
     "id": "bg-rock",
     "name": "BG Rock",
     "colors": "BG",
+    "card": "Pernicious Deed",
     "aliases": [
       "Rock",
       "The Rock"
@@ -48,6 +55,7 @@
     "id": "bw-control",
     "name": "BW Control",
     "colors": "WB",
+    "card": "Vindicate",
     "aliases": [
       "WB Control"
     ]
@@ -55,12 +63,14 @@
   {
     "id": "contamination",
     "name": "Contamination",
-    "colors": "B"
+    "colors": "B",
+    "card": "Contamination"
   },
   {
     "id": "cradle-control",
     "name": "Cradle Control",
     "colors": "Gr",
+    "card": "Gaea's Cradle",
     "aliases": [
       "Survival Elves"
     ]
@@ -68,17 +78,20 @@
   {
     "id": "darigaaz-midrange",
     "name": "Darigaaz Midrange",
-    "colors": "BRG"
+    "colors": "BRG",
+    "card": "Darigaaz, the Igniter"
   },
   {
     "id": "death-taxes",
     "name": "Death & Taxes",
-    "colors": "W"
+    "colors": "W",
+    "card": "Mother of Runes"
   },
   {
     "id": "devourer",
     "name": "Devourer",
     "colors": "UR",
+    "card": "Phyrexian Devourer",
     "aliases": [
       "UR Devourer"
     ]
@@ -86,47 +99,56 @@
   {
     "id": "draco-blast",
     "name": "Draco Blast",
-    "colors": "UR"
+    "colors": "UR",
+    "card": "Draco"
   },
   {
     "id": "enchantress",
     "name": "Enchantress",
-    "colors": "GW"
+    "colors": "GW",
+    "card": "Argothian Enchantress"
   },
   {
     "id": "finkula",
     "name": "Finkula",
-    "colors": "UWB"
+    "colors": "UWB",
+    "card": "Shadowmage Infiltrator"
   },
   {
     "id": "gro-a-tog",
     "name": "Gro-a-tog",
-    "colors": "WUBG"
+    "colors": "WUBG",
+    "card": "Quirion Dryad"
   },
   {
     "id": "gw-madness",
     "name": "GW Madness",
-    "colors": "GW"
+    "colors": "GW",
+    "card": "Wild Mongrel"
   },
   {
     "id": "gw-threshold",
     "name": "GW Threshold",
-    "colors": "GW"
+    "colors": "GW",
+    "card": "Mystic Enforcer"
   },
   {
     "id": "hfeb",
     "name": "hFEB",
-    "colors": "BGuw"
+    "colors": "BGuw",
+    "card": "Hermit Druid"
   },
   {
     "id": "humans",
     "name": "Humans",
-    "colors": "Wu"
+    "colors": "Wu",
+    "card": "Meddling Mage"
   },
   {
     "id": "landstill",
     "name": "Landstill",
     "colors": "UW",
+    "card": "Standstill",
     "aliases": [
       "UW Standstill"
     ]
@@ -134,17 +156,20 @@
   {
     "id": "moneyball",
     "name": "Moneyball",
-    "colors": "B"
+    "colors": "B",
+    "card": "Knight of Stromgald"
   },
   {
     "id": "mono-black-aggro",
     "name": "Mono Black Aggro",
-    "colors": "B"
+    "colors": "B",
+    "card": "Carnophage"
   },
   {
     "id": "mono-black-clerics",
     "name": "Mono Black Clerics",
     "colors": "B",
+    "card": "Rotlung Reanimator",
     "aliases": [
       "Mono B Clerics",
       "MonoB Clerics"
@@ -153,62 +178,74 @@
   {
     "id": "mono-black-control",
     "name": "Mono Black Control",
-    "colors": "B"
+    "colors": "B",
+    "card": "Cabal Coffers"
   },
   {
     "id": "monoblack",
     "name": "Monoblack",
-    "colors": "B"
+    "colors": "B",
+    "card": "Dark Ritual"
   },
   {
     "id": "monoblack-ponza",
     "name": "MonoBlack Ponza",
-    "colors": "B"
+    "colors": "B",
+    "card": "Rain of Tears"
   },
   {
     "id": "monored-ponza",
     "name": "MonoRed Ponza",
-    "colors": "R"
+    "colors": "R",
+    "card": "Stone Rain"
   },
   {
     "id": "mud-red",
     "name": "MUD Red",
-    "colors": "r"
+    "colors": "r",
+    "card": "Metalworker"
   },
   {
     "id": "oath-control",
     "name": "Oath Control",
-    "colors": "UWG"
+    "colors": "UWG",
+    "card": "Oath of Druids"
   },
   {
     "id": "oath-ponza",
     "name": "Oath Ponza",
-    "colors": "GW"
+    "colors": "GW",
+    "card": "Oath of Druids"
   },
   {
     "id": "oath-stasis",
     "name": "Oath Stasis",
-    "colors": "UG"
+    "colors": "UG",
+    "card": "Stasis"
   },
   {
     "id": "pattern-rector",
     "name": "Pattern Rector",
-    "colors": "WUB"
+    "colors": "WUB",
+    "card": "Academy Rector"
   },
   {
     "id": "pit-rack",
     "name": "Pit Rack",
-    "colors": "B"
+    "colors": "B",
+    "card": "Bottomless Pit"
   },
   {
     "id": "pox",
     "name": "Pox",
-    "colors": "Br"
+    "colors": "Br",
+    "card": "Pox"
   },
   {
     "id": "psychatog",
     "name": "Psychatog",
     "colors": "UB",
+    "card": "Psychatog",
     "aliases": [
       "UB Psychatog"
     ]
@@ -216,82 +253,98 @@
   {
     "id": "quiet-tribe",
     "name": "Quiet Tribe",
-    "colors": "GWUR"
+    "colors": "GWUR",
+    "card": "Tireless Tribe"
   },
   {
     "id": "rb-goblins",
     "name": "RB Goblins",
-    "colors": "RB"
+    "colors": "RB",
+    "card": "Goblin Lackey"
   },
   {
     "id": "reanimator",
     "name": "Reanimator",
-    "colors": "UBR"
+    "colors": "UBR",
+    "card": "Reanimate"
   },
   {
     "id": "replenish",
     "name": "Replenish",
-    "colors": "UW"
+    "colors": "UW",
+    "card": "Replenish"
   },
   {
     "id": "rg-aggro",
     "name": "RG Aggro",
-    "colors": "RG"
+    "colors": "RG",
+    "card": "Wild Mongrel"
   },
   {
     "id": "rg-burn",
     "name": "RG Burn",
-    "colors": "RG"
+    "colors": "RG",
+    "card": "Fireblast"
   },
   {
     "id": "rg-terraoath",
     "name": "RG TerraOath",
-    "colors": "RG"
+    "colors": "RG",
+    "card": "Terravore"
   },
   {
     "id": "rw-goblins",
     "name": "RW Goblins",
-    "colors": "RW"
+    "colors": "RW",
+    "card": "Goblin Piledriver"
   },
   {
     "id": "sligh",
     "name": "Sligh",
-    "colors": "R"
+    "colors": "R",
+    "card": "Jackal Pup"
   },
   {
     "id": "sneak-and-show",
     "name": "Sneak and Show",
-    "colors": "UR"
+    "colors": "UR",
+    "card": "Sneak Attack"
   },
   {
     "id": "stasis",
     "name": "Stasis",
-    "colors": "U"
+    "colors": "U",
+    "card": "Stasis"
   },
   {
     "id": "stiflenought",
     "name": "Stiflenought",
-    "colors": "U"
+    "colors": "U",
+    "card": "Phyrexian Dreadnought"
   },
   {
     "id": "survival-infestation",
     "name": "Survival Infestation",
-    "colors": "BG"
+    "colors": "BG",
+    "card": "Zombie Infestation"
   },
   {
     "id": "terrageddon",
     "name": "TerraGeddon",
-    "colors": "GW"
+    "colors": "GW",
+    "card": "Armageddon"
   },
   {
     "id": "terraoath",
     "name": "TerraOath",
-    "colors": "GWr"
+    "colors": "GWr",
+    "card": "Terravore"
   },
   {
     "id": "terraoath-speculation",
     "name": "TerraOath Speculation",
-    "colors": "GWru"
+    "colors": "GWru",
+    "card": "Quiet Speculation"
   },
   {
     "id": "unknown-deck",
@@ -301,31 +354,37 @@
   {
     "id": "urw-tempo",
     "name": "URw Tempo",
-    "colors": "URw"
+    "colors": "URw",
+    "card": "Fire // Ice"
   },
   {
     "id": "uw-control",
     "name": "UW Control",
-    "colors": "UW"
+    "colors": "UW",
+    "card": "Wrath of God"
   },
   {
     "id": "uw-humans",
     "name": "UW Humans",
-    "colors": "UW"
+    "colors": "UW",
+    "card": "Meddling Mage"
   },
   {
     "id": "uwr-solution",
     "name": "UWR Solution",
-    "colors": "UWR"
+    "colors": "UWR",
+    "card": "Meddling Mage"
   },
   {
     "id": "wurm-rack",
     "name": "Wurm Rack",
-    "colors": "BG"
+    "colors": "BG",
+    "card": "Tempting Wurm"
   },
   {
     "id": "zombies",
     "name": "Zombies",
-    "colors": "B"
+    "colors": "B",
+    "card": "Undead Warchief"
   }
 ]
