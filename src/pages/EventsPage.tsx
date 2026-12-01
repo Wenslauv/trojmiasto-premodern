@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { formatDate, getEventsIndex } from '../lib/data';
+import EventName from '../components/EventName';
 import ManaPips from '../components/ManaPips';
 import { rowClick } from '../lib/rowClick';
 import { ErrorMessage, Loading } from '../components/Status';
@@ -34,9 +35,7 @@ function EventsPage() {
               return (
                 <tr key={event.id} className="clickable-row" onClick={rowClick(() => navigate(`/event/${event.id}`))}>
                   <td>
-                    <Link className="link-btn" to={`/event/${event.id}`}>
-                      {event.name}
-                    </Link>
+                    <EventName event={event} />
                   </td>
                   <td>{formatDate(event.date)}</td>
                   <td>{event.playersCount}</td>

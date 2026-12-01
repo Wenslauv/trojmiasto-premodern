@@ -3,6 +3,7 @@
     "id": "2026-09-21-sidequest-weekly",
     "name": "SideQuest weekly",
     "date": "2026-09-21",
+    "place": "SideQuest",
     "playersCount": 8,
     "winner": {
       "playerId": "wiaczaslau-kukhtsiuk",
@@ -17,6 +18,7 @@
     "id": "2026-09-14-sidequest-weekly",
     "name": "SideQuest weekly",
     "date": "2026-09-14",
+    "place": "SideQuest",
     "playersCount": 8,
     "winner": {
       "playerId": "piotr-orlowski",
@@ -31,6 +33,7 @@
     "id": "2026-08-30-sidequest-weekly",
     "name": "SideQuest weekly",
     "date": "2026-08-30",
+    "place": "SideQuest",
     "playersCount": 10,
     "winner": {
       "playerId": "marcin-kowalski",
@@ -45,6 +48,7 @@
     "id": "2026-08-24-sidequest-weekly",
     "name": "SideQuest weekly",
     "date": "2026-08-24",
+    "place": "SideQuest",
     "playersCount": 11,
     "winner": {
       "playerId": "andrzej-pracki",
@@ -59,6 +63,7 @@
     "id": "2026-08-17-sidequest-weekly",
     "name": "SideQuest weekly",
     "date": "2026-08-17",
+    "place": "SideQuest",
     "playersCount": 8,
     "winner": {
       "playerId": "jakub-rabalsky",
@@ -73,6 +78,7 @@
     "id": "2026-08-14-futurex-monthly",
     "name": "Futurex monthly",
     "date": "2026-08-14",
+    "place": "Futurex",
     "playersCount": 14,
     "winner": {
       "playerId": "wiktor-witkowski",
@@ -87,6 +93,7 @@
     "id": "2026-08-10-sidequest-weekly",
     "name": "SideQuest weekly",
     "date": "2026-08-10",
+    "place": "SideQuest",
     "playersCount": 5,
     "winner": {
       "playerId": "marcin-kowalski",
@@ -101,6 +108,7 @@
     "id": "2026-08-03-sidequest-weekly",
     "name": "SideQuest weekly",
     "date": "2026-08-03",
+    "place": "SideQuest",
     "playersCount": 5,
     "winner": {
       "playerId": "wiaczaslau-kukhtsiuk",
@@ -115,6 +123,7 @@
     "id": "2026-07-20-sidequest-weekly",
     "name": "SideQuest weekly",
     "date": "2026-07-20",
+    "place": "SideQuest",
     "playersCount": 4,
     "winner": {
       "playerId": "jakub-rabalsky",
@@ -129,6 +138,7 @@
     "id": "2026-07-18-futurex-monthly",
     "name": "Futurex monthly",
     "date": "2026-07-18",
+    "place": "Futurex",
     "playersCount": 6,
     "winner": {
       "playerId": "wiaczaslau-kukhtsiuk",
@@ -143,6 +153,7 @@
     "id": "2026-07-06-sidequest-weekly",
     "name": "SideQuest weekly",
     "date": "2026-07-06",
+    "place": "SideQuest",
     "playersCount": 5,
     "winner": {
       "playerId": "maciej-lbik",

@@ -12,6 +12,7 @@ export type EventsIndexItem = {
   id: string;
   name: string;
   date: string;
+  place?: EventItem['place'];
   playersCount: number;
   winner: {
     playerId: string;

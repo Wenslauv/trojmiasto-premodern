@@ -241,6 +241,7 @@ export function buildEventsIndex(events: EventItem[]): EventsIndexItem[] {
       id: event.id,
       name: event.name,
       date: event.date,
+      place: event.place,
       playersCount: event.standings.length,
       winner: { playerId: winner.playerId, playerName: winner.playerName, deck: winner.deck },
     };
