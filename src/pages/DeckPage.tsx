@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
-import { formatDate, formatRecord, getDeckById } from '../lib/data';
+import { formatDate, formatPercent, formatRecord, getDeckById } from '../lib/data';
+import { useTitle } from '../lib/useTitle';
 import { trophyRow } from '../lib/trophyRow';
 import EventName from '../components/EventName';
 import FactCard from '../components/FactCard';
@@ -22,10 +23,12 @@ function DeckPage() {
   const { id } = useParams();
   const state = useData(() => (id ? getDeckById(id) : Promise.resolve(undefined)), [id]);
 
+  useTitle(state.status === 'ready' ? state.data?.name : undefined);
+
   if (state.status === 'loading') return <Loading />;
   if (state.status === 'error') return <ErrorMessage message={state.error} />;
   const deck = state.data;
-  if (!deck) return <ErrorMessage message="Deck not found" />;
+  if (!deck) return <ErrorMessage message="Deck not found" back={{ to: '/decks', label: 'All decks' }} />;
 
   const { pilots, results } = deck;
 
@@ -39,10 +42,10 @@ function DeckPage() {
           </>
         }
       >
-        <FactCard label="Played" note={`${deck.playedPercent.toFixed(1)}% of all decks`}>
+        <FactCard label="Played" note={`${formatPercent(deck.playedPercent)} of all decks`}>
           {deck.played}
         </FactCard>
-        <FactCard label="Matches" note={`${deck.matchWinPercent.toFixed(2)}% winrate`}>
+        <FactCard label="Matches" note={`${formatPercent(deck.matchWinPercent)} winrate`}>
           {formatRecord(deck.match)}
         </FactCard>
         {pilots.length > 1 ? (

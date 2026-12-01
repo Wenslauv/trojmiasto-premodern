@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom';
-import { formatDate, formatRecord, getPlayerById } from '../lib/data';
+import { formatDate, formatPercent, formatRecord, getPlayerById } from '../lib/data';
+import { useTitle } from '../lib/useTitle';
 import { trophyRow } from '../lib/trophyRow';
 import DeckLink from '../components/DeckLink';
 import EventName from '../components/EventName';
@@ -15,10 +16,12 @@ function PlayerPage() {
   const { id } = useParams();
   const state = useData(() => (id ? getPlayerById(id) : Promise.resolve(undefined)), [id]);
 
+  useTitle(state.status === 'ready' ? state.data?.name : undefined);
+
   if (state.status === 'loading') return <Loading />;
   if (state.status === 'error') return <ErrorMessage message={state.error} />;
   const player = state.data;
-  if (!player) return <ErrorMessage message="Player not found" />;
+  if (!player) return <ErrorMessage message="Player not found" back={{ to: '/players', label: 'All players' }} />;
 
   const { favoriteDeck, deckStats, events } = player;
 
@@ -26,7 +29,7 @@ function PlayerPage() {
     <section>
       <PageHead card={player.card} title={player.name}>
         <FactCard label="Events">{events.length}</FactCard>
-        <FactCard label="Matches" note={`${player.matchWinPercent.toFixed(2)}% winrate`}>
+        <FactCard label="Matches" note={`${formatPercent(player.matchWinPercent)} winrate`}>
           {formatRecord(player.match)}
         </FactCard>
         {player.golds + player.silvers > 0 && (

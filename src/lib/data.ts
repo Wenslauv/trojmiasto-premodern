@@ -2,7 +2,7 @@ import type { DeckDetail, DeckListItem, EventItem, EventsIndexItem, PlayerDetail
 
 // The site only loads files prepared by scripts/generate-data.mjs; nothing is computed here.
 
-export { formatDate, formatRecord } from './format';
+export { formatDate, formatPercent, formatRecord } from './format';
 export { matchWinPercent } from './stats';
 
 const cache = new Map<string, unknown>();

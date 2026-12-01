@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { formatRecord, getPlayersList } from '../lib/data';
+import { formatPercent, formatRecord, getPlayersList } from '../lib/data';
 import { bestWinrate, matchesCount, mostTrophies, trophyScore } from '../lib/leaders';
 import DeckLink from '../components/DeckLink';
 import FactCard from '../components/FactCard';
@@ -9,6 +9,7 @@ import SortableHeader from '../components/SortableHeader';
 import { rowClick } from '../lib/rowClick';
 import { colorSortKey, sortRows, type SortDirection, type SortValue } from '../lib/sort';
 import { useTableSort } from '../lib/useTableSort';
+import { useTitle } from '../lib/useTitle';
 import { ErrorMessage, Loading } from '../components/Status';
 import Trophies from '../components/Trophies';
 import WinrateBadge from '../components/WinrateBadge';
@@ -99,7 +100,7 @@ function Leaders({ players }: { players: PlayerListItem[] }) {
         </FactCard>
       )}
       {winrate && (
-        <FactCard label="Best winrate" note={`${winrate.matchWinPercent.toFixed(2)}% (${formatRecord(winrate.match)})`}>
+        <FactCard label="Best winrate" note={`${formatPercent(winrate.matchWinPercent)} (${formatRecord(winrate.match)})`}>
           <PlayerLink player={winrate} />
         </FactCard>
       )}
@@ -108,6 +109,7 @@ function Leaders({ players }: { players: PlayerListItem[] }) {
 }
 
 function PlayersPage() {
+  useTitle('Players');
   const state = useData(getPlayersList, []);
   const navigate = useNavigate();
   const { sort, toggle } = useTableSort<Column>(FIRST_DIRECTION, DEFAULT_SORT);

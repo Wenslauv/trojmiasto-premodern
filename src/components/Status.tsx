@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 export function Loading() {
   return (
     <p className="status" role="status">
@@ -6,10 +8,15 @@ export function Loading() {
   );
 }
 
-export function ErrorMessage({ message }: { message: string }) {
+type Back = { to: string; label: string };
+
+export function ErrorMessage({ message, back = { to: '/', label: 'Home page' } }: { message: string; back?: Back }) {
   return (
-    <p className="status status-error" role="alert">
-      {message}
-    </p>
+    <section className="empty-state" role="alert">
+      <h2>{message}</h2>
+      <Link className="link-btn" to={back.to}>
+        {back.label} →
+      </Link>
+    </section>
   );
 }

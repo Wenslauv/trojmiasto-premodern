@@ -17,3 +17,7 @@ export function formatDate(isoDate: string): string {
   if (Number.isNaN(parsed.getTime())) return isoDate;
   return dateFormatter.format(parsed);
 }
+
+export function formatPercent(value: number): string {
+  return `${value.toFixed(1)}%`;
+}

@@ -3,11 +3,13 @@ import { formatDate, getEventsIndex } from '../lib/data';
 import DeckLink from '../components/DeckLink';
 import EventName from '../components/EventName';
 import ManaPips from '../components/ManaPips';
+import { useTitle } from '../lib/useTitle';
 import { rowClick } from '../lib/rowClick';
 import { ErrorMessage, Loading } from '../components/Status';
 import { useData } from '../lib/useData';
 
 function EventsPage() {
+  useTitle('Events');
   const state = useData(getEventsIndex, []);
   const navigate = useNavigate();
 

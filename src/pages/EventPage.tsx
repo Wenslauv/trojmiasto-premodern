@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { formatDate, formatRecord, getEventById } from '../lib/data';
+import { useTitle } from '../lib/useTitle';
 import DeckLink from '../components/DeckLink';
 import ManaPips from '../components/ManaPips';
 import { ErrorMessage, Loading } from '../components/Status';
@@ -9,10 +10,12 @@ function EventPage() {
   const { id } = useParams();
   const state = useData(() => (id ? getEventById(id) : Promise.resolve(undefined)), [id]);
 
+  useTitle(state.status === 'ready' ? state.data && `${state.data.name}, ${formatDate(state.data.date)}` : undefined);
+
   if (state.status === 'loading') return <Loading />;
   if (state.status === 'error') return <ErrorMessage message={state.error} />;
   const eventData = state.data;
-  if (!eventData) return <ErrorMessage message="Event not found" />;
+  if (!eventData) return <ErrorMessage message="Event not found" back={{ to: '/events', label: 'All events' }} />;
 
   return (
     <section>

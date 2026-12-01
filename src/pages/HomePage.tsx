@@ -1,9 +1,8 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { useTitle } from '../lib/useTitle';
 
 const resource = (file: string) => `${import.meta.env.BASE_URL}resources/${file}`;
-
-const MANA_COLORS = ['w', 'u', 'b', 'r', 'g'] as const;
 
 function Icon({ children }: { children: ReactNode }) {
   return (
@@ -77,14 +76,10 @@ const VENUES = [
 ];
 
 function HomePage() {
+  useTitle();
+
   return (
     <div className="home">
-      <div className="mana-stripe" aria-hidden="true">
-        {MANA_COLORS.map((color) => (
-          <span key={color} style={{ background: `var(--mana-${color})` }} />
-        ))}
-      </div>
-
       <section className="home-hero">
         <div className="home-emblem">
           <span className="home-ring home-ring-1" aria-hidden="true" />
@@ -159,17 +154,6 @@ function HomePage() {
           ))}
         </div>
       </div>
-
-      <footer className="home-footer">
-        <div className="home-footer-inner">
-          <span>
-            Unofficial fan site · Magic: The Gathering, mana symbols and all related properties are © Wizards of the Coast LLC.
-          </span>
-          <a href="https://github.com/Wenslauv/trojmiasto-premodern" target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>
-        </div>
-      </footer>
     </div>
   );
 }

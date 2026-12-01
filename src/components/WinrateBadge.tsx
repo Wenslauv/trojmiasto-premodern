@@ -1,3 +1,5 @@
+import { formatPercent } from '../lib/format';
+
 function tone(value: number): string {
   if (value > 55) return 'winrates-good';
   if (value < 45) return 'winrates-bad';
@@ -5,7 +7,7 @@ function tone(value: number): string {
 }
 
 function WinrateBadge({ value }: { value: number }) {
-  return <span className={`winrate-badge ${tone(value)}`}>{value.toFixed(2)}%</span>;
+  return <span className={`winrate-badge ${tone(value)}`}>{formatPercent(value)}</span>;
 }
 
 export default WinrateBadge;

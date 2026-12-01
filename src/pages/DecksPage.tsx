@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom';
 import { cardArt } from '../lib/cardArt';
 import { getDecksList } from '../lib/data';
+import { useTitle } from '../lib/useTitle';
 import { ErrorMessage, Loading } from '../components/Status';
 import Trophies from '../components/Trophies';
 import { useData } from '../lib/useData';
 
 function DecksPage() {
+  useTitle('Decks');
   const state = useData(getDecksList, []);
 
   if (state.status === 'loading') return <Loading />;

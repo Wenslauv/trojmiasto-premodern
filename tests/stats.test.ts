@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { formatDate, formatRecord } from '../src/lib/format.ts';
+import { formatDate, formatPercent, formatRecord } from '../src/lib/format.ts';
 import { bestWinrate, mostTrophies, trophyScore } from '../src/lib/leaders.ts';
 import { buildDeckDetail, buildDecksList, buildPlayerDetail, buildPlayersList, matchWinPercent } from '../src/lib/stats.ts';
 import type { EventItem, RecordStat, Standing } from '../src/types.ts';
@@ -247,6 +247,11 @@ describe('formatting', () => {
   test('formatRecord', () => {
     assert.equal(formatRecord(rec(3, 1, 1)), '3-1-1');
     assert.equal(formatRecord(undefined), '-');
+  });
+
+  test('formatPercent', () => {
+    assert.equal(formatPercent(57.76), '57.8%');
+    assert.equal(formatPercent(100), '100.0%');
   });
 
   test('formatDate', () => {

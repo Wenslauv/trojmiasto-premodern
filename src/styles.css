@@ -12,6 +12,9 @@
   --navy: #1b2d55;
   --row-hover: #faf8f3;
 
+  /* Keeps the content at most 1600px wide, in the middle of a wide screen. */
+  --page-pad: max(32px, (100% - 1600px) / 2);
+
   --mana-w: #f3e9c9;
   --mana-u: #3e7bb0;
   --mana-b: #2b2b2e;
@@ -58,7 +61,7 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 0 32px;
+  padding: 0 var(--page-pad);
   height: 72px;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
@@ -75,7 +78,7 @@ h3 {
 
 .topbar .brand-format {
   font-size: 16px;
-  color: var(--accent);
+  color: var(--accent-strong);
 }
 
 .topbar .brand-link {
@@ -106,15 +109,46 @@ h3 {
   font-weight: 500;
 }
 
+.mana-stripe {
+  display: flex;
+  height: 6px;
+}
+
+.mana-stripe span {
+  flex: 1;
+}
+
 .content {
-  padding: 32px 32px 48px;
+  padding: 32px var(--page-pad) 48px;
   min-width: 0;
   flex: 1 1 auto;
 }
 
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px var(--page-pad);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.footer a {
+  color: var(--accent-strong);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
 h2 {
   margin: 0 0 16px;
-  font-size: 32px;
+  font-size: 40px;
 }
 
 .facts {
@@ -152,7 +186,7 @@ td {
 
 thead th {
   background: var(--surface-muted);
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -172,7 +206,7 @@ thead th {
 }
 
 .sort-btn:hover {
-  color: var(--text-secondary);
+  color: var(--text);
 }
 
 .sort-btn:focus-visible {
@@ -209,7 +243,7 @@ tbody tr:last-child td {
 .link-btn {
   all: unset;
   cursor: pointer;
-  color: var(--accent);
+  color: var(--accent-strong);
   font-weight: 500;
 }
 
@@ -333,6 +367,10 @@ tbody tr.trophy-row:hover {
   overflow: hidden;
   color: inherit;
   text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
   border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--surface);
@@ -358,6 +396,12 @@ tbody tr.trophy-row:hover {
 
 .deck-tile:hover .deck-tile-art img {
   filter: none;
+}
+
+.deck-tile:hover {
+  border-color: var(--accent);
+  box-shadow: 0 10px 28px rgba(42, 27, 8, 0.08);
+  transform: translateY(-2px);
 }
 
 .deck-tile:focus-visible {
@@ -477,7 +521,6 @@ td .trophy-2 {
   align-items: center;
   flex-wrap: wrap;
   gap: 0 14px;
-  font-size: 40px;
 }
 
 .page-head-title .mana-pip {
@@ -563,10 +606,6 @@ td .trophy-2 {
   color: var(--text-secondary);
 }
 
-.status-error {
-  color: var(--bad-text);
-}
-
 .empty-state {
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -576,12 +615,25 @@ td .trophy-2 {
   max-width: 520px;
 }
 
+.empty-state h2 {
+  font-size: 28px;
+  color: var(--text);
+}
+
 @media (max-width: 720px) {
+  :root {
+    --page-pad: 20px;
+  }
+
+  h2 {
+    font-size: 32px;
+  }
+
   .topbar {
     flex-direction: column;
     align-items: flex-start;
     height: auto;
-    padding: 16px 20px;
+    padding: 16px var(--page-pad);
     gap: 12px;
   }
 
@@ -595,7 +647,7 @@ td .trophy-2 {
   }
 
   .content {
-    padding: 20px;
+    padding: 20px var(--page-pad);
   }
 
   .deck-tiles {
@@ -637,15 +689,6 @@ td .trophy-2 {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-}
-
-.mana-stripe {
-  display: flex;
-  height: 6px;
-}
-
-.mana-stripe span {
-  flex: 1;
 }
 
 .home-hero {
@@ -859,33 +902,6 @@ h2.home-title {
   font-size: 14px;
   font-weight: 600;
   color: var(--accent-strong);
-}
-
-.home-footer {
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-}
-
-.home-footer-inner {
-  width: var(--home-width);
-  margin: 0 auto;
-  padding: 20px 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 13px;
-  color: var(--text-secondary);
-}
-
-.home-footer a {
-  color: var(--accent-strong);
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.home-footer a:hover {
-  text-decoration: underline;
 }
 
 /* Interim small-screen fallback; the real mobile layout comes later. */
