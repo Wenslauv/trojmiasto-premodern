@@ -138,6 +138,7 @@ export function buildPlayerDetail(events: EventItem[], id: string): PlayerDetail
           eventId: event.id,
           eventName: event.name,
           date: event.date,
+          place: event.place,
           points: standing.points,
           rankDisplay: `${standing.rank}/${event.standings.length}`,
           deck: standing.deck,

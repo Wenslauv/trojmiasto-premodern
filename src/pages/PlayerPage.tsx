@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { formatDate, formatRecord, getPlayerById, matchWinPercent } from '../lib/data';
+import EventName from '../components/EventName';
 import ManaPips from '../components/ManaPips';
 import { ErrorMessage, Loading } from '../components/Status';
 import { useData } from '../lib/useData';
@@ -59,9 +60,7 @@ function PlayerPage() {
             {player.events.map((row) => (
               <tr key={`${row.eventId}-${row.date}`}>
                 <td>
-                  <Link className="link-btn" to={`/event/${row.eventId}`}>
-                    {row.eventName}
-                  </Link>
+                  <EventName event={{ id: row.eventId, name: row.eventName, place: row.place }} />
                 </td>
                 <td>{formatDate(row.date)}</td>
                 <td>{row.points}</td>

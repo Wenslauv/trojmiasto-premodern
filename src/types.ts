@@ -36,6 +36,7 @@ export type PlayerEventRow = {
   eventId: string;
   eventName: string;
   date: string;
+  place?: EventItem['place'];
   points: number;
   rankDisplay: string;
   deck: DeckRef;
