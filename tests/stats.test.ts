@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { formatDate, formatPercent, formatRecord } from '../src/lib/format.ts';
 import { bestWinrate, mostTrophies, trophyScore } from '../src/lib/leaders.ts';
-import { buildDeckDetail, buildDecksList, buildPlayerDetail, buildPlayersList, matchWinPercent } from '../src/lib/stats.ts';
+import { buildDeckDetail, buildDecksList, buildEventDetail, buildEventsIndex, buildPlayerDetail, buildPlayersList, matchWinPercent } from '../src/lib/stats.ts';
 import type { EventItem, RecordStat, Standing } from '../src/types.ts';
 
 const rec = (wins: number, losses: number, draws = 0): RecordStat => ({ wins, losses, draws });
@@ -154,6 +154,28 @@ describe('buildPlayersList', () => {
   test('has no favorite deck when only "Unknown Deck" was recorded', () => {
     const events = [event('e1', '2026-01-01', [withDeck(standing('jan-nowak', 'Jan Nowak', rec(2, 1)), 'Unknown Deck', '?')])];
     assert.equal(buildPlayersList(events)[0].favoriteDeck, null);
+  });
+});
+
+describe('buildEventDetail', () => {
+  const jan = standing('jan-nowak', 'Jan Nowak', rec(1, 0));
+  const ola = standing('ola-kot', 'Ola Kot', rec(0, 1));
+  const events = [
+    event('e1', '2026-01-01', [jan]),
+    event('e3', '2026-03-01', [jan]),
+    event('e2', '2026-02-01', [{ ...jan, rank: 2 }, { ...ola, rank: 1 }]),
+  ];
+  const index = buildEventsIndex(events);
+
+  test('adds the winner and the neighbours by date', () => {
+    const detail = buildEventDetail(index, events[2])!;
+    assert.equal(detail.winner.playerId, 'ola-kot');
+    assert.deepEqual([detail.previous?.id, detail.next?.id], ['e1', 'e3']);
+  });
+
+  test('the first and the last event have one neighbour', () => {
+    assert.equal(buildEventDetail(index, events[0])!.previous, null);
+    assert.equal(buildEventDetail(index, events[1])!.next, null);
   });
 });
 

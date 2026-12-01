@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { formatDate, formatPercent, formatRecord, getDeckById } from '../lib/data';
 import { useTitle } from '../lib/useTitle';
 import { trophyRow } from '../lib/trophyRow';
@@ -6,18 +6,11 @@ import EventName from '../components/EventName';
 import FactCard from '../components/FactCard';
 import ManaPips from '../components/ManaPips';
 import PageHead from '../components/PageHead';
+import PlayerLink from '../components/PlayerLink';
 import { ErrorMessage, Loading } from '../components/Status';
 import Trophies from '../components/Trophies';
 import WinrateBadge from '../components/WinrateBadge';
 import { useData } from '../lib/useData';
-
-function PlayerLink({ player }: { player: { playerId: string; playerName: string } }) {
-  return (
-    <Link className="link-btn" to={`/player/${player.playerId}`}>
-      {player.playerName}
-    </Link>
-  );
-}
 
 function DeckPage() {
   const { id } = useParams();
@@ -52,7 +45,7 @@ function DeckPage() {
           <FactCard label="Pilots">{pilots.length}</FactCard>
         ) : (
           <FactCard label="Pilot">
-            <PlayerLink player={pilots[0]} />
+            <PlayerLink id={pilots[0].playerId} name={pilots[0].playerName} />
           </FactCard>
         )}
         {deck.golds + deck.silvers > 0 && (
@@ -81,7 +74,7 @@ function DeckPage() {
                 {pilots.map((pilot) => (
                   <tr key={pilot.playerId}>
                     <td>
-                      <PlayerLink player={pilot} />
+                      <PlayerLink id={pilot.playerId} name={pilot.playerName} />
                     </td>
                     <td>{pilot.played}</td>
                     <td>{pilot.bestRank}</td>
@@ -118,7 +111,7 @@ function DeckPage() {
                 </td>
                 <td>{formatDate(row.date)}</td>
                 <td>
-                  <PlayerLink player={row} />
+                  <PlayerLink id={row.playerId} name={row.playerName} />
                 </td>
                 <td>{row.points}</td>
                 <td>{row.rankDisplay}</td>

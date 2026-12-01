@@ -5,7 +5,7 @@ import { loadEvents } from './lib/event-store.mjs';
 import { assertKnownPlayerIds, loadPlayers } from './lib/players.mjs';
 import { cardArtPath, cardId, loadCards } from './lib/cards.mjs';
 import { DECK_ICONS_DIR, loadDecks } from './lib/decks.mjs';
-import { buildDeckDetail, buildDecksList, buildEventsIndex, buildPlayerDetail, buildPlayersList } from '../src/lib/stats.ts';
+import { buildDeckDetail, buildDecksList, buildEventDetail, buildEventsIndex, buildPlayerDetail, buildPlayersList } from '../src/lib/stats.ts';
 
 // Builds everything the site shows into public/data, so the browser only loads ready files:
 //   events-index.json   list of events (Events page)
@@ -52,6 +52,11 @@ async function main() {
   }
 
   const eventsIndex = buildEventsIndex(events);
+  const eventDetails = events.map((event) => {
+    const detail = buildEventDetail(eventsIndex, event);
+    if (!detail) throw new Error(`Cannot build event page for ${event.id}.`);
+    return detail;
+  });
   const players = buildPlayersList(events);
   const playerDetails = players.map((player) => {
     const detail = buildPlayerDetail(events, player.id);
@@ -85,6 +90,9 @@ async function main() {
   for (const deck of [...decksList, ...deckDetails]) {
     deck.card = cardsByDeck.get(deck.name) ?? null;
   }
+  for (const event of eventDetails) {
+    event.card = cardsByDeck.get(event.winner.deck.name) ?? null;
+  }
   for (const player of playerDetails) {
     player.card = cardsByDeck.get(player.favoriteDeck?.name) ?? null;
   }
@@ -106,8 +114,8 @@ async function main() {
 
   await rm(outDir, { recursive: true, force: true });
   await writeJson('events-index.json', eventsIndex);
-  for (const event of events) {
-    await writeJson(`event/${event.id}.json`, event);
+  for (const detail of eventDetails) {
+    await writeJson(`event/${detail.id}.json`, detail);
   }
   await writeJson('players.json', players);
   for (const detail of playerDetails) {

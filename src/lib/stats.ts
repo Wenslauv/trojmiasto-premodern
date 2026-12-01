@@ -4,6 +4,7 @@ import type {
   DeckDetail,
   DeckListItem,
   DeckPilot,
+  EventDetail,
   EventItem,
   EventsIndexItem,
   FavoriteDeck,
@@ -215,6 +216,14 @@ export function buildEventsIndex(events: EventItem[]): EventsIndexItem[] {
       winner: { playerId: winner.playerId, playerName: winner.playerName, deck: winner.deck },
     };
   });
+}
+
+// index is the list of all events, newest first (see buildEventsIndex).
+export function buildEventDetail(index: EventsIndexItem[], event: EventItem): EventDetail | undefined {
+  const at = index.findIndex(({ id }) => id === event.id);
+  if (at < 0) return undefined;
+  const link = (item: EventsIndexItem | undefined) => (item ? { id: item.id, name: item.name, date: item.date } : null);
+  return { ...event, winner: index[at].winner, card: null, previous: link(index[at + 1]), next: link(index[at - 1]) };
 }
 
 type RegistryDeck = { id: string; name: string; colors: string };

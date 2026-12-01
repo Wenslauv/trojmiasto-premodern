@@ -26,6 +26,17 @@ export type EventsIndexItem = {
   };
 };
 
+export type EventLink = { id: string; name: string; date: string };
+
+export type EventDetail = EventItem & {
+  winner: EventsIndexItem['winner'];
+  // Signature card of the winner's deck; added by scripts/generate-data.mjs.
+  card: DeckCard | null;
+  // Neighbours by date.
+  previous: EventLink | null;
+  next: EventLink | null;
+};
+
 export type PlayerListItem = {
   id: string;
   name: string;

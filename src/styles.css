@@ -151,17 +151,6 @@ h2 {
   font-size: 40px;
 }
 
-.facts {
-  display: grid;
-  gap: 6px;
-  margin-bottom: 16px;
-  color: var(--text-secondary);
-}
-
-.facts p {
-  margin: 0;
-}
-
 .table-wrap {
   overflow: auto;
   border: 1px solid var(--border);
@@ -271,6 +260,12 @@ tbody tr:last-child td {
   width: 24px;
   height: 24px;
   margin-block: -4px;
+}
+
+.event-mark-image {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .mana-pips {
@@ -448,7 +443,7 @@ td .trophy-2 {
   grid-column: 2;
 }
 
-.players-leaders {
+.list-facts {
   margin-bottom: 20px;
 }
 
@@ -523,6 +518,11 @@ td .trophy-2 {
   gap: 0 14px;
 }
 
+.page-head-mark {
+  width: 40px;
+  height: 40px;
+}
+
 .page-head-title .mana-pip {
   width: 26px;
   height: 26px;
@@ -574,6 +574,37 @@ td .trophy-2 {
 .fact-card-note {
   font-size: 13px;
   color: var(--text-secondary);
+}
+
+.fact-card-deck {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fact-card-note .trophies,
+.fact-card-note .mana-unknown {
+  margin-block: -3px;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin: 32px 0 12px;
+}
+
+.section-head h3 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.section-head-links {
+  display: flex;
+  gap: 24px;
+  font-size: 14px;
 }
 
 .page-head ~ h3 {
