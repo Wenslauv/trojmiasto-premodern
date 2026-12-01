@@ -8,7 +8,7 @@ Detailed project operations and data workflow notes.
 - Players list page with trophies, match records and favorite decks.
 - Player detail page with the overall winrate, trophies, favorite deck, decks and results.
 - Event detail page with the standings.
-- Decks page with tiles, most played decks first.
+- Decks page with tiles, best winrate first.
 - Deck detail page with the overall winrate, pilots and results.
 - Event-first data model: one JSON file per event in `data/events/`.
 - All derived data is generated before `dev`/`build` and in CI; it is not committed.

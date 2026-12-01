@@ -12,7 +12,7 @@ import { buildDeckDetail, buildDecksList, buildEventDetail, buildEventsIndex, bu
 //   event/<id>.json     one event with its standings (Event page)
 //   players.json        list of players (Players page)
 //   player/<id>.json    one player with history and deck stats (Player page)
-//   decks.json          list of decks, most played first (Decks page)
+//   decks.json          list of decks, best winrate first (Decks page)
 //   deck/<id>.json      one deck with its pilots and results (Deck page)
 // With --check it only validates the data and runs the calculations, writing nothing.
 

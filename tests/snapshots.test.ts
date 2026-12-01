@@ -86,9 +86,9 @@ test('site: player details', () => {
 test('site: deck details', () => {
   const details: Record<string, unknown> = {};
 
-  for (const { id, played, golds } of readGenerated('decks.json') as DeckListItem[]) {
+  for (const { id, played, matchWinPercent } of readGenerated('decks.json') as DeckListItem[]) {
     const deck: DeckDetail = readGenerated(`deck/${id}.json`);
-    assert.deepEqual([deck.played, deck.golds], [played, golds]);
+    assert.deepEqual([deck.played, deck.matchWinPercent], [played, matchWinPercent]);
     details[id] = {
       name: `${deck.name} (${deck.colors})`,
       played: `${deck.played} (${deck.playedPercent}%)`,

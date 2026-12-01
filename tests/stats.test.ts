@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { formatDate, formatPercent, formatRecord } from '../src/lib/format.ts';
-import { bestWinrate, mostTrophies, trophyScore } from '../src/lib/leaders.ts';
+import { bestWinrate, mostPlayed, mostTrophies, trophyScore } from '../src/lib/leaders.ts';
 import { buildDeckDetail, buildDecksList, buildEventDetail, buildEventsIndex, buildPlayerDetail, buildPlayersList, matchWinPercent } from '../src/lib/stats.ts';
 import type { EventItem, RecordStat, Standing } from '../src/types.ts';
 
@@ -201,6 +201,14 @@ describe('leaders', () => {
     assert.equal(bestWinrate([]), undefined);
   });
 
+  test('mostPlayed: equally played decks keep the order of the list', () => {
+    const decks = [2, 5, 2, 1].map((played, index) => ({ id: index, played }));
+    assert.deepEqual(
+      mostPlayed(decks, 3).map((deck) => deck.id),
+      [1, 0, 2],
+    );
+  });
+
   test('trophyScore: null without trophies, so such rows stay at the bottom of the table', () => {
     assert.equal(trophyScore({ golds: 0, silvers: 0 }), null);
     assert.ok(trophyScore({ golds: 1, silvers: 0 })! > trophyScore({ golds: 0, silvers: 9 })!);
@@ -226,14 +234,23 @@ describe('decks', () => {
     event('e3', '2026-03-01', [row(jan, 1, 'Elves', rec(2, 1)), row(ola, 2, 'Goblins', rec(1, 2))]),
   ];
 
-  test('buildDecksList: most played first, then by name, only played decks and without "Unknown Deck"', () => {
+  test('buildDecksList: best winrate first, then more matches, then by name; only played decks and without "Unknown Deck"', () => {
+    const more = [
+      ...events,
+      event('e4', '2026-04-01', [row(jan, 1, 'Elves', rec(1, 0)), row(ola, 2, 'Stasis', rec(0, 1)), row(jan, 3, 'Unknown Deck', rec(3, 0))]),
+    ];
     assert.deepEqual(
-      buildDecksList(events, registry).map((deck) => [deck.id, deck.name, deck.played, deck.golds]),
+      buildDecksList(events, registry).map((deck) => [deck.id, deck.name, deck.played, deck.matchWinPercent]),
       [
-        ['goblins', 'Goblins', 3, 1],
-        ['elves', 'Elves', 1, 1],
-        ['stasis', 'Stasis', 1, 1],
+        ['stasis', 'Stasis', 1, 100],
+        ['elves', 'Elves', 1, 66.67],
+        ['goblins', 'Goblins', 3, 50],
       ],
+    );
+    // Elves and Stasis: 75% over four matches each.
+    assert.deepEqual(
+      buildDecksList(more, registry).map((deck) => deck.id),
+      ['elves', 'stasis', 'goblins'],
     );
   });
 

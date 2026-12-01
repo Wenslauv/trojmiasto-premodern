@@ -87,9 +87,9 @@ export type PlayerDetail = {
 export type DeckListItem = {
   id: string;
   name: string;
-  // How many times the deck was played and how many events it won, over all events.
+  // Over all events.
   played: number;
-  golds: number;
+  matchWinPercent: number;
   // Signature card, whose art is the deck's tile; added by scripts/generate-data.mjs.
   card: DeckCard | null;
 };

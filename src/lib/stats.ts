@@ -228,24 +228,27 @@ export function buildEventDetail(index: EventsIndexItem[], event: EventItem): Ev
 
 type RegistryDeck = { id: string; name: string; colors: string };
 
-// Every known deck, most played over all events first; equally played decks by name.
+// Every known deck, best winrate over all events first; of equal winrates the one over more matches, then by name.
 export function buildDecksList(events: EventItem[], registry: RegistryDeck[]): DeckListItem[] {
-  const stats = new Map<string, { played: number; golds: number }>();
+  const stats = new Map<string, { played: number; match: RecordStat }>();
   for (const event of events) {
-    for (const { deck, rank } of event.standings) {
-      const current = stats.get(deck.name) ?? { played: 0, golds: 0 };
-      current.played += 1;
-      if (rank === 1) current.golds += 1;
-      stats.set(deck.name, current);
+    for (const { deck, match } of event.standings) {
+      const current = stats.get(deck.name);
+      stats.set(deck.name, {
+        played: (current?.played ?? 0) + 1,
+        match: current ? mergeRecord(current.match, match) : match,
+      });
     }
   }
 
   return registry
     .flatMap(({ id, name }) => {
       const deck = stats.get(name);
-      return deck && !isUnknownDeckName(name) ? [{ id, name, ...deck, card: null }] : [];
+      if (!deck || isUnknownDeckName(name)) return [];
+      return [{ id, name, ...deck, matchWinPercent: Number(matchWinPercent(deck.match).toFixed(2)) }];
     })
-    .sort((a, b) => b.played - a.played || a.name.localeCompare(b.name));
+    .sort((a, b) => compareByWinPercentThenTotal(a, b) || a.name.localeCompare(b.name))
+    .map(({ id, name, played, matchWinPercent }) => ({ id, name, played, matchWinPercent, card: null }));
 }
 
 // Who played the deck, when and with what result; undefined when nobody did.

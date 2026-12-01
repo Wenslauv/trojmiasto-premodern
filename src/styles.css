@@ -412,12 +412,8 @@ tbody tr.trophy-row:hover {
 }
 
 .deck-tile-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  min-height: 34px;
   margin-top: auto;
-  padding: 0 16px 12px;
+  padding: 2px 16px 14px;
   font-size: 13px;
   color: var(--text-secondary);
 }
@@ -548,6 +544,18 @@ td .trophy-2 {
   border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--surface);
+}
+
+.fact-card-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 36px;
+}
+
+.fact-card-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .fact-card-label {
@@ -692,7 +700,7 @@ td .trophy-2 {
   }
 
   .deck-tile-info {
-    padding: 0 12px 8px;
+    padding: 2px 12px 10px;
   }
 
   .page-head-with-art {

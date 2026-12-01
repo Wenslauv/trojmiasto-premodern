@@ -9,7 +9,7 @@ function Trophy({ place, count }: { place: 1 | 2; count: number }) {
 }
 
 // Numbers of first and second places; nothing when there are none.
-function Trophies({ golds, silvers = 0 }: { golds: number; silvers?: number }): ReactNode {
+function Trophies({ golds, silvers }: { golds: number; silvers: number }): ReactNode {
   if (golds + silvers === 0) return null;
   return (
     <span className="trophies">
