@@ -1,4 +1,4 @@
-import type { DeckDetail, DeckListItem, EventDetail, EventsIndexItem, PlayerDetail, PlayerListItem } from '../types';
+import type { DeckDetail, DeckListItem, EventDetail, EventsIndexItem, HomeData, PlayerDetail, PlayerListItem } from '../types';
 
 // The site only loads files prepared by scripts/generate-data.mjs; nothing is computed here.
 
@@ -24,6 +24,10 @@ async function fetchRequired<T>(path: string): Promise<T> {
   const data = await fetchJson<T>(path);
   if (data === undefined) throw new Error(`Failed to load ${path}`);
   return data;
+}
+
+export function getHome(): Promise<HomeData> {
+  return fetchRequired<HomeData>('data/home.json');
 }
 
 export function getEventsIndex(): Promise<EventsIndexItem[]> {

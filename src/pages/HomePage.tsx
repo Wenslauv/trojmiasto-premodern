@@ -1,6 +1,12 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { cardArt } from '../lib/cardArt';
+import { formatDate, getHome } from '../lib/data';
+import { useData } from '../lib/useData';
 import { useTitle } from '../lib/useTitle';
+import ManaPips from '../components/ManaPips';
+import VenueMark from '../components/VenueMark';
+import type { HomeData } from '../types';
 
 const resource = (file: string) => `${import.meta.env.BASE_URL}resources/${file}`;
 
@@ -22,9 +28,10 @@ function Icon({ children }: { children: ReactNode }) {
   );
 }
 
-const SECTIONS: { to: string; name: string; icon: ReactNode }[] = [
+const SECTIONS: { to: string; count: 'events' | 'players' | 'decks'; name: string; icon: ReactNode }[] = [
   {
     to: '/events',
+    count: 'events',
     name: 'Events',
     icon: (
       <Icon>
@@ -35,6 +42,7 @@ const SECTIONS: { to: string; name: string; icon: ReactNode }[] = [
   },
   {
     to: '/players',
+    count: 'players',
     name: 'Players',
     icon: (
       <Icon>
@@ -46,6 +54,7 @@ const SECTIONS: { to: string; name: string; icon: ReactNode }[] = [
   },
   {
     to: '/decks',
+    count: 'decks',
     name: 'Decks',
     icon: (
       <Icon>
@@ -75,8 +84,41 @@ const VENUES = [
   },
 ];
 
+function LastEvent({ event }: { event: NonNullable<HomeData['lastEvent']> }) {
+  const { card, winner } = event;
+  return (
+    <Link to={`/event/${event.id}`} className={card ? 'home-card home-last home-last-with-art' : 'home-card home-last'}>
+      {card && (
+        <span className="home-last-art">
+          <img src={cardArt(card.id)} alt="" title={`${card.name}, art by ${card.artist}`} />
+        </span>
+      )}
+      <span className="home-last-fact">
+        <span className="fact-card-label">Last event · {formatDate(event.date)}</span>
+        <span className="home-last-name">
+          <VenueMark place={event.place} className="event-mark" />
+          {event.name}
+        </span>
+      </span>
+      <span className="home-last-fact">
+        <span className="fact-card-label">Winner</span>
+        <span className="home-last-name">{winner.playerName}</span>
+      </span>
+      <span className="home-last-fact">
+        <span className="fact-card-label">Deck</span>
+        <span className="home-last-name">
+          {winner.deck.name} <ManaPips colors={winner.deck.colors} />
+        </span>
+      </span>
+    </Link>
+  );
+}
+
 function HomePage() {
   useTitle();
+  const state = useData(getHome, []);
+  // The page is useful without the numbers, so it does not wait for them and shows no error.
+  const home = state.status === 'ready' ? state.data : null;
 
   return (
     <div className="home">
@@ -96,11 +138,15 @@ function HomePage() {
       </section>
 
       <div className="home-body">
+        {state.status === 'loading' && <div className="home-card home-last" />}
+        {home?.lastEvent && <LastEvent event={home.lastEvent} />}
+
         <nav className="home-sections" aria-label="Sections">
           {SECTIONS.map((section) => (
             <Link key={section.to} to={section.to} className="home-card home-section">
               <span className="home-section-icon">{section.icon}</span>
               <span className="home-section-name">{section.name}</span>
+              {home && <span className="home-section-count">{home[section.count]}</span>}
               <svg
                 className="home-section-arrow"
                 width="24"

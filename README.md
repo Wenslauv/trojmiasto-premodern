@@ -18,4 +18,4 @@ Keep the results of local tournaments in one place, so that players can look up 
 - **Player page** — overall win rate, trophies, favorite deck, event history and results with each deck
 - **Decks** — tiles with the art of each deck's signature card, best win rate first, and the most played decks
 - **Deck page** — overall win rate, trophies, pilots and results
-- **Home page** — links to the local venues
+- **Home page** — the last event, links to the sections and to the local venues

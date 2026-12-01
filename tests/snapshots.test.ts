@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
 import { formatRecord } from '../src/lib/format.ts';
-import type { DeckDetail, DeckListItem, EventItem, EventsIndexItem, PlayerDetail, PlayerListItem } from '../src/types.ts';
+import type { DeckDetail, DeckListItem, EventItem, EventsIndexItem, HomeData, PlayerDetail, PlayerListItem } from '../src/types.ts';
 import { matchSnapshot } from './helpers/snapshot.ts';
 
 // Snapshots of the numbers the site shows. They are computed from frozen copies of the event
@@ -132,6 +132,15 @@ test('generate-data: event pages use registry names and colors', () => {
       assert.equal(row.deck.colors, deckColors.get(row.deck.name), `${event.id}: ${row.deck.name}`);
     }
   }
+});
+
+test('generate-data: home page shows the last event and the numbers of the lists', () => {
+  const home: HomeData = readGenerated('home.json');
+  assert.deepEqual(
+    [home.events, home.players, home.decks],
+    [eventsIndex.length, players.length, readGenerated('decks.json').length],
+  );
+  assert.deepEqual(home.lastEvent, { ...eventsIndex[0], card: null });
 });
 
 test('generate-data: events index', () => {

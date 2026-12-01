@@ -132,3 +132,11 @@ export type DeckDetail = {
   pilots: DeckPilot[];
   results: DeckResult[];
 };
+
+export type HomeData = {
+  events: number;
+  players: number;
+  decks: number;
+  // Card is the signature card of the winner's deck; null without any events.
+  lastEvent: (EventsIndexItem & { card: DeckCard | null }) | null;
+};

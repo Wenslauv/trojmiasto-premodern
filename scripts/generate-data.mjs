@@ -8,6 +8,7 @@ import { DECK_ICONS_DIR, loadDecks } from './lib/decks.mjs';
 import { buildDeckDetail, buildDecksList, buildEventDetail, buildEventsIndex, buildPlayerDetail, buildPlayersList } from '../src/lib/stats.ts';
 
 // Builds everything the site shows into public/data, so the browser only loads ready files:
+//   home.json           numbers of events, players and decks, the last event (Home page)
 //   events-index.json   list of events (Events page)
 //   event/<id>.json     one event with its standings (Event page)
 //   players.json        list of players (Players page)
@@ -113,6 +114,13 @@ async function main() {
   }
 
   await rm(outDir, { recursive: true, force: true });
+  const [lastEvent] = eventsIndex;
+  await writeJson('home.json', {
+    events: eventsIndex.length,
+    players: players.length,
+    decks: decksList.length,
+    lastEvent: lastEvent ? { ...lastEvent, card: cardsByDeck.get(lastEvent.winner.deck.name) ?? null } : null,
+  });
   await writeJson('events-index.json', eventsIndex);
   for (const detail of eventDetails) {
     await writeJson(`event/${detail.id}.json`, detail);
