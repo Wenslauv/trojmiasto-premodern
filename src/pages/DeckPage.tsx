@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { cardArt } from '../lib/cardArt';
 import { formatDate, formatRecord, getDeckById } from '../lib/data';
+import { trophyRow } from '../lib/trophyRow';
 import EventName from '../components/EventName';
 import ManaPips from '../components/ManaPips';
 import { ErrorMessage, Loading } from '../components/Status';
@@ -115,7 +116,7 @@ function DeckPage() {
       )}
 
       <h3>Results</h3>
-      <div className="table-wrap">
+      <div className="table-wrap trophy-table deck-results">
         <table>
           <thead>
             <tr>
@@ -129,7 +130,7 @@ function DeckPage() {
           </thead>
           <tbody>
             {results.map((row) => (
-              <tr key={`${row.eventId}-${row.playerId}`}>
+              <tr key={`${row.eventId}-${row.playerId}`} className={trophyRow(row.rank)}>
                 <td>
                   <EventName event={{ id: row.eventId, name: row.eventName, place: row.place }} />
                 </td>

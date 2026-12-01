@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { formatDate, formatRecord, getPlayerById, matchWinPercent } from '../lib/data';
+import { trophyRow } from '../lib/trophyRow';
 import DeckLink from '../components/DeckLink';
 import EventName from '../components/EventName';
 import ManaPips from '../components/ManaPips';
@@ -39,7 +40,7 @@ function PlayerPage() {
           )}
         </p>
       </div>
-      <div className="table-wrap">
+      <div className="table-wrap trophy-table player-events">
         <table>
           <thead>
             <tr>
@@ -54,7 +55,7 @@ function PlayerPage() {
           </thead>
           <tbody>
             {player.events.map((row) => (
-              <tr key={`${row.eventId}-${row.date}`}>
+              <tr key={`${row.eventId}-${row.date}`} className={trophyRow(row.rank)}>
                 <td>
                   <EventName event={{ id: row.eventId, name: row.eventName, place: row.place }} />
                 </td>

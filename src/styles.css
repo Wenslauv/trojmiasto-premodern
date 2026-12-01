@@ -269,6 +269,64 @@ tbody tr:last-child td {
   border-radius: 6px;
 }
 
+/* First and second places: a band with a gap above and below it, from the right edge of the row to the middle
+   between Points and Place, where it fades out. It hangs on the last cell and lies under the whole row
+   (Safari cannot position anything relative to a table row), so its width is a share of the table's width:
+   --band is the part of the columns to the right of that middle. */
+.trophy-table {
+  container-type: inline-size;
+}
+
+.trophy-table table {
+  isolation: isolate;
+}
+
+.trophy-table.deck-results {
+  --band: 0.24;
+}
+
+.trophy-table.player-events {
+  --band: 0.5;
+}
+
+.trophy-row-1 {
+  --band-color: 240, 209, 130;
+}
+
+.trophy-row-2 {
+  --band-color: 211, 212, 217;
+}
+
+/* An opaque hover would cover the band. */
+tbody tr.trophy-row:hover {
+  background: rgba(192, 138, 62, 0.06);
+}
+
+.trophy-row td:last-child {
+  position: relative;
+}
+
+.trophy-row td:last-child::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4px 0 4px auto;
+  width: calc(max(100cqw, 920px) * var(--band));
+  background: linear-gradient(
+    to left,
+    rgba(var(--band-color), 0.75) 45%,
+    rgba(var(--band-color), 0.6) 60%,
+    rgba(var(--band-color), 0.36) 75%,
+    rgba(var(--band-color), 0.14) 89%,
+    rgba(var(--band-color), 0)
+  );
+}
+
+/* Links stay readable on the band. */
+.trophy-row td:nth-last-child(-n + 2) .link-btn {
+  color: var(--accent-strong);
+}
+
 /* Up to six tiles in a row; they get wider with the screen, and there are fewer of them on a narrow one. */
 .deck-tiles {
   --gap: 20px;
