@@ -1,6 +1,6 @@
 // Pure statistics shared by the site build (scripts/generate-data.mjs) and tests.
 // No value imports: the build runs this file directly with Node's type stripping.
-import type { EventItem, EventsIndexItem, PlayerDeckStat, PlayerDetail, PlayerListItem, RecordStat } from '../types';
+import type { DeckListItem, EventItem, EventsIndexItem, PlayerDeckStat, PlayerDetail, PlayerListItem, RecordStat } from '../types';
 
 function mergeRecord(left: RecordStat, right: RecordStat): RecordStat {
   return {
@@ -247,4 +247,18 @@ export function buildEventsIndex(events: EventItem[]): EventsIndexItem[] {
       winner: { playerId: winner.playerId, playerName: winner.playerName, deck: winner.deck },
     };
   });
+}
+
+// Every known deck, most played over all events first; equally played decks by name.
+export function buildDecksList(events: EventItem[]): DeckListItem[] {
+  const played = new Map<string, number>();
+  for (const event of events) {
+    for (const { deck } of event.standings) {
+      if (isUnknownDeckName(deck.name)) continue;
+      played.set(deck.name, (played.get(deck.name) ?? 0) + 1);
+    }
+  }
+  return [...played]
+    .map(([name, count]) => ({ name, played: count, card: null }))
+    .sort((a, b) => b.played - a.played || a.name.localeCompare(b.name));
 }

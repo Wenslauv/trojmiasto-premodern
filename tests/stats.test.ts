@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { formatDate, formatRecord } from '../src/lib/format.ts';
-import { buildPlayerDetail, buildPlayersList, matchWinPercent } from '../src/lib/stats.ts';
+import { buildDecksList, buildPlayerDetail, buildPlayersList, matchWinPercent } from '../src/lib/stats.ts';
 import type { EventItem, RecordStat, Standing } from '../src/types.ts';
 
 const rec = (wins: number, losses: number, draws = 0): RecordStat => ({ wins, losses, draws });
@@ -114,6 +114,28 @@ describe('buildPlayersList', () => {
     assert.equal(player.favoriteDeck, null);
     assert.equal(player.favoriteDeckWinPercent, null);
     assert.equal(player.preferredColors, '');
+  });
+});
+
+describe('buildDecksList', () => {
+  const withDeck = (row: Standing, name: string): Standing => ({ ...row, deck: { name, colors: 'U' } });
+
+  test('counts decks over all events, most played first, then by name, without "Unknown Deck"', () => {
+    const jan = standing('jan-nowak', 'Jan Nowak', rec(1, 1));
+    const ola = standing('ola-kot', 'Ola Kot', rec(1, 1));
+    const events = [
+      event('e1', '2026-01-01', [withDeck(jan, 'Stasis'), withDeck(ola, 'Unknown Deck')]),
+      event('e2', '2026-02-01', [withDeck(jan, 'Goblins'), withDeck(ola, 'Unknown Deck')]),
+      event('e3', '2026-03-01', [withDeck(jan, 'Goblins'), withDeck(ola, 'Elves')]),
+    ];
+    assert.deepEqual(
+      buildDecksList(events).map((deck) => [deck.name, deck.played]),
+      [
+        ['Goblins', 2],
+        ['Elves', 1],
+        ['Stasis', 1],
+      ],
+    );
   });
 });
 

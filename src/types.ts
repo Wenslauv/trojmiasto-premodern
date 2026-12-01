@@ -58,3 +58,11 @@ export type PlayerDetail = {
   events: PlayerEventRow[];
   deckStats: PlayerDeckStat[];
 };
+
+export type DeckListItem = {
+  name: string;
+  // How many times the deck was played, over all events.
+  played: number;
+  // Signature card, whose art is the deck's tile; added by scripts/generate-data.mjs.
+  card: { id: string; name: string; artist: string } | null;
+};

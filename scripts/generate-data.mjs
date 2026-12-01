@@ -3,14 +3,16 @@ import path from 'node:path';
 import { validateEventsArray } from '../src/lib/schema.ts';
 import { loadEvents } from './lib/event-store.mjs';
 import { assertKnownPlayerIds, loadPlayers } from './lib/players.mjs';
+import { cardArtPath, cardId, loadCards } from './lib/cards.mjs';
 import { DECK_ICONS_DIR, loadDecks } from './lib/decks.mjs';
-import { buildEventsIndex, buildPlayerDetail, buildPlayersList } from '../src/lib/stats.ts';
+import { buildDecksList, buildEventsIndex, buildPlayerDetail, buildPlayersList } from '../src/lib/stats.ts';
 
 // Builds everything the site shows into public/data, so the browser only loads ready files:
 //   events-index.json   list of events (Events page)
 //   event/<id>.json     one event with its standings (Event page)
 //   players.json        list of players (Players page)
 //   player/<id>.json    one player with history and deck stats (Player page)
+//   decks.json          list of decks, most played first (Decks page)
 // With --check it only validates the data and runs the calculations, writing nothing.
 
 const root = process.cwd();
@@ -45,8 +47,29 @@ async function main() {
     return detail;
   });
 
+  const decks = await loadDecks(root);
+  const decksList = buildDecksList(events);
+
+  // Signature cards are listed in the deck registry; each must be downloaded with its art.
+  const cards = new Map((await loadCards(root)).map((card) => [card.id, card]));
+  const cardsByDeck = new Map();
+  for (const deck of decks) {
+    if (!deck.card) continue;
+    const card = cards.get(cardId(deck.card));
+    try {
+      if (!card) throw new Error('not in the registry');
+      await access(cardArtPath(root, card.id));
+    } catch {
+      throw new Error(`Card "${deck.card}" of deck "${deck.name}" is not downloaded. Run npm run fetch-cards.`);
+    }
+    cardsByDeck.set(deck.name, { id: card.id, name: card.name, artist: card.artist });
+  }
+  for (const deck of decksList) {
+    deck.card = cardsByDeck.get(deck.name) ?? null;
+  }
+
   // Deck icons are listed in the registry; each listed file must exist.
-  for (const deck of await loadDecks(root)) {
+  for (const deck of decks) {
     if (!deck.icon) continue;
     try {
       await access(path.resolve(root, DECK_ICONS_DIR, deck.icon));
@@ -69,6 +92,7 @@ async function main() {
   for (const detail of playerDetails) {
     await writeJson(`player/${detail.id}.json`, detail);
   }
+  await writeJson('decks.json', decksList);
 
   console.log(`Generated public/data: ${events.length} events, ${players.length} players.`);
 }
