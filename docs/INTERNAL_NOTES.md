@@ -5,7 +5,7 @@ Detailed project operations and data workflow notes.
 ## Implemented
 
 - Events list page with click behavior from the specification.
-- Players list page.
+- Players list page with trophies, match records and favorite decks.
 - Player detail page with the overall winrate, trophies, favorite deck, decks and results.
 - Event detail page with the standings.
 - Decks page with tiles, most played decks first.

@@ -51,7 +51,7 @@ after(() => {
 test('site: players list', () => {
   const rows = players.map(
     (p) =>
-      `${p.id} | ${p.name} | ${p.preferredColors || '-'} | ${p.favoriteDeck ?? '-'} ${p.favoriteDeckWinPercent === null ? '-' : `${p.favoriteDeckWinPercent.toFixed(2)}%`} | events ${p.eventsCount} | ${p.matchWinPercent.toFixed(2)}%`,
+      `${p.id} | ${p.name} | events ${p.eventsCount} | 1st ${p.golds}, 2nd ${p.silvers} | ${formatRecord(p.match)} | ${p.matchWinPercent.toFixed(2)}% | ${p.favoriteDeck ? `${p.favoriteDeck.name} (${p.favoriteDeck.colors}) x${p.favoriteDeck.played}` : '-'}`,
   );
   matchSnapshot('site-players', rows);
 });

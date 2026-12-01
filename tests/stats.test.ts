@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { formatDate, formatRecord } from '../src/lib/format.ts';
+import { bestWinrate, mostTrophies, trophyScore } from '../src/lib/leaders.ts';
 import { buildDeckDetail, buildDecksList, buildPlayerDetail, buildPlayersList, matchWinPercent } from '../src/lib/stats.ts';
 import type { EventItem, RecordStat, Standing } from '../src/types.ts';
 
@@ -128,16 +129,16 @@ describe('buildPlayersList', () => {
 
   const withDeck = (row: Standing, name: string, colors: string): Standing => ({ ...row, deck: { name, colors } });
 
-  test('shows the most played deck and the winrate on that deck only', () => {
+  test('shows the total record, trophies and the most played deck', () => {
     const events = [
-      event('e3', '2026-03-01', [withDeck(standing('jan-nowak', 'Jan Nowak', rec(0, 3)), 'Goblins', 'R')]),
+      event('e3', '2026-03-01', [withDeck({ ...standing('jan-nowak', 'Jan Nowak', rec(0, 3)), rank: 4 }, 'Goblins', 'R')]),
       event('e2', '2026-02-01', [withDeck(standing('jan-nowak', 'Jan Nowak', rec(3, 0)), 'Replenish', 'UW')]),
-      event('e1', '2026-01-01', [withDeck(standing('jan-nowak', 'Jan Nowak', rec(2, 1)), 'Replenish', 'UW')]),
+      event('e1', '2026-01-01', [withDeck({ ...standing('jan-nowak', 'Jan Nowak', rec(2, 1)), rank: 2 }, 'Replenish', 'UW')]),
     ];
     const [player] = buildPlayersList(events);
-    assert.equal(player.favoriteDeck, 'Replenish');
-    assert.equal(player.preferredColors, 'UW');
-    assert.equal(player.favoriteDeckWinPercent, 83.33);
+    assert.deepEqual(player.favoriteDeck, { name: 'Replenish', colors: 'UW', played: 2 });
+    assert.deepEqual([player.golds, player.silvers], [1, 1]);
+    assert.deepEqual(player.match, rec(5, 4));
     assert.equal(player.matchWinPercent, 55.56);
   });
 
@@ -147,17 +148,40 @@ describe('buildPlayersList', () => {
       event('e2', '2026-02-01', [withDeck(standing('jan-nowak', 'Jan Nowak', rec(1, 1)), 'Unknown Deck', '?')]),
       event('e1', '2026-01-01', [withDeck(standing('jan-nowak', 'Jan Nowak', rec(2, 0)), 'Goblins', 'R')]),
     ];
-    const [player] = buildPlayersList(events);
-    assert.equal(player.favoriteDeck, 'Goblins');
-    assert.equal(player.favoriteDeckWinPercent, 100);
+    assert.equal(buildPlayersList(events)[0].favoriteDeck?.name, 'Goblins');
   });
 
-  test('leaves the deck columns empty when only "Unknown Deck" was recorded', () => {
+  test('has no favorite deck when only "Unknown Deck" was recorded', () => {
     const events = [event('e1', '2026-01-01', [withDeck(standing('jan-nowak', 'Jan Nowak', rec(2, 1)), 'Unknown Deck', '?')])];
-    const [player] = buildPlayersList(events);
-    assert.equal(player.favoriteDeck, null);
-    assert.equal(player.favoriteDeckWinPercent, null);
-    assert.equal(player.preferredColors, '');
+    assert.equal(buildPlayersList(events)[0].favoriteDeck, null);
+  });
+});
+
+describe('leaders', () => {
+  const player = (name: string, golds: number, silvers: number, match: RecordStat) => ({
+    name,
+    golds,
+    silvers,
+    match,
+    matchWinPercent: matchWinPercent(match),
+  });
+
+  test('mostTrophies: a first place outweighs any second ones; nobody without trophies', () => {
+    const players = [player('silvers', 0, 5, rec(1, 1)), player('gold', 1, 0, rec(1, 1)), player('gold+silver', 1, 1, rec(1, 1))];
+    assert.equal(mostTrophies(players)?.name, 'gold+silver');
+    assert.equal(mostTrophies([player('none', 0, 0, rec(1, 1))]), undefined);
+    assert.equal(mostTrophies([]), undefined);
+  });
+
+  test('bestWinrate: of equal winrates the one over more matches', () => {
+    const players = [player('a', 0, 0, rec(2, 1)), player('b', 0, 0, rec(4, 2)), player('c', 3, 0, rec(9, 9))];
+    assert.equal(bestWinrate(players)?.name, 'b');
+    assert.equal(bestWinrate([]), undefined);
+  });
+
+  test('trophyScore: null without trophies, so such rows stay at the bottom of the table', () => {
+    assert.equal(trophyScore({ golds: 0, silvers: 0 }), null);
+    assert.ok(trophyScore({ golds: 1, silvers: 0 })! > trophyScore({ golds: 0, silvers: 9 })!);
   });
 });
 

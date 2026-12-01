@@ -91,36 +91,16 @@ export function sortEventsNewestFirst(events: EventItem[]): EventItem[] {
   return [...events].sort((a, b) => b.date.localeCompare(a.date));
 }
 
-// The player's favorite deck (see buildPlayerDetail) with its colors and the player's winrate
-// on it; empty when the player has none.
-function favoriteDeckSummary(
-  events: EventItem[],
-  playerId: string,
-): Pick<PlayerListItem, 'preferredColors' | 'favoriteDeck' | 'favoriteDeckWinPercent'> {
-  const detail = buildPlayerDetail(events, playerId);
-  const favorite = detail?.favoriteDeck;
-  if (!detail || !favorite) {
-    return { preferredColors: '', favoriteDeck: null, favoriteDeckWinPercent: null };
-  }
-  const stat = detail.deckStats.find(({ deck }) => deck.name === favorite.name);
-  return {
-    preferredColors: favorite.colors,
-    favoriteDeck: favorite.name,
-    favoriteDeckWinPercent: stat ? stat.matchWinPercent : null,
-  };
-}
-
 export function buildPlayersList(events: EventItem[]): PlayerListItem[] {
   const { buckets } = buildPlayerBuckets(events);
 
   return [...buckets.values()]
-    .map((value) => ({
-      id: value.id,
-      name: value.name,
-      ...favoriteDeckSummary(events, value.id),
-      eventsCount: value.events,
-      matchWinPercent: Number(matchWinPercent(value.match).toFixed(2)),
-    }))
+    .flatMap(({ id }) => {
+      const detail = buildPlayerDetail(events, id);
+      if (!detail) return [];
+      const { name, golds, silvers, match, matchWinPercent, favoriteDeck } = detail;
+      return [{ id: detail.id, name, eventsCount: detail.events.length, golds, silvers, match, matchWinPercent, favoriteDeck }];
+    })
     .sort(
       (a, b) =>
         b.eventsCount - a.eventsCount ||

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 function Trophy({ place, count }: { place: 1 | 2; count: number }) {
   return (
-    <span className="trophy" title={`${place === 1 ? '1st' : '2nd'} place: ${count}`}>
+    <span className={`trophy trophy-${place}`} title={`${place === 1 ? '1st' : '2nd'} place: ${count}`}>
       <span className={`trophy-mark trophy-mark-${place}`}>{place}</span>×{count}
     </span>
   );
