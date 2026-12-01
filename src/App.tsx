@@ -5,6 +5,7 @@ import PlayersPage from './pages/PlayersPage';
 import PlayerPage from './pages/PlayerPage';
 import EventPage from './pages/EventPage';
 import DecksPage from './pages/DecksPage';
+import DeckPage from './pages/DeckPage';
 
 function App() {
   const isHome = useLocation().pathname === '/';
@@ -35,6 +36,7 @@ function App() {
           <Route path="/players" element={<PlayersPage />} />
           <Route path="/player/:id" element={<PlayerPage />} />
           <Route path="/decks" element={<DecksPage />} />
+          <Route path="/deck/:id" element={<DeckPage />} />
           <Route path="*" element={<Navigate to="/events" replace />} />
         </Routes>
       </main>

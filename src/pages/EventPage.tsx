@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { formatDate, formatRecord, getEventById } from '../lib/data';
+import DeckLink from '../components/DeckLink';
 import ManaPips from '../components/ManaPips';
 import { ErrorMessage, Loading } from '../components/Status';
 import { useData } from '../lib/useData';
@@ -45,9 +46,7 @@ function EventPage() {
                 <td>{row.points}</td>
                 <td>{formatRecord(row.match)}</td>
                 <td>
-                  <Link className="link-btn" to="/decks">
-                    {row.deck.name}
-                  </Link>
+                  <DeckLink deck={row.deck} />
                 </td>
                 <td>
                   <ManaPips colors={row.deck.colors} />

@@ -9,6 +9,7 @@
       "playerId": "wiaczaslau-kukhtsiuk",
       "playerName": "Wiaczasłau Kukhtsiuk",
       "deck": {
+        "id": "replenish",
         "name": "Replenish",
         "colors": "UW"
       }
@@ -24,6 +25,7 @@
       "playerId": "piotr-orlowski",
       "playerName": "Piotr Orłowski",
       "deck": {
+        "id": "hfeb",
         "name": "hFEB",
         "colors": "BGuw"
       }
@@ -39,6 +41,7 @@
       "playerId": "marcin-kowalski",
       "playerName": "Marcin Kowalski",
       "deck": {
+        "id": "devourer",
         "name": "Devourer",
         "colors": "UR"
       }
@@ -54,6 +57,7 @@
       "playerId": "andrzej-pracki",
       "playerName": "Andrzej Pracki",
       "deck": {
+        "id": "terraoath-speculation",
         "name": "TerraOath Speculation",
         "colors": "GWru"
       }
@@ -69,6 +73,7 @@
       "playerId": "jakub-rabalsky",
       "playerName": "Jakub Rąbalsky",
       "deck": {
+        "id": "terraoath",
         "name": "TerraOath",
         "colors": "GWr"
       }
@@ -99,6 +104,7 @@
       "playerId": "marcin-kowalski",
       "playerName": "Marcin Kowalski",
       "deck": {
+        "id": "devourer",
         "name": "Devourer",
         "colors": "UR"
       }
@@ -114,6 +120,7 @@
       "playerId": "wiaczaslau-kukhtsiuk",
       "playerName": "Wiaczasłau Kukhtsiuk",
       "deck": {
+        "id": "bw-control",
         "name": "BW Control",
         "colors": "WB"
       }
@@ -129,6 +136,7 @@
       "playerId": "jakub-rabalsky",
       "playerName": "Jakub Rąbalsky",
       "deck": {
+        "id": "darigaaz-midrange",
         "name": "Darigaaz Midrange",
         "colors": "BRG"
       }
@@ -144,6 +152,7 @@
       "playerId": "wiaczaslau-kukhtsiuk",
       "playerName": "Wiaczasłau Kukhtsiuk",
       "deck": {
+        "id": "replenish",
         "name": "Replenish",
         "colors": "UW"
       }
@@ -159,6 +168,7 @@
       "playerId": "maciej-lbik",
       "playerName": "Maciej Łbik",
       "deck": {
+        "id": "quiet-tribe",
         "name": "Quiet Tribe",
         "colors": "GWUR"
       }

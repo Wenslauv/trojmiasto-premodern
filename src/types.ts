@@ -60,9 +60,50 @@ export type PlayerDetail = {
 };
 
 export type DeckListItem = {
+  id: string;
   name: string;
-  // How many times the deck was played, over all events.
+  // How many times the deck was played and how many events it won, over all events.
   played: number;
+  golds: number;
   // Signature card, whose art is the deck's tile; added by scripts/generate-data.mjs.
   card: { id: string; name: string; artist: string } | null;
+};
+
+export type DeckPilot = {
+  playerId: string;
+  playerName: string;
+  played: number;
+  bestRank: number;
+  match: RecordStat;
+  matchWinPercent: number;
+};
+
+export type DeckResult = {
+  eventId: string;
+  eventName: string;
+  date: string;
+  place?: EventItem['place'];
+  playerId: string;
+  playerName: string;
+  points: number;
+  rank: number;
+  rankDisplay: string;
+  match: RecordStat;
+};
+
+export type DeckDetail = {
+  id: string;
+  name: string;
+  colors: string;
+  card: DeckListItem['card'];
+  played: number;
+  // Share of all known decks played over all events.
+  playedPercent: number;
+  match: RecordStat;
+  matchWinPercent: number;
+  // First and second places.
+  golds: number;
+  silvers: number;
+  pilots: DeckPilot[];
+  results: DeckResult[];
 };

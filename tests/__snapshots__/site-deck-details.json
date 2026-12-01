@@ -1,0 +1,467 @@
+{
+  "devourer": {
+    "name": "Devourer (UR)",
+    "played": "6 (8.57%)",
+    "record": "15-6-1 (70.45%)",
+    "places": "1st 2, 2nd 1",
+    "pilots": [
+      "Marcin Kowalski | 3 | best 1 | 11-1-0 | 91.67%",
+      "Michał Sękiewicz | 3 | best 2 | 4-5-1 | 45%"
+    ],
+    "results": [
+      "2026-09-21 | SideQuest weekly | Michał Sękiewicz | 8/8 | 0-3-0",
+      "2026-09-14 | SideQuest weekly | Michał Sękiewicz | 7/8 | 1-2-0",
+      "2026-08-30 | SideQuest weekly | Marcin Kowalski | 1/10 | 4-0-0",
+      "2026-08-24 | SideQuest weekly | Michał Sękiewicz | 2/11 | 3-0-1",
+      "2026-08-24 | SideQuest weekly | Marcin Kowalski | 3/11 | 3-1-0",
+      "2026-08-10 | SideQuest weekly | Marcin Kowalski | 1/5 | 4-0-0"
+    ]
+  },
+  "bg-rock": {
+    "name": "BG Rock (BG)",
+    "played": "5 (7.14%)",
+    "record": "6-6-4 (50%)",
+    "places": "1st 0, 2nd 1",
+    "pilots": [
+      "Marcin Kowalski | 2 | best 2 | 4-1-1 | 75%",
+      "Piotr Orłowski | 2 | best 4 | 1-2-3 | 41.67%",
+      "Maciek Maciek | 1 | best 5 | 1-3-0 | 25%"
+    ],
+    "results": [
+      "2026-09-21 | SideQuest weekly | Marcin Kowalski | 2/8 | 2-0-1",
+      "2026-09-21 | SideQuest weekly | Piotr Orłowski | 4/8 | 1-1-1",
+      "2026-09-14 | SideQuest weekly | Marcin Kowalski | 3/8 | 2-1-0",
+      "2026-08-17 | SideQuest weekly | Piotr Orłowski | 7/8 | 0-1-2",
+      "2026-07-18 | Futurex monthly | Maciek Maciek | 5/6 | 1-3-0"
+    ]
+  },
+  "darigaaz-midrange": {
+    "name": "Darigaaz Midrange (BRG)",
+    "played": "5 (7.14%)",
+    "record": "7-9-1 (44.12%)",
+    "places": "1st 1, 2nd 0",
+    "pilots": [
+      "Jakub Rąbalsky | 3 | best 1 | 5-5-0 | 50%",
+      "Damian Kraśny | 2 | best 5 | 2-4-1 | 35.71%"
+    ],
+    "results": [
+      "2026-09-21 | SideQuest weekly | Jakub Rąbalsky | 7/8 | 1-2-0",
+      "2026-08-24 | SideQuest weekly | Damian Kraśny | 10/11 | 1-3-0",
+      "2026-08-17 | SideQuest weekly | Damian Kraśny | 5/8 | 1-1-1",
+      "2026-07-20 | SideQuest weekly | Jakub Rąbalsky | 1/4 | 2-1-0",
+      "2026-07-18 | Futurex monthly | Jakub Rąbalsky | 3/6 | 2-2-0"
+    ]
+  },
+  "moneyball": {
+    "name": "Moneyball (B)",
+    "played": "5 (7.14%)",
+    "record": "7-9-0 (43.75%)",
+    "places": "1st 0, 2nd 1",
+    "pilots": [
+      "Marcin Gornowicz | 2 | best 2 | 4-3-0 | 57.14%",
+      "Janusz Bułakowski | 1 | best 3 | 2-1-0 | 66.67%",
+      "Damian Kraśny | 1 | best 4 | 0-3-0 | 0%",
+      "Jakub Rąbalsky | 1 | best 4 | 1-2-0 | 33.33%"
+    ],
+    "results": [
+      "2026-09-21 | SideQuest weekly | Janusz Bułakowski | 3/8 | 2-1-0",
+      "2026-09-14 | SideQuest weekly | Marcin Gornowicz | 2/8 | 2-1-0",
+      "2026-08-30 | SideQuest weekly | Marcin Gornowicz | 7/10 | 2-2-0",
+      "2026-07-20 | SideQuest weekly | Damian Kraśny | 4/4 | 0-3-0",
+      "2026-07-06 | SideQuest weekly | Jakub Rąbalsky | 4/5 | 1-2-0"
+    ]
+  },
+  "quiet-tribe": {
+    "name": "Quiet Tribe (GWUR)",
+    "played": "5 (7.14%)",
+    "record": "10-6-2 (61.11%)",
+    "places": "1st 1, 2nd 1",
+    "pilots": [
+      "Maciej Łbik | 5 | best 1 | 10-6-2 | 61.11%"
+    ],
+    "results": [
+      "2026-08-30 | SideQuest weekly | Maciej Łbik | 4/10 | 2-1-1",
+      "2026-08-24 | SideQuest weekly | Maciej Łbik | 9/11 | 1-3-0",
+      "2026-08-10 | SideQuest weekly | Maciej Łbik | 2/5 | 2-1-1",
+      "2026-08-03 | SideQuest weekly | Maciej Łbik | 3/5 | 2-1-0",
+      "2026-07-06 | SideQuest weekly | Maciej Łbik | 1/5 | 3-0-0"
+    ]
+  },
+  "replenish": {
+    "name": "Replenish (UW)",
+    "played": "5 (7.14%)",
+    "record": "14-3-0 (82.35%)",
+    "places": "1st 2, 2nd 3",
+    "pilots": [
+      "Wiaczasłau Kukhtsiuk | 5 | best 1 | 14-3-0 | 82.35%"
+    ],
+    "results": [
+      "2026-09-21 | SideQuest weekly | Wiaczasłau Kukhtsiuk | 1/8 | 3-0-0",
+      "2026-08-30 | SideQuest weekly | Wiaczasłau Kukhtsiuk | 2/10 | 3-1-0",
+      "2026-07-20 | SideQuest weekly | Wiaczasłau Kukhtsiuk | 2/4 | 2-1-0",
+      "2026-07-18 | Futurex monthly | Wiaczasłau Kukhtsiuk | 1/6 | 4-0-0",
+      "2026-07-06 | SideQuest weekly | Wiaczasłau Kukhtsiuk | 2/5 | 2-1-0"
+    ]
+  },
+  "death-taxes": {
+    "name": "Death & Taxes (W)",
+    "played": "3 (4.29%)",
+    "record": "5-5-0 (50%)",
+    "places": "1st 0, 2nd 1",
+    "pilots": [
+      "Marcin Kowalski | 3 | best 2 | 5-5-0 | 50%"
+    ],
+    "results": [
+      "2026-08-03 | SideQuest weekly | Marcin Kowalski | 5/5 | 1-2-0",
+      "2026-07-20 | SideQuest weekly | Marcin Kowalski | 3/4 | 2-1-0",
+      "2026-07-18 | Futurex monthly | Marcin Kowalski | 2/6 | 2-2-0"
+    ]
+  },
+  "stiflenought": {
+    "name": "Stiflenought (U)",
+    "played": "3 (4.29%)",
+    "record": "3-8-0 (27.27%)",
+    "places": "1st 0, 2nd 0",
+    "pilots": [
+      "Grzegorz Talewski | 3 | best 6 | 3-8-0 | 27.27%"
+    ],
+    "results": [
+      "2026-08-30 | SideQuest weekly | Grzegorz Talewski | 10/10 | 0-4-0",
+      "2026-08-24 | SideQuest weekly | Grzegorz Talewski | 7/11 | 2-2-0",
+      "2026-08-17 | SideQuest weekly | Grzegorz Talewski | 6/8 | 1-2-0"
+    ]
+  },
+  "finkula": {
+    "name": "Finkula (UWB)",
+    "played": "2 (2.86%)",
+    "record": "2-5-0 (28.57%)",
+    "places": "1st 0, 2nd 0",
+    "pilots": [
+      "Damian Kraśny | 1 | best 6 | 1-2-0 | 33.33%",
+      "Piotr Orłowski | 1 | best 8 | 1-3-0 | 25%"
+    ],
+    "results": [
+      "2026-09-21 | SideQuest weekly | Damian Kraśny | 6/8 | 1-2-0",
+      "2026-08-30 | SideQuest weekly | Piotr Orłowski | 8/10 | 1-3-0"
+    ]
+  },
+  "landstill": {
+    "name": "Landstill (UW)",
+    "played": "2 (2.86%)",
+    "record": "4-3-0 (57.14%)",
+    "places": "1st 0, 2nd 1",
+    "pilots": [
+      "Marek Pałub... | 1 | best 2 | 2-1-0 | 66.67%",
+      "Janusz Bułakowski | 1 | best 6 | 2-2-0 | 50%"
+    ],
+    "results": [
+      "2026-08-30 | SideQuest weekly | Janusz Bułakowski | 6/10 | 2-2-0",
+      "2026-08-17 | SideQuest weekly | Marek Pałub... | 2/8 | 2-1-0"
+    ]
+  },
+  "mono-black-control": {
+    "name": "Mono Black Control (B)",
+    "played": "2 (2.86%)",
+    "record": "2-5-0 (28.57%)",
+    "places": "1st 0, 2nd 0",
+    "pilots": [
+      "Piotr Zieliński | 2 | best 8 | 2-5-0 | 28.57%"
+    ],
+    "results": [
+      "2026-08-24 | SideQuest weekly | Piotr Zieliński | 8/11 | 2-2-0",
+      "2026-08-17 | SideQuest weekly | Piotr Zieliński | 8/8 | 0-3-0"
+    ]
+  },
+  "monoblack": {
+    "name": "Monoblack (B)",
+    "played": "2 (2.86%)",
+    "record": "2-6-0 (25%)",
+    "places": "1st 0, 2nd 0",
+    "pilots": [
+      "Piotr Zieliński | 2 | best 6 | 2-6-0 | 25%"
+    ],
+    "results": [
+      "2026-08-30 | SideQuest weekly | Piotr Zieliński | 9/10 | 1-3-0",
+      "2026-07-18 | Futurex monthly | Piotr Zieliński | 6/6 | 1-3-0"
+    ]
+  },
+  "stasis": {
+    "name": "Stasis (U)",
+    "played": "2 (2.86%)",
+    "record": "4-1-2 (71.43%)",
+    "places": "1st 0, 2nd 0",
+    "pilots": [
+      "Wojciech Ćwikliński | 1 | best 3 | 2-1-0 | 66.67%",
+      "Janusz Bułakowski | 1 | best 4 | 2-0-2 | 75%"
+    ],
+    "results": [
+      "2026-08-24 | SideQuest weekly | Janusz Bułakowski | 4/11 | 2-0-2",
+      "2026-07-06 | SideQuest weekly | Wojciech Ćwikliński | 3/5 | 2-1-0"
+    ]
+  },
+  "terraoath": {
+    "name": "TerraOath (GWr)",
+    "played": "2 (2.86%)",
+    "record": "3-2-2 (57.14%)",
+    "places": "1st 1, 2nd 0",
+    "pilots": [
+      "Jakub Rąbalsky | 2 | best 1 | 3-2-2 | 57.14%"
+    ],
+    "results": [
+      "2026-08-17 | SideQuest weekly | Jakub Rąbalsky | 1/8 | 2-0-1",
+      "2026-08-10 | SideQuest weekly | Jakub Rąbalsky | 5/5 | 1-2-1"
+    ]
+  },
+  "bw-control": {
+    "name": "BW Control (WB)",
+    "played": "1 (1.43%)",
+    "record": "3-0-0 (100%)",
+    "places": "1st 1, 2nd 0",
+    "pilots": [
+      "Wiaczasłau Kukhtsiuk | 1 | best 1 | 3-0-0 | 100%"
+    ],
+    "results": [
+      "2026-08-03 | SideQuest weekly | Wiaczasłau Kukhtsiuk | 1/5 | 3-0-0"
+    ]
+  },
+  "contamination": {
+    "name": "Contamination (B)",
+    "played": "1 (1.43%)",
+    "record": "1-2-0 (33.33%)",
+    "places": "1st 0, 2nd 0",
+    "pilots": [
+      "Piotr Zieliński | 1 | best 5 | 1-2-0 | 33.33%"
+    ],
+    "results": [
+      "2026-09-21 | SideQuest weekly | Piotr Zieliński | 5/8 | 1-2-0"
+    ]
+  },
+  "cradle-control": {
+    "name": "Cradle Control (Gr)",
+    "played": "1 (1.43%)",
+    "record": "1-0-2 (66.67%)",
+    "places": "1st 0, 2nd 0",
+    "pilots": [
+      "Michał Sękiewicz | 1 | best 4 | 1-0-2 | 66.67%"
+    ],
+    "results": [
+      "2026-08-17 | SideQuest weekly | Michał Sękiewicz | 4/8 | 1-0-2"
+    ]
+  },
+  "enchantress": {
+    "name": "Enchantress (GW)",
+    "played": "1 (1.43%)",
+    "record": "2-2-0 (50%)",
+    "places": "1st 0, 2nd 0",
+    "pilots": [
+      "Piotr Orłowski | 1 | best 5 | 2-2-0 | 50%"
+    ],
+    "results": [
+      "2026-08-24 | SideQuest weekly | Piotr Orłowski | 5/11 | 2-2-0"
+    ]
+  },
+  "gro-a-tog": {
+    "name": "Gro-a-tog (WUBG)",
+    "played": "1 (1.43%)",
+    "record": "2-1-0 (66.67%)",
+    "places": "1st 0, 2nd 1",
+    "pilots": [
+      "Wojciech Ćwikliński | 1 | best 2 | 2-1-0 | 66.67%"
+    ],
+    "results": [
+      "2026-08-03 | SideQuest weekly | Wojciech Ćwikliński | 2/5 | 2-1-0"
+    ]
+  },
+  "hfeb": {
+    "name": "hFEB (BGuw)",
+    "played": "1 (1.43%)",
+    "record": "3-0-0 (100%)",
+    "places": "1st 1, 2nd 0",
+    "pilots": [
+      "Piotr Orłowski | 1 | best 1 | 3-0-0 | 100%"
+    ],
+    "results": [
+      "2026-09-14 | SideQuest weekly | Piotr Orłowski | 1/8 | 3-0-0"
+    ]
+  },
+  "monoblack-ponza": {
+    "name": "MonoBlack Ponza (B)",
+    "played": "1 (1.43%)",
+    "record": "1-2-0 (33.33%)",
+    "places": "1st 0, 2nd 0",
+    "pilots": [
+      "Piotr Zieliński | 1 | best 6 | 1-2-0 | 33.33%"
+    ],
+    "results": [
+      "2026-09-14 | SideQuest weekly | Piotr Zieliński | 6/8 | 1-2-0"
+    ]
+  },
+  "monored-ponza": {
+    "name": "MonoRed Ponza (R)",
+    "played": "1 (1.43%)",
+    "record": "2-2-0 (50%)",
+    "places": "1st 0, 2nd 0",
+    "pilots": [
+      "Piotr Orłowski | 1 | best 3 | 2-2-0 | 50%"
+    ],
+    "results": [
+      "2026-08-10 | SideQuest weekly | Piotr Orłowski | 3/5 | 2-2-0"
+    ]
+  },
+  "oath-control": {
+    "name": "Oath Control (UWG)",
+    "played": "1 (1.43%)",
+    "record": "2-1-1 (62.5%)",
+    "places": "1st 0, 2nd 0",
+    "pilots": [
+      "Jakub Szewczyk | 1 | best 3 | 2-1-1 | 62.5%"
+    ],
+    "results": [
+      "2026-08-30 | SideQuest weekly | Jakub Szewczyk | 3/10 | 2-1-1"
+    ]
+  },
+  "oath-ponza": {
+    "name": "Oath Ponza (GW)",
+    "played": "1 (1.43%)",
+    "record": "0-3-0 (0%)",
+    "places": "1st 0, 2nd 0",
+    "pilots": [
+      "Jakub Rąbalsky | 1 | best 8 | 0-3-0 | 0%"
+    ],
+    "results": [
+      "2026-09-14 | SideQuest weekly | Jakub Rąbalsky | 8/8 | 0-3-0"
+    ]
+  },
+  "oath-stasis": {
+    "name": "Oath Stasis (UG)",
+    "played": "1 (1.43%)",
+    "record": "1-3-0 (25%)",
+    "places": "1st 0, 2nd 0",
+    "pilots": [
+      "Wojciech Ćwikliński | 1 | best 11 | 1-3-0 | 25%"
+    ],
+    "results": [
+      "2026-08-24 | SideQuest weekly | Wojciech Ćwikliński | 11/11 | 1-3-0"
+    ]
+  },
+  "pattern-rector": {
+    "name": "Pattern Rector (WUB)",
+    "played": "1 (1.43%)",
+    "record": "2-1-0 (66.67%)",
+    "places": "1st 0, 2nd 0",
+    "pilots": [
+      "Marcin Kowalski | 1 | best 3 | 2-1-0 | 66.67%"
+    ],
+    "results": [
+      "2026-08-17 | SideQuest weekly | Marcin Kowalski | 3/8 | 2-1-0"
+    ]
+  },
+  "pit-rack": {
+    "name": "Pit Rack (B)",
+    "played": "1 (1.43%)",
+    "record": "2-2-0 (50%)",
+    "places": "1st 0, 2nd 0",
+    "pilots": [
+      "Damian Kraśny | 1 | best 5 | 2-2-0 | 50%"
+    ],
+    "results": [
+      "2026-08-30 | SideQuest weekly | Damian Kraśny | 5/10 | 2-2-0"
+    ]
+  },
+  "reanimator": {
+    "name": "Reanimator (UBR)",
+    "played": "1 (1.43%)",
+    "record": "2-2-0 (50%)",
+    "places": "1st 0, 2nd 0",
+    "pilots": [
+      "Damian Kraśny | 1 | best 4 | 2-2-0 | 50%"
+    ],
+    "results": [
+      "2026-08-10 | SideQuest weekly | Damian Kraśny | 4/5 | 2-2-0"
+    ]
+  },
+  "rg-aggro": {
+    "name": "RG Aggro (RG)",
+    "played": "1 (1.43%)",
+    "record": "2-2-0 (50%)",
+    "places": "1st 0, 2nd 0",
+    "pilots": [
+      "Adam Modrzejewski | 1 | best 4 | 2-2-0 | 50%"
+    ],
+    "results": [
+      "2026-07-18 | Futurex monthly | Adam Modrzejewski | 4/6 | 2-2-0"
+    ]
+  },
+  "sligh": {
+    "name": "Sligh (R)",
+    "played": "1 (1.43%)",
+    "record": "1-2-0 (33.33%)",
+    "places": "1st 0, 2nd 0",
+    "pilots": [
+      "Amadeusz Sztangierski | 1 | best 5 | 1-2-0 | 33.33%"
+    ],
+    "results": [
+      "2026-09-14 | SideQuest weekly | Amadeusz Sztangierski | 5/8 | 1-2-0"
+    ]
+  },
+  "sneak-and-show": {
+    "name": "Sneak and Show (UR)",
+    "played": "1 (1.43%)",
+    "record": "1-2-0 (33.33%)",
+    "places": "1st 0, 2nd 0",
+    "pilots": [
+      "Damian Kraśny | 1 | best 5 | 1-2-0 | 33.33%"
+    ],
+    "results": [
+      "2026-07-06 | SideQuest weekly | Damian Kraśny | 5/5 | 1-2-0"
+    ]
+  },
+  "survival-infestation": {
+    "name": "Survival Infestation (BG)",
+    "played": "1 (1.43%)",
+    "record": "1-2-0 (33.33%)",
+    "places": "1st 0, 2nd 0",
+    "pilots": [
+      "Janusz Bułakowski | 1 | best 4 | 1-2-0 | 33.33%"
+    ],
+    "results": [
+      "2026-08-03 | SideQuest weekly | Janusz Bułakowski | 4/5 | 1-2-0"
+    ]
+  },
+  "terrageddon": {
+    "name": "TerraGeddon (GW)",
+    "played": "1 (1.43%)",
+    "record": "2-2-0 (50%)",
+    "places": "1st 0, 2nd 0",
+    "pilots": [
+      "Paweł Pidsudko | 1 | best 6 | 2-2-0 | 50%"
+    ],
+    "results": [
+      "2026-08-24 | SideQuest weekly | Paweł Pidsudko | 6/11 | 2-2-0"
+    ]
+  },
+  "terraoath-speculation": {
+    "name": "TerraOath Speculation (GWru)",
+    "played": "1 (1.43%)",
+    "record": "3-0-1 (87.5%)",
+    "places": "1st 1, 2nd 0",
+    "pilots": [
+      "Andrzej Pracki | 1 | best 1 | 3-0-1 | 87.5%"
+    ],
+    "results": [
+      "2026-08-24 | SideQuest weekly | Andrzej Pracki | 1/11 | 3-0-1"
+    ]
+  },
+  "uwr-solution": {
+    "name": "UWR Solution (UWR)",
+    "played": "1 (1.43%)",
+    "record": "2-1-0 (66.67%)",
+    "places": "1st 0, 2nd 0",
+    "pilots": [
+      "Wiaczasłau Kukhtsiuk | 1 | best 4 | 2-1-0 | 66.67%"
+    ],
+    "results": [
+      "2026-09-14 | SideQuest weekly | Wiaczasłau Kukhtsiuk | 4/8 | 2-1-0"
+    ]
+  }
+}

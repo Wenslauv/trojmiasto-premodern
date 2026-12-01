@@ -1,8 +1,9 @@
+import { Link } from 'react-router-dom';
+import { cardArt } from '../lib/cardArt';
 import { getDecksList } from '../lib/data';
 import { ErrorMessage, Loading } from '../components/Status';
+import Trophy from '../components/Trophy';
 import { useData } from '../lib/useData';
-
-const art = (cardId: string) => `${import.meta.env.BASE_URL}resources/cards/original/${cardId}.jpg`;
 
 function DecksPage() {
   const state = useData(getDecksList, []);
@@ -14,10 +15,16 @@ function DecksPage() {
     <section>
       <h2>Decks</h2>
       <ul className="deck-tiles">
-        {state.data.map(({ name, card }) => (
-          <li key={name} className="deck-tile" title={card ? `${card.name}, art by ${card.artist}` : undefined}>
-            <span className="deck-tile-art">{card && <img src={art(card.id)} alt={card.name} loading="lazy" />}</span>
-            <span className="deck-tile-name">{name}</span>
+        {state.data.map(({ id, name, played, golds, card }) => (
+          <li key={id}>
+            <Link to={`/deck/${id}`} className="deck-tile" title={card ? `${card.name}, art by ${card.artist}` : undefined}>
+              <span className="deck-tile-art">{card && <img src={cardArt(card.id)} alt={card.name} loading="lazy" />}</span>
+              <span className="deck-tile-name">{name}</span>
+              <span className="deck-tile-info">
+                <span>played {played}</span>
+                {golds > 0 && <Trophy place={1} count={golds} />}
+              </span>
+            </Link>
           </li>
         ))}
       </ul>

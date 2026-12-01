@@ -1,4 +1,4 @@
-import type { DeckListItem, EventItem, EventsIndexItem, PlayerDetail, PlayerListItem } from '../types';
+import type { DeckDetail, DeckListItem, EventItem, EventsIndexItem, PlayerDetail, PlayerListItem } from '../types';
 
 // The site only loads files prepared by scripts/generate-data.mjs; nothing is computed here.
 
@@ -7,7 +7,7 @@ export { matchWinPercent } from './stats';
 
 const cache = new Map<string, unknown>();
 
-// Returns undefined for a missing file (unknown event or player id).
+// Returns undefined for a missing file (unknown event, player or deck id).
 async function fetchJson<T>(path: string): Promise<T | undefined> {
   if (cache.has(path)) return cache.get(path) as T;
   const response = await fetch(`${import.meta.env.BASE_URL}${path}`);
@@ -44,4 +44,8 @@ export function getPlayerById(id: string): Promise<PlayerDetail | undefined> {
 
 export function getDecksList(): Promise<DeckListItem[]> {
   return fetchRequired<DeckListItem[]>('data/decks.json');
+}
+
+export function getDeckById(id: string): Promise<DeckDetail | undefined> {
+  return fetchJson<DeckDetail>(`data/deck/${encodeURIComponent(id)}.json`);
 }

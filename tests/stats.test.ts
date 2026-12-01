@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { formatDate, formatRecord } from '../src/lib/format.ts';
-import { buildDecksList, buildPlayerDetail, buildPlayersList, matchWinPercent } from '../src/lib/stats.ts';
+import { buildDeckDetail, buildDecksList, buildPlayerDetail, buildPlayersList, matchWinPercent } from '../src/lib/stats.ts';
 import type { EventItem, RecordStat, Standing } from '../src/types.ts';
 
 const rec = (wins: number, losses: number, draws = 0): RecordStat => ({ wins, losses, draws });
@@ -117,25 +117,61 @@ describe('buildPlayersList', () => {
   });
 });
 
-describe('buildDecksList', () => {
-  const withDeck = (row: Standing, name: string): Standing => ({ ...row, deck: { name, colors: 'U' } });
+describe('decks', () => {
+  const registry = ['Elves', 'Goblins', 'Never Played', 'Stasis', 'Unknown Deck'].map((name) => ({
+    id: name.toLowerCase().replace(' ', '-'),
+    name,
+    colors: 'U',
+  }));
+  const row = (player: [id: string, name: string], rank: number, deck: string, match: RecordStat): Standing => ({
+    ...standing(...player, match),
+    rank,
+    deck: { name: deck, colors: 'U' },
+  });
+  const jan: [string, string] = ['jan-nowak', 'Jan Nowak'];
+  const ola: [string, string] = ['ola-kot', 'Ola Kot'];
+  const events = [
+    event('e1', '2026-01-01', [row(jan, 1, 'Stasis', rec(3, 0)), row(ola, 2, 'Unknown Deck', rec(0, 3))]),
+    event('e2', '2026-02-01', [row(ola, 1, 'Goblins', rec(2, 0, 1)), row(jan, 2, 'Goblins', rec(1, 2))]),
+    event('e3', '2026-03-01', [row(jan, 1, 'Elves', rec(2, 1)), row(ola, 2, 'Goblins', rec(1, 2))]),
+  ];
 
-  test('counts decks over all events, most played first, then by name, without "Unknown Deck"', () => {
-    const jan = standing('jan-nowak', 'Jan Nowak', rec(1, 1));
-    const ola = standing('ola-kot', 'Ola Kot', rec(1, 1));
-    const events = [
-      event('e1', '2026-01-01', [withDeck(jan, 'Stasis'), withDeck(ola, 'Unknown Deck')]),
-      event('e2', '2026-02-01', [withDeck(jan, 'Goblins'), withDeck(ola, 'Unknown Deck')]),
-      event('e3', '2026-03-01', [withDeck(jan, 'Goblins'), withDeck(ola, 'Elves')]),
-    ];
+  test('buildDecksList: most played first, then by name, only played decks and without "Unknown Deck"', () => {
     assert.deepEqual(
-      buildDecksList(events).map((deck) => [deck.name, deck.played]),
+      buildDecksList(events, registry).map((deck) => [deck.id, deck.name, deck.played, deck.golds]),
       [
-        ['Goblins', 2],
-        ['Elves', 1],
-        ['Stasis', 1],
+        ['goblins', 'Goblins', 3, 1],
+        ['elves', 'Elves', 1, 1],
+        ['stasis', 'Stasis', 1, 1],
       ],
     );
+  });
+
+  test('buildDeckDetail: totals, pilots by times played, results newest first', () => {
+    const detail = buildDeckDetail(events, registry[1])!;
+    assert.deepEqual(
+      [detail.played, detail.playedPercent, detail.match, detail.matchWinPercent, detail.golds, detail.silvers],
+      [3, 60, rec(4, 4, 1), 50, 1, 2],
+    );
+    assert.deepEqual(
+      detail.pilots.map((pilot) => [pilot.playerId, pilot.played, pilot.bestRank, pilot.match, pilot.matchWinPercent]),
+      [
+        ['ola-kot', 2, 1, rec(3, 2, 1), 58.33],
+        ['jan-nowak', 1, 2, rec(1, 2), 33.33],
+      ],
+    );
+    assert.deepEqual(
+      detail.results.map((result) => [result.eventId, result.playerId, result.rankDisplay]),
+      [
+        ['e3', 'ola-kot', '2/2'],
+        ['e2', 'ola-kot', '1/2'],
+        ['e2', 'jan-nowak', '2/2'],
+      ],
+    );
+  });
+
+  test('buildDeckDetail: nothing for a deck nobody played', () => {
+    assert.equal(buildDeckDetail(events, registry[2]), undefined);
   });
 });
 

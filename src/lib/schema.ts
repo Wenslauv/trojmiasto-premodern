@@ -12,6 +12,8 @@ export const recordSchema = z.strictObject({
 });
 
 export const deckRefSchema = z.strictObject({
+  // Id of the deck's page; set by scripts/generate-data.mjs, absent for "Unknown Deck".
+  id: nonEmptyString.optional(),
   name: nonEmptyString,
   colors: nonEmptyString,
 });

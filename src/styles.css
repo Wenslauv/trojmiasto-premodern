@@ -24,6 +24,9 @@
   --neutral-text: #7a5a10;
   --bad-bg: #f7e3df;
   --bad-text: #8a3420;
+
+  --gold: #e2b04a;
+  --silver: #cfd0d3;
 }
 
 * {
@@ -281,7 +284,10 @@ tbody tr:last-child td {
 .deck-tile {
   display: flex;
   flex-direction: column;
+  height: 100%;
   overflow: hidden;
+  color: inherit;
+  text-decoration: none;
   border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--surface);
@@ -309,11 +315,152 @@ tbody tr:last-child td {
   filter: none;
 }
 
+.deck-tile:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .deck-tile-name {
-  padding: 12px 16px;
+  padding: 12px 16px 2px;
   font-family: 'Fraunces', Georgia, serif;
   font-weight: 700;
   font-size: 1.05rem;
+}
+
+.deck-tile-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 34px;
+  margin-top: auto;
+  padding: 0 16px 12px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.trophy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.trophy-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35em;
+  height: 1.35em;
+  border-radius: 50%;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+.trophy-mark-1 {
+  background: var(--gold);
+  color: var(--accent-ink);
+}
+
+.trophy-mark-2 {
+  background: var(--silver);
+  color: var(--text);
+}
+
+.deck-head-with-art {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.deck-head-figure {
+  margin: 0;
+}
+
+.deck-head-figure figcaption {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.deck-head-art {
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.deck-head-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Hides the edges of the scan. */
+  transform: scale(1.04);
+}
+
+.deck-head-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  font-size: 40px;
+}
+
+.deck-head-name .mana-pip {
+  width: 26px;
+  height: 26px;
+}
+
+.deck-head-name .mana-pip-splash {
+  width: 18px;
+  height: 18px;
+}
+
+.deck-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.deck-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 140px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.deck-fact-label {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.deck-fact-value {
+  display: flex;
+  gap: 14px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.deck-fact-value .trophy-mark {
+  font-size: 0.7em;
+}
+
+.deck-fact-note {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.deck-head ~ h3 {
+  margin: 32px 0 12px;
+  font-size: 22px;
 }
 
 .deck-stats {
@@ -342,7 +489,7 @@ tbody tr:last-child td {
   color: var(--text-secondary);
 }
 
-.deck-stat-winrate {
+.winrate-badge {
   padding: 2px 8px;
   border-radius: 6px;
   font-weight: 700;
@@ -408,8 +555,22 @@ tbody tr:last-child td {
   }
 
   .deck-tile-name {
-    padding: 8px 12px;
+    padding: 8px 12px 2px;
     font-size: 0.95rem;
+  }
+
+  .deck-tile-info {
+    padding: 0 12px 8px;
+  }
+
+  .deck-head-with-art {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .deck-fact {
+    flex: 1 1 130px;
+    min-width: 0;
   }
 }
 

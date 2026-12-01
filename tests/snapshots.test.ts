@@ -6,7 +6,7 @@ import path from 'node:path';
 import { after, before, test } from 'node:test';
 import { formatRecord } from '../src/lib/format.ts';
 import { matchWinPercent } from '../src/lib/stats.ts';
-import type { EventItem, EventsIndexItem, PlayerDetail, PlayerListItem } from '../src/types.ts';
+import type { DeckDetail, DeckListItem, EventItem, EventsIndexItem, PlayerDetail, PlayerListItem } from '../src/types.ts';
 import { matchSnapshot } from './helpers/snapshot.ts';
 
 // Snapshots of the numbers the site shows. They are computed from frozen copies of the event
@@ -79,6 +79,41 @@ test('site: player details', () => {
   }
 
   matchSnapshot('site-player-details', details);
+});
+
+test('site: deck details', () => {
+  const details: Record<string, unknown> = {};
+
+  for (const { id, played, golds } of readGenerated('decks.json') as DeckListItem[]) {
+    const deck: DeckDetail = readGenerated(`deck/${id}.json`);
+    assert.deepEqual([deck.played, deck.golds], [played, golds]);
+    details[id] = {
+      name: `${deck.name} (${deck.colors})`,
+      played: `${deck.played} (${deck.playedPercent}%)`,
+      record: `${formatRecord(deck.match)} (${deck.matchWinPercent}%)`,
+      places: `1st ${deck.golds}, 2nd ${deck.silvers}`,
+      pilots: deck.pilots.map(
+        (pilot) =>
+          `${pilot.playerName} | ${pilot.played} | best ${pilot.bestRank} | ${formatRecord(pilot.match)} | ${pilot.matchWinPercent}%`,
+      ),
+      results: deck.results.map(
+        (row) => `${row.date} | ${row.eventName} | ${row.playerName} | ${row.rankDisplay} | ${formatRecord(row.match)}`,
+      ),
+    };
+  }
+
+  matchSnapshot('site-deck-details', details);
+});
+
+test('generate-data: only known decks have an id in the standings', () => {
+  const ids = new Set((readGenerated('decks.json') as DeckListItem[]).map((deck) => deck.id));
+  for (const { id } of eventsIndex) {
+    const event: EventItem = readGenerated(`event/${id}.json`);
+    for (const { deck } of event.standings) {
+      assert.equal(deck.id !== undefined, deck.name !== 'Unknown Deck', `${event.id}: ${deck.name}`);
+      assert.ok(deck.id === undefined || ids.has(deck.id));
+    }
+  }
 });
 
 test('generate-data: event pages use registry names and colors', () => {

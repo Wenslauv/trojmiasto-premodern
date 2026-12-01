@@ -1,6 +1,16 @@
 // Pure statistics shared by the site build (scripts/generate-data.mjs) and tests.
 // No value imports: the build runs this file directly with Node's type stripping.
-import type { DeckListItem, EventItem, EventsIndexItem, PlayerDeckStat, PlayerDetail, PlayerListItem, RecordStat } from '../types';
+import type {
+  DeckDetail,
+  DeckListItem,
+  DeckPilot,
+  EventItem,
+  EventsIndexItem,
+  PlayerDeckStat,
+  PlayerDetail,
+  PlayerListItem,
+  RecordStat,
+} from '../types';
 
 function mergeRecord(left: RecordStat, right: RecordStat): RecordStat {
   return {
@@ -249,16 +259,83 @@ export function buildEventsIndex(events: EventItem[]): EventsIndexItem[] {
   });
 }
 
+type RegistryDeck = { id: string; name: string; colors: string };
+
 // Every known deck, most played over all events first; equally played decks by name.
-export function buildDecksList(events: EventItem[]): DeckListItem[] {
-  const played = new Map<string, number>();
+export function buildDecksList(events: EventItem[], registry: RegistryDeck[]): DeckListItem[] {
+  const stats = new Map<string, { played: number; golds: number }>();
   for (const event of events) {
-    for (const { deck } of event.standings) {
-      if (isUnknownDeckName(deck.name)) continue;
-      played.set(deck.name, (played.get(deck.name) ?? 0) + 1);
+    for (const { deck, rank } of event.standings) {
+      const current = stats.get(deck.name) ?? { played: 0, golds: 0 };
+      current.played += 1;
+      if (rank === 1) current.golds += 1;
+      stats.set(deck.name, current);
     }
   }
-  return [...played]
-    .map(([name, count]) => ({ name, played: count, card: null }))
+
+  return registry
+    .flatMap(({ id, name }) => {
+      const deck = stats.get(name);
+      return deck && !isUnknownDeckName(name) ? [{ id, name, ...deck, card: null }] : [];
+    })
     .sort((a, b) => b.played - a.played || a.name.localeCompare(b.name));
+}
+
+// Who played the deck, when and with what result; undefined when nobody did.
+export function buildDeckDetail(events: EventItem[], deck: RegistryDeck): DeckDetail | undefined {
+  const pilots = new Map<string, DeckPilot>();
+  const results: DeckDetail['results'] = [];
+  let match: RecordStat = { wins: 0, losses: 0, draws: 0 };
+  let knownDecks = 0;
+
+  for (const event of events) {
+    for (const row of event.standings) {
+      if (isUnknownDeckName(row.deck.name)) continue;
+      knownDecks += 1;
+      if (row.deck.name !== deck.name) continue;
+
+      match = mergeRecord(match, row.match);
+      const pilot = pilots.get(row.playerId);
+      const pilotMatch = pilot ? mergeRecord(pilot.match, row.match) : row.match;
+      pilots.set(row.playerId, {
+        playerId: row.playerId,
+        playerName: row.playerName,
+        played: (pilot?.played ?? 0) + 1,
+        bestRank: Math.min(pilot?.bestRank ?? row.rank, row.rank),
+        match: pilotMatch,
+        matchWinPercent: Number(matchWinPercent(pilotMatch).toFixed(2)),
+      });
+      results.push({
+        eventId: event.id,
+        eventName: event.name,
+        date: event.date,
+        place: event.place,
+        playerId: row.playerId,
+        playerName: row.playerName,
+        points: row.points,
+        rank: row.rank,
+        rankDisplay: `${row.rank}/${event.standings.length}`,
+        match: row.match,
+      });
+    }
+  }
+
+  if (results.length === 0) return undefined;
+
+  return {
+    id: deck.id,
+    name: deck.name,
+    colors: deck.colors,
+    card: null,
+    played: results.length,
+    playedPercent: Number(((results.length / knownDecks) * 100).toFixed(2)),
+    match,
+    matchWinPercent: Number(matchWinPercent(match).toFixed(2)),
+    golds: results.filter((row) => row.rank === 1).length,
+    silvers: results.filter((row) => row.rank === 2).length,
+    pilots: [...pilots.values()].sort(
+      (a, b) => b.played - a.played || a.bestRank - b.bestRank || a.playerName.localeCompare(b.playerName),
+    ),
+    results: results.sort((a, b) => b.date.localeCompare(a.date) || a.rank - b.rank),
+  };
 }

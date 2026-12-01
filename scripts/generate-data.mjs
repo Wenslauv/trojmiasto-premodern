@@ -5,7 +5,7 @@ import { loadEvents } from './lib/event-store.mjs';
 import { assertKnownPlayerIds, loadPlayers } from './lib/players.mjs';
 import { cardArtPath, cardId, loadCards } from './lib/cards.mjs';
 import { DECK_ICONS_DIR, loadDecks } from './lib/decks.mjs';
-import { buildDecksList, buildEventsIndex, buildPlayerDetail, buildPlayersList } from '../src/lib/stats.ts';
+import { buildDeckDetail, buildDecksList, buildEventsIndex, buildPlayerDetail, buildPlayersList } from '../src/lib/stats.ts';
 
 // Builds everything the site shows into public/data, so the browser only loads ready files:
 //   events-index.json   list of events (Events page)
@@ -13,6 +13,7 @@ import { buildDecksList, buildEventsIndex, buildPlayerDetail, buildPlayersList }
 //   players.json        list of players (Players page)
 //   player/<id>.json    one player with history and deck stats (Player page)
 //   decks.json          list of decks, most played first (Decks page)
+//   deck/<id>.json      one deck with its pilots and results (Deck page)
 // With --check it only validates the data and runs the calculations, writing nothing.
 
 const root = process.cwd();
@@ -39,6 +40,17 @@ async function main() {
     }
   }
 
+  // Only decks with a page get an id in the standings ("Unknown Deck" has none).
+  const decks = await loadDecks(root);
+  const decksList = buildDecksList(events, decks);
+  const deckIds = new Map(decksList.map((deck) => [deck.name, deck.id]));
+  for (const event of events) {
+    for (const row of event.standings) {
+      const id = deckIds.get(row.deck.name);
+      if (id) row.deck = { id, ...row.deck };
+    }
+  }
+
   const eventsIndex = buildEventsIndex(events);
   const players = buildPlayersList(events);
   const playerDetails = players.map((player) => {
@@ -47,8 +59,14 @@ async function main() {
     return detail;
   });
 
-  const decks = await loadDecks(root);
-  const decksList = buildDecksList(events);
+  const deckDetails = decksList.map(({ id }) => {
+    const detail = buildDeckDetail(
+      events,
+      decks.find((deck) => deck.id === id),
+    );
+    if (!detail) throw new Error(`Cannot build deck page for ${id}.`);
+    return detail;
+  });
 
   // Signature cards are listed in the deck registry; each must be downloaded with its art.
   const cards = new Map((await loadCards(root)).map((card) => [card.id, card]));
@@ -64,7 +82,7 @@ async function main() {
     }
     cardsByDeck.set(deck.name, { id: card.id, name: card.name, artist: card.artist });
   }
-  for (const deck of decksList) {
+  for (const deck of [...decksList, ...deckDetails]) {
     deck.card = cardsByDeck.get(deck.name) ?? null;
   }
 
@@ -93,8 +111,11 @@ async function main() {
     await writeJson(`player/${detail.id}.json`, detail);
   }
   await writeJson('decks.json', decksList);
+  for (const detail of deckDetails) {
+    await writeJson(`deck/${detail.id}.json`, detail);
+  }
 
-  console.log(`Generated public/data: ${events.length} events, ${players.length} players.`);
+  console.log(`Generated public/data: ${events.length} events, ${players.length} players, ${decksList.length} decks.`);
 }
 
 main().catch((error) => {

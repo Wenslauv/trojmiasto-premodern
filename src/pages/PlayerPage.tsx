@@ -1,15 +1,11 @@
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { formatDate, formatRecord, getPlayerById, matchWinPercent } from '../lib/data';
+import DeckLink from '../components/DeckLink';
 import EventName from '../components/EventName';
 import ManaPips from '../components/ManaPips';
 import { ErrorMessage, Loading } from '../components/Status';
+import WinrateBadge from '../components/WinrateBadge';
 import { useData } from '../lib/useData';
-
-function getWinrateTone(value: number): string {
-  if (value > 55) return 'winrates-good';
-  if (value < 45) return 'winrates-bad';
-  return 'winrates-neutral';
-}
 
 function formatRecordTotal(record: { wins: number; losses: number; draws: number }): string {
   return `total ${record.wins + record.losses + record.draws}`;
@@ -69,9 +65,7 @@ function PlayerPage() {
                   <ManaPips colors={row.deck.colors} />
                 </td>
                 <td>
-                  <Link className="link-btn" to="/decks">
-                    {row.deck.name}
-                  </Link>
+                  <DeckLink deck={row.deck} />
                 </td>
                 <td>{formatRecord(row.match)}</td>
               </tr>
@@ -85,9 +79,7 @@ function PlayerPage() {
         {player.deckStats.map((deck) => (
           <div className="deck-stat-block" key={deck.deckName}>
             <span className="deck-stat-name">{deck.deckName}</span>
-            <span className={`deck-stat-winrate ${getWinrateTone(deck.matchWinPercent)}`}>
-              {deck.matchWinPercent.toFixed(2)}%
-            </span>
+            <WinrateBadge value={deck.matchWinPercent} />
             <span className="deck-stat-record">
               {formatRecord(deck.match)} ({formatRecordTotal(deck.match)})
             </span>
