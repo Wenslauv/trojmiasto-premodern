@@ -2,7 +2,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { normalizeText, uniqueSlug } from './players.mjs';
 
-// data/decks.json is the registry of decks: [{ id, name, colors, aliases? }].
+// data/decks.json is the registry of decks: [{ id, name, colors, card?, aliases? }].
+// card is the name of the deck's signature card; its art is the deck's tile on the Decks page.
 // Event files reference a deck by name (any letter case, or an alias);
 // the displayed name and the colors always come from the registry.
 export const DECKS_PATH = 'data/decks.json';
@@ -36,6 +37,9 @@ export function validateDecks(decks) {
     if (typeof deck.colors !== 'string' || deck.colors.trim() === '') throw new Error(`Deck "${deck.id}" must have colors.`);
     if (deck.aliases !== undefined && !(Array.isArray(deck.aliases) && deck.aliases.every((a) => typeof a === 'string'))) {
       throw new Error(`Deck "${deck.id}": aliases must be an array of strings.`);
+    }
+    if (deck.card !== undefined && !(typeof deck.card === 'string' && deck.card.trim() !== '')) {
+      throw new Error(`Deck "${deck.id}": card must be a card name, e.g. "Oath of Druids".`);
     }
     if (deck.icon !== undefined && !(typeof deck.icon === 'string' && ICON_PATTERN.test(deck.icon))) {
       throw new Error(`Deck "${deck.id}": icon must be a file name in ${DECK_ICONS_DIR}, e.g. "${deck.id}.png".`);
