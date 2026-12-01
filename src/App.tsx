@@ -1,4 +1,5 @@
-import { Navigate, NavLink, Route, Routes } from 'react-router-dom';
+import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import HomePage from './pages/HomePage';
 import EventsPage from './pages/EventsPage';
 import PlayersPage from './pages/PlayersPage';
 import PlayerPage from './pages/PlayerPage';
@@ -6,22 +7,29 @@ import EventPage from './pages/EventPage';
 import DecksPage from './pages/DecksPage';
 
 function App() {
+  const isHome = useLocation().pathname === '/';
+
   return (
     <div className="app-shell">
       <header className="topbar">
         <h1 className="brand">
-          <span>Trojmiasto</span>
-          <span className="brand-format">Premodern</span>
+          <Link to="/" className="brand-link">
+            <span>Trojmiasto</span>
+            <span className="brand-format">Premodern</span>
+          </Link>
         </h1>
         <nav>
+          <NavLink to="/" end>
+            Home
+          </NavLink>
           <NavLink to="/events">Events</NavLink>
           <NavLink to="/players">Players</NavLink>
           <NavLink to="/decks">Decks</NavLink>
         </nav>
       </header>
-      <main className="content">
+      <main className={isHome ? 'content content-home' : 'content'}>
         <Routes>
-          <Route path="/" element={<Navigate to="/events" replace />} />
+          <Route path="/" element={<HomePage />} />
           <Route path="/events" element={<EventsPage />} />
           <Route path="/event/:id" element={<EventPage />} />
           <Route path="/players" element={<PlayersPage />} />
